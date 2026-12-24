@@ -503,6 +503,36 @@ function cancelOnlineInstall(id) {
   return true
 }
 
+function managedInstallDirectory(name) {
+  const root = platform.managedRoot()
+  if (!root) return null
+  if (name === 'pi' || name === 'claude') return path.join(root, 'agents', name)
+  if (name === 'pandoc') return path.join(root, 'pandoc')
+  if (name === 'ebook-convert') return path.join(root, 'convert', 'Calibre2')
+  return path.join(root, name)
+}
+
+async function uninstallTool(name) {
+  const current = platform.resolve(name)
+  if (!current.found) return { ...current, changed: false, message: '该工具尚未安装' }
+  if (current.source === '随应用提供') throw Error('这是随应用提供的内置组件，不能单独卸载')
+  if (current.source === '系统' || current.source === 'npm' || current.source === '应用专用') throw Error('这是系统或应用专用路径中的工具，请从原安装位置卸载')
+  if (current.source === '指定路径') {
+    platform.choose(name)
+    return { ...(await platform.probe(name)), changed: true, message: '已移除自定义路径关联，未删除原文件' }
+  }
+  const directory = managedInstallDirectory(name)
+  if (!directory || !fs.existsSync(directory)) throw Error('找不到 MDTeX 管理的安装目录')
+  const backup = path.join(USER_REPAIR_ROOT(), 'backups', 'uninstall', new Date().toISOString().replaceAll(':', '-'), name)
+  await fsp.mkdir(path.dirname(backup), { recursive: true })
+  await fsp.rename(directory, backup).catch(async () => {
+    await fsp.cp(directory, backup, { recursive: true })
+    await fsp.rm(directory, { recursive: true, force: true })
+  })
+  platform.choose(name)
+  return { ...(await platform.probe(name)), changed: true, backup, message: '已卸载 MDTeX 管理的依赖' }
+}
+
 async function repair(req) {
   const sourcePath = req?.sourcePath || null
   if (req?.kind === 'application') return repairApplication(sourcePath)
@@ -510,4 +540,4 @@ async function repair(req) {
   throw Error('未知修复目标')
 }
 
-module.exports = { checkApplication, checkAll, networkStatus, repair, installOnlineTool, cancelOnlineInstall, verifyManifestSignature }
+module.exports = { checkApplication, checkAll, networkStatus, repair, installOnlineTool, cancelOnlineInstall, uninstallTool, verifyManifestSignature }

@@ -16,6 +16,8 @@ export type CommandRequest=
   | {op:'dependencyRepair';kind:'application'|'tool';name?:string;source?:'builtin'|'choose';sourcePath?:string}
   | {op:'dependencyInstall';name:string;installRoot?:string}
   | {op:'dependencyInstallLocation'}
+  | {op:'dependencyOpenFolder';name:string}
+  | {op:'dependencyUninstall';name:string}
   | {op:'dependencyInstallCancel';installId:string}
   | {op:'navigate';key:string;target?:object}
   | {op:'recent';key:string}

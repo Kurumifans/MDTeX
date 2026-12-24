@@ -132,7 +132,8 @@ function resolve(name,env=process.env,home=os.homedir()){
   if(!Object.hasOwn(programs,name))throw Error('未知工具')
   const custom=settings()[name]
   if(custom)return {path:custom,source:'指定路径',found:exists(custom)}
-  for(const p of bundled(name))if(exists(p))return {path:p,source:name==='bsdtar'?'系统':'随应用提供',found:true}
+  for(const p of managed(name))if(exists(p))return {path:p,source:'用户安装',found:true}
+  for(const p of appBundled(name))if(exists(p))return {path:p,source:name==='bsdtar'?'系统':'随应用提供',found:true}
   for(const dir of pathsFor(home,env)){
     const p=path.join(dir,executable(name))
     if(exists(p))return {path:p,source:'系统',found:true}

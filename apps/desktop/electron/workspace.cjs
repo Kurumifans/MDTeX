@@ -564,6 +564,19 @@ ipcMain.handle('desk:work',async(e,req)=>{
         const pick=await dialog.showOpenDialog(win,{title:'选择依赖安装目录',defaultPath,properties:['openDirectory']})
         return pick.canceled?null:{path:pick.filePaths[0],default:false}
       }
+      case 'dependencyOpenFolder': {
+        const result=require('./platform.cjs').resolve(req.name)
+        if(!result.found||!result.path)return null
+        shell.showItemInFolder(result.path)
+        return {path:result.path}
+      }
+      case 'dependencyUninstall':
+        if(require('./codexAgent.cjs').active())throw Error('任务期间不能卸载依赖')
+        {
+          const choice=await dialog.showMessageBox(win,{type:'warning',title:'卸载依赖',message:`确定卸载 ${req.name} 吗？`,detail:'MDTeX 管理的依赖会移入回滚备份。系统安装的工具只会移除路径关联，不会删除系统文件。',buttons:['取消','卸载'],defaultId:0,cancelId:0})
+          if(choice.response!==1)return null
+        }
+        return await require('./dependencyManager.cjs').uninstallTool(req.name)
       case 'dependencyInstallCancel':
         return require('./dependencyManager.cjs').cancelOnlineInstall(req.installId)
       case 'documents':return {tabs:tabs.model(),...navigation.flags(),root:searchRoot(),
