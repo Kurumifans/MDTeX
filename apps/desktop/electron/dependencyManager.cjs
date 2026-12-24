@@ -441,7 +441,9 @@ async function installOnlineTool(name, onProgress, options = {}) {
       await fsp.mkdir(path.dirname(backup), { recursive: true })
       if (fs.existsSync(managedDirectory)) await fsp.rename(managedDirectory, backup).catch(async () => { await fsp.cp(managedDirectory, backup, { recursive: true }); await fsp.rm(managedDirectory, { recursive: true, force: true }) })
       await fsp.mkdir(managedDirectory, { recursive: true })
-      const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm'
+      const npm = process.platform === 'win32'
+        ? (platform.pathsFor(os.homedir(), process.env).map(dir => path.join(dir, 'npm.cmd')).find(fs.existsSync) || 'npm.cmd')
+        : 'npm'
       const packageSpec = `${descriptor.package}@${descriptor.version || 'latest'}`
       onProgress?.({ id, name, phase: 'install', received: 0, total: 0, percent: null, message: `正在安装 ${packageSpec}…` })
       const child = execFile(npm, ['install', '--prefix', managedDirectory, '--no-audit', '--no-fund', '--registry', registry.href, packageSpec], { windowsHide: true, shell: process.platform === 'win32', timeout: 300000, env: { ...process.env, npm_config_update_notifier: 'false' } })
