@@ -33,7 +33,9 @@ function spec(id,cfg,opts,tmp){
       env.MDTEX_PI_TOKEN=opts.key||'local'
       delete env.ANTHROPIC_API_KEY
       delete env.OPENAI_API_KEY
-      const provider={baseUrl:opts.url,api:opts.api,apiKey:'$MDTEX_PI_TOKEN',models:[{id:model,name:model,reasoning:!!effort&&effort!=='off',input:['text'],contextWindow:65536,maxTokens:8192}]}
+      // Pi resolves apiKey as an environment-variable name. Do not include
+      // shell-style "$" here, otherwise Pi sends no credential to the API.
+      const provider={baseUrl:opts.url,api:opts.api,apiKey:'MDTEX_PI_TOKEN',models:[{id:model,name:model,reasoning:!!effort&&effort!=='off',input:['text'],contextWindow:65536,maxTokens:8192}]}
       fs.writeFileSync(path.join(folder,'models.json'),JSON.stringify({providers:{mdtex:provider}}),{mode:0o600})
       args.push('--provider','mdtex')
     }

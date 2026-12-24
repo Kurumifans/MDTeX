@@ -77,6 +77,8 @@ test('alternative agents receive no native tool grant and no credentials in argu
   assert(!pi.args.includes('--no-mcp')&&!pi.args.includes('--no-approve'))
   const models=fs.readFileSync(path.join(d,'api/models.json'),'utf8')
   assert(!models.includes(opts.key))
+  assert(models.includes('"apiKey":"MDTEX_PI_TOKEN"'))
+  assert(!models.includes('"apiKey":"$MDTEX_PI_TOKEN"'))
   assert.equal(pi.env.MDTEX_PI_TOKEN,opts.key)
   assert(!pi.args.join().includes(opts.key))
   const claude=spec('claude',{},opts,d)
