@@ -19,7 +19,11 @@ function spec(id,cfg,opts,tmp){
   }
   let args
   if(id==='pi'){
-    args=['--mode','json','--print','--no-session','--no-tools','--no-extensions','--no-mcp','--no-skills','--no-prompt-templates','--no-context-files','--no-themes','--no-approve']
+    // Pi 0.73.x does not implement --no-mcp or --no-approve. It has no MCP
+    // mode in this invocation, and its non-interactive print mode does not
+    // prompt for approvals, so passing either legacy flag makes it abort
+    // before reading the request.
+    args=['--mode','json','--print','--no-session','--no-tools','--no-extensions','--no-skills','--no-prompt-templates','--no-context-files','--no-themes']
     env.PI_SKIP_VERSION_CHECK='1'
     if(opts.url){
       if(!model||!opts.models.includes(model))throw Error('请选择 API 模型')

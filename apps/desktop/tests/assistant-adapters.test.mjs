@@ -73,7 +73,8 @@ test('alternative agents receive no native tool grant and no credentials in argu
   const d=tmp(t)
   const opts={url:'https://example.org/v1',key:'fixture-secret-003',models:['alpha'],api:'openai-completions'}
   const pi=spec('pi',{model:'alpha'},opts,d)
-  assert(pi.args.includes('--no-tools')&&pi.args.includes('--no-extensions')&&pi.args.includes('--no-mcp'))
+  assert(pi.args.includes('--no-tools')&&pi.args.includes('--no-extensions'))
+  assert(!pi.args.includes('--no-mcp')&&!pi.args.includes('--no-approve'))
   const models=fs.readFileSync(path.join(d,'api/models.json'),'utf8')
   assert(!models.includes(opts.key))
   assert.equal(pi.env.MDTEX_PI_TOKEN,opts.key)
