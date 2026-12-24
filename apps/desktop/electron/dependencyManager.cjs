@@ -463,7 +463,11 @@ async function installOnlineTool(name, onProgress, options = {}) {
           if (code === 0) return resolve()
           const raw = Buffer.concat(stderr)
           const utf8 = raw.toString('utf8')
-          const detail = (utf8.includes('�') ? raw.toString('gb18030') : utf8).trim().replace(/\s+/g, ' ').slice(-800)
+          let decoded = utf8
+          if (utf8.includes('�')) {
+            try { decoded = require('iconv-lite').decode(raw, 'gb18030') } catch {}
+          }
+          const detail = decoded.trim().replace(/\s+/g, ' ').slice(-800)
           reject(Error(`npm 安装退出码 ${code}${detail ? `：${detail}` : ''}`))
         })
       })
