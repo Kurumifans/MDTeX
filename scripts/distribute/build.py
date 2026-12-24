@@ -7,6 +7,7 @@ DESK = ROOT / "apps/desktop"
 CONVERT = ROOT / "tools/convert"
 VERSION = json.loads((DESK / 'package.json').read_bytes())['version']
 FORMATS = json.loads((DESK / 'electron/formats.json').read_bytes())
+DEPENDENCY_CATALOG = json.loads((DESK / 'electron/dependency-catalog.json').read_bytes())
 ELECTRON = json.loads((ROOT / 'node_modules/electron/package.json').read_bytes())['version']
 RUNTIME = {
     'linux': ('linux-x64','linux-x64-gnu','canvas-linux.tgz','pandoc-linux.tar.gz',
@@ -14,7 +15,7 @@ RUNTIME = {
     'mac': ('darwin-arm64','darwin-arm64','canvas.tgz','pandoc.zip',
             '6e9eca844076bcbb599bbeebbba78a70f93b5307782b85c2c272872812c88875')
 }
-REPAIR_FILES = ('electron/formats.json', 'electron/commands.json',
+REPAIR_FILES = ('electron/formats.json', 'electron/commands.json', 'electron/dependency-catalog.json',
                 'dist/workspace.html', 'dist/index.html', 'dist/native.html',
                 'dist/print.html', 'dist/reader.html')
 
@@ -55,7 +56,8 @@ def dependency_manifest(app, runtime_platform, runtime_arch):
         'platform': runtime_platform,
         'arch': runtime_arch,
         'files': files,
-        'repair': {'builtin': True},
+        'repair': {'builtin': True,
+                   'packages': {f'{runtime_platform}-{runtime_arch}': DEPENDENCY_CATALOG.get(f'{runtime_platform}-{runtime_arch}', {})}},
     }
     repair_base = os.environ.get('MDTEX_REPAIR_BASE_URL', '').strip()
     if repair_base:

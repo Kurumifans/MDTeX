@@ -1,0 +1,36 @@
+{
+  "win32-x64": {
+    "pandoc": {
+      "version": "3.9.0.2",
+      "label": "Pandoc",
+      "url": "https://github.com/jgm/pandoc/releases/download/3.9.0.2/pandoc-3.9.0.2-windows-x86_64.zip",
+      "sha256": "c97542f2800f446e788d9f74237856d995421ad1bb3cc8324286840c5f272d3a",
+      "format": "zip",
+      "extract": { "stripPrefix": "pandoc-3.9.0.2/", "destination": "pandoc/pandoc-3.9.0.2" }
+    },
+    "pandoc-crossref": {
+      "version": "0.3.23",
+      "label": "Pandoc crossref",
+      "url": "https://github.com/lierdakil/pandoc-crossref/releases/download/v0.3.23/pandoc-crossref-Windows-X64.7z",
+      "sha256": "CFFC0AACE2EEDEBB553367F5125ACA54F65A88F183CA0E8BB50960C6533C10D1",
+      "format": "7z",
+      "extract": { "files": [{ "from": "pandoc-crossref.exe", "to": "pandoc-crossref/pandoc-crossref.exe" }] }
+    },
+    "tectonic": {
+      "version": "0.15.0",
+      "label": "Tectonic",
+      "url": "https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.15.0/tectonic-0.15.0-x86_64-pc-windows-msvc.zip",
+      "sha256": "1D6BB76F049C8A3774F6E9D66E4B04E1A8C3DCB37527B6B41B7E894328E7BF29",
+      "format": "zip",
+      "extract": { "files": [{ "from": "tectonic.exe", "to": "tectonic/tectonic.exe" }] }
+    },
+    "ebook-convert": {
+      "version": "9.21.0",
+      "label": "Calibre",
+      "url": "https://download.calibre-ebook.com/9.21.0/calibre-portable-installer-9.21.0.exe",
+      "sha256": "460A2A71734C3933C033EDBEC0FE1E164158EFE582C79127F4F1A87A452EB6F5",
+      "format": "installer",
+      "install": { "directory": "convert/Calibre2", "argument": "{directory}" }
+    }
+  }
+}

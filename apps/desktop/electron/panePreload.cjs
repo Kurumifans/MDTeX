@@ -23,6 +23,11 @@ if (process.isMainFrame && process.argv.includes('--mdtex-pane')) {
       ipcRenderer.on('desk:progress',handler)
       return ()=>ipcRenderer.removeListener('desk:progress',handler)
     },
+    dependencyProgress:fn=>{
+      const handler=(_,data)=>fn(data)
+      ipcRenderer.on('desk:dependency-progress',handler)
+      return ()=>ipcRenderer.removeListener('desk:dependency-progress',handler)
+    },
     agent:(action,data)=>ipcRenderer.invoke('desk:agent',action,data),
     agentTab:fn=>{
       const handler=(_,tab)=>fn(tab)

@@ -44,11 +44,20 @@ function pathsFor(home,env,platform=process.platform){
      '/usr/bin','/bin','/usr/sbin','/sbin']
   return [...new Set(dirs.filter(p=>p&&path.isAbsolute(p)&&!p.includes(path.delimiter)))]
 }
-let file,overrides
+let file,overrides,managedDir
 function configure(dir){
   file=path.join(dir,'tool-paths.json')
+  managedDir=path.join(dir,'managed-tools')
   overrides=undefined
   if(!windows)process.env.PATH=pathsFor(os.homedir(),process.env).join(path.delimiter)
+}
+function managed(name){
+  if(!managedDir)return []
+  const exe=executable(name)
+  if(name==='pandoc')return ['pandoc/pandoc-3.9.0.2/','pandoc/pandoc-3.9/','pandoc/'].map(p=>path.join(managedDir,p,exe))
+  if(name==='ebook-convert')return [path.join(managedDir,'convert/Calibre2',exe)]
+  if(name==='tectonic'||name==='pandoc-crossref')return [path.join(managedDir,name,exe)]
+  return []
 }
 function settings(){
   if(!overrides){
@@ -106,7 +115,7 @@ function choose(name,filename){
   fs.renameSync(file+'.tmp',file)
   overrides=data
 }
-function bundled(name){
+function appBundled(name){
   const exe=executable(name)
   if(name==='pandoc')return ['pandoc/pandoc-3.9.0.2/','pandoc/pandoc-3.9/','pandoc/'].map(p=>path.join(tools,p,exe))
   if(name==='ebook-convert')return [path.join(tools,'convert/Calibre2',exe)]
@@ -114,6 +123,7 @@ function bundled(name){
   if(name==='tectonic'||name==='pandoc-crossref')return [path.join(tools,name,exe)]
   return []
 }
+function bundled(name){ return [...managed(name), ...appBundled(name)] }
 function resolve(name,env=process.env,home=os.homedir()){
   if(!Object.hasOwn(programs,name))throw Error('未知工具')
   const custom=settings()[name]
@@ -155,4 +165,4 @@ async function probe(name){
   }
   return result
 }
-module.exports={invocation,pathsFor,programs,resolve,probe,command,configure,choose,workspaceRoot,tools,executable,settings}
+module.exports={invocation,pathsFor,programs,resolve,probe,command,configure,choose,workspaceRoot,tools,executable,settings,managed,appBundled,bundled,managedRoot:()=>managedDir}

@@ -17,6 +17,7 @@ declare global {
       agentModels():Promise<import('./lib/agentPicker').Model[]>
       subscribe(key:string):void
       progress(fn:(event:{key:string;id:string;status:string;delta:string;offset:number;done?:boolean})=>void):()=>void
+      dependencyProgress(fn:(event:{id:string;name:string;phase:string;received:number;total:number;percent:number|null;done?:boolean;message?:string})=>void):()=>void
       agentTab(fn:(tab: AgentTab|null)=>void):()=>void
       agent(action:string,data:unknown):Promise<unknown>
       preferences(

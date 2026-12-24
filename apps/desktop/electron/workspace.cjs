@@ -550,6 +550,13 @@ ipcMain.handle('desk:work',async(e,req)=>{
       case 'dependencyRepair':
         if(require('./codexAgent.cjs').active())throw Error('任务期间不能修复依赖')
         return await require('./toolWindow.cjs').repair(win,dialog,req)
+      case 'dependencyInstall':
+        if(require('./codexAgent.cjs').active())throw Error('任务期间不能安装依赖')
+        return await require('./dependencyManager.cjs').installOnlineTool(req.name, data => {
+          try { e.sender.send('desk:dependency-progress', data) } catch {}
+        })
+      case 'dependencyInstallCancel':
+        return require('./dependencyManager.cjs').cancelOnlineInstall(req.installId)
       case 'documents':return {tabs:tabs.model(),...navigation.flags(),root:searchRoot(),
         recent:workspace.settings.remember?[...recentFiles].reverse().filter(([,file])=>!tabs.byFile(file)).map(([key,file])=>({key,file})):[]}
       case 'navigate':return await run(()=>navigateTo({key:req.key,target:req.target}))
