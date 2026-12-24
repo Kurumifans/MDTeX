@@ -44,25 +44,29 @@ function pathsFor(home,env,platform=process.platform){
      '/usr/bin','/bin','/usr/sbin','/sbin']
   return [...new Set(dirs.filter(p=>p&&path.isAbsolute(p)&&!p.includes(path.delimiter)))]
 }
-let file,overrides,managedDir
-function configure(dir){
+let file,overrides,managedDir,legacyManagedDir
+function configure(dir,options={}){
   file=path.join(dir,'tool-paths.json')
-  managedDir=path.join(dir,'managed-tools')
+  managedDir=options.managedRoot||path.join(dir,'managed-tools')
+  legacyManagedDir=path.join(dir,'managed-tools')
+  if(path.resolve(legacyManagedDir)===path.resolve(managedDir))legacyManagedDir=''
   overrides=undefined
   if(!windows)process.env.PATH=pathsFor(os.homedir(),process.env).join(path.delimiter)
 }
-function managed(name){
-  if(!managedDir)return []
+function managedForRoot(name,root){
+  if(!root)return []
   const exe=executable(name)
-  if(name==='pandoc')return ['pandoc/pandoc-3.9.0.2/','pandoc/pandoc-3.9/','pandoc/'].map(p=>path.join(managedDir,p,exe))
-  if(name==='ebook-convert')return [path.join(managedDir,'convert/Calibre2',exe)]
-  if(name==='tectonic'||name==='pandoc-crossref')return [path.join(managedDir,name,exe)]
+  if(name==='pandoc')return ['pandoc/pandoc-3.9.0.2/','pandoc/pandoc-3.9/','pandoc/'].map(p=>path.join(root,p,exe))
+  if(name==='ebook-convert')return [path.join(root,'convert/Calibre2',exe)]
+  if(name==='tectonic'||name==='pandoc-crossref')return [path.join(root,name,exe)]
   if(name==='pi'||name==='claude'){
-    const entry=npmEntry(name,path.join(managedDir,'agents',name))
+    const entry=npmEntry(name,path.join(root,'agents',name))
     return entry?[entry]:[]
   }
   return []
 }
+function managedRoots(){return [managedDir,legacyManagedDir].filter(Boolean)}
+function managed(name){return managedRoots().flatMap(root=>managedForRoot(name,root))}
 function settings(){
   if(!overrides){
     overrides={}
@@ -170,4 +174,4 @@ async function probe(name){
   }
   return result
 }
-module.exports={invocation,pathsFor,programs,resolve,probe,command,configure,choose,workspaceRoot,tools,executable,settings,managed,appBundled,bundled,managedRoot:()=>managedDir,npmEntry}
+module.exports={invocation,pathsFor,programs,resolve,probe,command,configure,choose,workspaceRoot,tools,executable,settings,managed,managedForRoot,managedRoots,appBundled,bundled,managedRoot:()=>managedDir,npmEntry}

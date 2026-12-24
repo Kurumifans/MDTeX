@@ -503,8 +503,7 @@ function cancelOnlineInstall(id) {
   return true
 }
 
-function managedInstallDirectory(name) {
-  const root = platform.managedRoot()
+function managedInstallDirectory(name, root = platform.managedRoot()) {
   if (!root) return null
   if (name === 'pi' || name === 'claude') return path.join(root, 'agents', name)
   if (name === 'pandoc') return path.join(root, 'pandoc')
@@ -521,7 +520,12 @@ async function uninstallTool(name) {
     platform.choose(name)
     return { ...(await platform.probe(name)), changed: true, message: '已移除自定义路径关联，未删除原文件' }
   }
-  const directory = managedInstallDirectory(name)
+  const root = platform.managedRoots().find(candidate => {
+    const directory = managedInstallDirectory(name, candidate)
+    const relative = path.relative(directory, current.path)
+    return relative === '' || (!relative.startsWith('..') && !path.isAbsolute(relative))
+  })
+  const directory = managedInstallDirectory(name, root)
   if (!directory || !fs.existsSync(directory)) throw Error('找不到 MDTeX 管理的安装目录')
   const backup = path.join(USER_REPAIR_ROOT(), 'backups', 'uninstall', new Date().toISOString().replaceAll(':', '-'), name)
   await fsp.mkdir(path.dirname(backup), { recursive: true })
