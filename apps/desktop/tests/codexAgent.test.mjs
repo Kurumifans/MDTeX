@@ -333,6 +333,36 @@ test('regeneration uses stored prompt, rejects stale, assistant and invalid edit
   assert.equal(agent.view(s).versions[0].total,2)
   assert.equal(s.past[0].messages.length,2)
 })
+test('version count waits for completed regeneration and excludes failures',async t=>{
+  const m=mock(t),{s,agent}=m
+  await finishTurn(m,'sample',undefined,'original input')
+  await finishTurn(m,'sample',{action:'regenerate',at:0,length:2},'second input')
+  assert.equal(agent.view(s).versions[0].total,2)
+
+  // Mirror the state immediately after a third regeneration starts. The
+  // current branch has only a user turn, while the archived branches remain
+  // completed answers.
+  s.past.unshift({...s,messages:s.messages.map(m=>({...m}))})
+  s.messages=s.messages.slice(0,1)
+  s.lineage=[{at:0,v:3}]
+  s.busy=true
+  assert.equal(agent.view(s).versions[0].total,2)
+  s.messages.push({role:'assistant',text:'third answer'})
+  s.busy=false
+  assert.equal(agent.view(s).versions[0].total,3)
+})
+test('failed regeneration does not become a selectable version',async t=>{
+  let fail=false
+  const m=mock(t,null,{fail:()=>fail,reason:'fixture failure'}),{s,agent}=m
+  await finishTurn(m,'sample',undefined,'original input')
+  await finishTurn(m,'sample',{action:'regenerate',at:0,length:2},'second input')
+  assert.equal(agent.view(s).versions[0].total,2)
+  fail=true
+  await agent.run(s,'ignored',[m.file],()=>{},[],()=>{},
+    {action:'regenerate',at:0,length:2})
+  assert.equal(s.messages.at(-1).failed,true)
+  assert.equal(agent.view(s).versions[0].total,2)
+})
 test('legacy mismatch imports only the prefix, never resumes a later turn',async t=>{
   const m=mock(t,null,{turns:[{id:'wrong',status:'completed',items:[{type:'userMessage',content:[{type:'text',text:'unrelated'}]}]}]})
   const {s}=m

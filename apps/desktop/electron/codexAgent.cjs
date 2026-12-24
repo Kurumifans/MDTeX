@@ -160,6 +160,10 @@ function versions(s){
     // MRU order selects the last visited descendant of each sibling.
     for(const t of paths){
       if(parent(t,at)!==prev||!t.messages[at])continue
+      // A regenerated branch exists before its assistant turn finishes.
+      // Count only completed answers, never failed or cancelled attempts.
+      const answer=t.messages[at+1]
+      if(answer?.role!=='assistant'||answer.failed)continue
       const v=choice(t,at)
       if(!options.has(v))options.set(v,t.id)
     }
@@ -335,6 +339,7 @@ function run(s,text,files,refresh,unsaved=[],notify=()=>{},revision,buffers){
   return (async()=>{
   const initial=await Promise.all(tracked.map(stamp))
   let answer=''
+  let failed=false
   try{
     if(alternative&&!s.cancelled){
       user.turnId=randomUUID()
@@ -349,10 +354,11 @@ function run(s,text,files,refresh,unsaved=[],notify=()=>{},revision,buffers){
       if(missing)s.rebuilt=true
     },speed,fork,id=>{user.turnId=id})
   }catch(e){
+    failed=true
     answer=!alternative&&/login|unauthorized|401|authentication/i.test(e.message)?'请先在终端运行 codex login 登录':e.message
   }finally{
     s.child=null
-    if(s.cancelled)answer='已停止，请检查已写入的修改。'
+    if(s.cancelled){failed=true;answer='已停止，请检查已写入的修改。'}
     const after=await Promise.all(tracked.map(stamp))
     const changes=tracked.filter((_,i)=>initial[i]!==after[i])
     let note=''
@@ -370,7 +376,9 @@ function run(s,text,files,refresh,unsaved=[],notify=()=>{},revision,buffers){
     }
     delete s.buffers
     if(wrote||changes.length)user.wrote=true
-    s.messages.push({role:'assistant',text:answer+(note?'\n\n'+note:'')})
+    const assistant={role:'assistant',text:answer+(note?'\n\n'+note:'')}
+    if(failed)assistant.failed=true
+    s.messages.push(assistant)
     s.status='';s.busy=false;running=null
     s.stream='';delete s.notify;delete s.written
     try{persist(s)}catch(e){s.warning=e.message}
