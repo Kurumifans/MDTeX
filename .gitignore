@@ -24,7 +24,7 @@ __pycache__/
 
 # Historical local launcher copy.
 start-mdtex.cmd.before-startup-fix
-({className
+\(\{className
 
 # Internal planning and acceptance notes are kept local.
 README.md

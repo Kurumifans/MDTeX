@@ -10,6 +10,7 @@ type DependencyReport={
 export async function dependencies(){
   const {body,footer,warn,box}=frame(tr('功能与依赖','Tools & dependencies'))
   let epoch=0
+  let configuring=false
   async function load(){
     const token=++epoch
     try{
@@ -85,7 +86,31 @@ export async function dependencies(){
       await Promise.all([consume(),consume()])
     }catch(e){warn(e)}
   }
+  async function setupEnvironment(){
+    if(configuring||!box.open)return
+    configuring=true
+    setupButton.disabled=true
+    setupButton.textContent=tr('配置中…','Setting up…')
+    try{
+      const report=await request<DependencyReport>({op:'dependencies'})
+      if(!report.application.ok&&report.application.repairable)
+        await request({op:'dependencyRepair',kind:'application',source:'builtin'})
+      const bundled=new Set(['pandoc','pandoc-crossref','tectonic','ebook-convert'])
+      for(const tool of report.tools.filter(value=>!value.found&&bundled.has(value.name))){
+        try{await request({op:'dependencyRepair',kind:'tool',name:tool.name,source:'builtin'})}
+        catch(e){warn(e)}
+      }
+      await load()
+    }catch(e){warn(e)}
+    finally{
+      configuring=false
+      setupButton.disabled=false
+      setupButton.textContent=tr('一键配置环境','Set up environment')
+    }
+  }
+  const setupButton=btn(tr('一键配置环境','Set up environment'),()=>void setupEnvironment(),'primary')
   footer.append(btn(tr('Agent 与 API…','Agents & API…'),()=>{box.close();void import('./providers').then(m=>m.providers())}),
+    setupButton,
     btn(tr('重新检测','Check again'),load,'primary'))
   await load()
 }
