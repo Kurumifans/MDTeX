@@ -12,8 +12,9 @@ const dir = path.join(base, 'MDTeX')
 fs.mkdirSync(dir, { recursive: true })
 app.setPath('userData', dir)
 app.setPath('sessionData', dir)
-const packagedManagedRoot=process.platform==='win32'&&(app.isPackaged||path.basename(process.execPath).toLowerCase()==='mdtex.exe')
-  ? path.join(path.dirname(process.execPath),'managed-tools') : null
+const platformPaths=require('./platform.cjs')
+const packagedManagedRoot=process.platform==='win32'&&!process.env.VITE_DEV_SERVER_URL
+  ? path.join(path.resolve(platformPaths.workspaceRoot,'../..'),'managed-tools') : null
 require('./platform.cjs').configure(dir,packagedManagedRoot?{managedRoot:packagedManagedRoot}: {})
 const workspace = require('./session.cjs').sessionStore(dir)
 let library
