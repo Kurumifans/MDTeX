@@ -26,6 +26,16 @@ __pycache__/
 start-mdtex.cmd.before-startup-fix
 ({className
 
+# Internal planning and acceptance notes are kept local.
+README.md
+apps/desktop/README.md
+BACKLOG.md
+FORMAT_SUPPORT_AUDIT.md
+PHASE1_PLAN.md
+RESCUE_STATUS.md
+UI_FUNCTION_AUDIT_20260923.md
+docs/
+
 # Local third-party papers and frozen benchmark evidence are not redistributed.
 output/benchmark/
 apps/desktop/.benchmark-baseline/
