@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; connect-src 'self' blob:; img-src 'self' data: blob:; font-src 'self' data:"
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>MDTeX</title>
+  </head>
+  <body>
+    <header>
+      <strong>MDTeX</strong>
+      <span id="name"></span>
+      <button id="document" class="document-menu-trigger" aria-haspopup="menu" aria-label="文档菜单" title="文档菜单" aria-expanded="false"></button>
+      <div class="utilities">
+        <button id="open" title="打开文档 (Ctrl+O)"></button>
+        <div class="document-tools"></div>
+      </div>
+      <div class="window-actions" role="group" aria-label="窗口控制">
+        <button id="minimize" title="最小化" aria-label="最小化">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8.5h12" /></svg>
+        </button>
+        <button id="maximize" title="最大化" aria-label="最大化">
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="11" height="11" rx="1" />
+            <path d="M5.5 5V2.5h8v8H11 M2.5 5.5h8v8h-8z" />
+          </svg>
+        </button>
+        <button id="exit-window" title="关闭窗口 (Alt+F4)" aria-label="关闭窗口">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" /></svg>
+        </button>
+      </div>
+    </header>
+    <div id="workbar">
+      <select id="parts" hidden aria-label="定位工程文件"></select>
+      <div id="tabs" role="tablist"></div>
+      <button id="close" title="关闭当前标签页 (Ctrl+W)"></button>
+      <button id="add" title="在新标签页打开文件 (Ctrl+Shift+O)"></button>
+      <button id="new-tab" title="新建文稿 (Ctrl+N)"></button>
+      <button id="library" title="参考文献"></button>
+      <button id="print" title="打印与导出 (Ctrl+P)"></button>
+    </div>
+    <section id="home" hidden>
+      <div class="welcome">
+        <img class="home-mark" src="/app-icon.svg" alt="MDTeX" width="92" height="92" draggable="false" />
+        <div class="start-actions">
+          <button id="start-open">打开文件</button>
+          <button id="start-new" aria-haspopup="menu" aria-expanded="false">
+            新建文稿
+            <svg class="glyph chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        </div>
+      </div>
+      <span class="drop-hint" aria-hidden="true">松开即可打开</span>
+    </section>
+    <main></main>
+    <dialog id="diagnostics">
+      <form method="dialog"><button>关闭</button></form>
+      <h3>工程解析提示</h3>
+      <pre id="issues"></pre>
+    </dialog>
+    <footer><button id="status">正在加载</button><span id="notice" role="status"></span></footer>
+    <script type="module" src="/src/native.ts"></script>
+  </body>
+</html>

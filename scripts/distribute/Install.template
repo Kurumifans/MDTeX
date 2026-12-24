@@ -1,0 +1,53 @@
+#!/bin/bash
+set -euo pipefail
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+umask 022
+die(){ printf '\n%s\n' "$*" >&2; exit 1; }
+here="$(cd -P "$(dirname "$0")" && pwd)"
+payload="$here/MDTeX.app.zip"
+base="$HOME/Applications"
+target="$base/MDTeX.app"
+[ "$(uname -s)" = Darwin ] || die '请在 Apple Silicon Mac 上运行安装程序。'
+[ "$(sysctl -n hw.optional.arm64 2>/dev/null || true)" = 1 ] || die '此版本仅支持 Apple Silicon。'
+version="$(sw_vers -productVersion)"
+[ "$(printf '%s\n' "$version" | cut -d. -f1)" -ge 12 ] || die '需要 macOS 12 或更新版本。'
+[ "$(id -u)" != 0 ] || die '请以当前用户身份进行安装，无需 sudo。'
+[ -f "$payload" ] || die '缺少 MDTeX.app.zip，请完整解压外层压缩包。'
+if [ -e "$target" ] || [ -L "$target" ]; then
+  die "已有 $target。请先退出并将原应用移到其他位置，再运行安装程序。"
+fi
+echo '正在校验应用包…'
+actual="$(shasum -a 256 < "$payload" | awk '{print $1}')"
+[ "$actual" = '@DIGEST@' ] || die '应用包校验失败，已停止安装。'
+mkdir -p "$base"
+tmp="$(mktemp -d "$base/.mdtex-install.XXXXXXXX")"
+trap 'echo "安装未完成，请检查上面的错误。暂存位置为 $tmp" >&2' ERR
+echo '正在展开 Apple Silicon 版…'
+ditto -x -k "$payload" "$tmp"
+bundle="$tmp/MDTeX.app"
+contents="$bundle/Contents"
+tools="$contents/Resources/app/tools"
+fw="$contents/Frameworks"
+[ -x "$contents/MacOS/MDTeX" ] && [ -L "$fw/Electron Framework.framework/Versions/Current" ] || die '应用包结构异常。'
+echo '正在为本机自用版本签名并验证…'
+sign(){ /usr/bin/codesign --force --timestamp=none --sign - "$1"; }
+sign "$tools/pandoc/pandoc"
+sign "$tools/convert/node_modules/@napi-rs/canvas-darwin-arm64/skia.darwin-arm64.node"
+for f in "$fw/Electron Framework.framework/Versions/A/Libraries/"*.dylib "$fw/Electron Framework.framework/Versions/A/Helpers/chrome_crashpad_handler"; do
+  if [ -f "$f" ]; then sign "$f"; fi
+done
+sign "$fw/Squirrel.framework/Versions/A/Resources/ShipIt"
+for f in "$fw/"*.framework "$fw/"*.app; do sign "$f"; done
+sign "$bundle"
+/usr/bin/codesign --verify --deep --strict --verbose=1 "$bundle"
+/usr/bin/codesign --verify --strict "$tools/pandoc/pandoc"
+/usr/bin/codesign --verify --strict "$tools/convert/node_modules/@napi-rs/canvas-darwin-arm64/skia.darwin-arm64.node"
+[ ! -e "$target" ] && [ ! -L "$target" ] || die "安装期间出现同名应用，已停止。"
+mv -n "$bundle" "$base/"
+[ ! -e "$bundle" ] || die '同名应用已存在，未覆盖。'
+trap - ERR
+rmdir "$tmp" 2>/dev/null || true
+printf '已安装到 %s\n' "$target"
+if ! /usr/bin/open "$target"; then
+  printf '请从 Finder 打开 %s，并按 macOS 提示确认。\n' "$target"
+fi

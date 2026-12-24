@@ -1,0 +1,13 @@
+{
+  "name": "mdtex",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace @mdtex/desktop",
+    "build": "npm run build --workspace @mdtex/desktop",
+    "lint": "npm run lint --workspace @mdtex/desktop",
+    "start": "npm run start --workspace @mdtex/desktop"
+  }
+}

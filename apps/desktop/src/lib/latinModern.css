@@ -1,0 +1,30 @@
+/* Local TeX Live faces, requested by the browser only when used. */
+@font-face {
+  font-family: 'MDTeX Latin Modern';
+  src: url('../editor/tex/fonts/lmroman10-regular.otf') format('opentype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'MDTeX Latin Modern';
+  src: url('../editor/tex/fonts/lmroman10-bold.otf') format('opentype');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'MDTeX Latin Modern';
+  src: url('../editor/tex/fonts/lmroman10-italic.otf') format('opentype');
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'MDTeX Latin Modern';
+  src: url('../editor/tex/fonts/lmroman10-bolditalic.otf') format('opentype');
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+}
+

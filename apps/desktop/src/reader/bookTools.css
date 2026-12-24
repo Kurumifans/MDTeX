@@ -1,0 +1,97 @@
+#reading-options {
+  max-height: min(70vh, 510px);
+  overflow-y: auto;
+  max-width: min(350px, 80vw);
+}
+#reading-options button span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+main[data-paged] {
+  overflow: hidden;
+  scrollbar-gutter: auto;
+}
+main[data-paged] #page.epub {
+  --inset: clamp(26px, 5vw, 78px);
+  height: 100%;
+  padding: min(4vh, 36px) var(--inset);
+  column-fill: auto;
+  column-count: 1;
+  column-gap: calc(2 * var(--inset));
+}
+main[data-paged='spread'] #page.epub {
+  column-count: 2;
+  --inset: clamp(18px, 2.6vw, 56px);
+}
+main[data-paged] #page.epub img {
+  max-height: 65vh;
+  break-inside: avoid;
+}
+#page.epub.fixed-book {
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  gap: 10px;
+  align-items: center;
+  overflow-anchor: none;
+}
+#page.fixed-book > figure {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+#page.fixed-book canvas {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+#page.fixed-book:not(.continuous) {
+  flex-direction: row;
+  height: 100%;
+}
+#page.fixed-book:not(.continuous) > figure {
+  flex: 1;
+  height: 100%;
+}
+#page.fixed-book:not(.continuous) canvas {
+  height: 100%;
+}
+#page.fixed-book.rtl {
+  flex-direction: row-reverse;
+}
+#page.fixed-book figure:empty::before {
+  content: attr(data-page);
+  color: var(--ui-muted);
+  position: absolute;
+}
+
+.scan-text {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  overflow: hidden;
+  font-size: 12px;
+  user-select: text;
+}
+
+.scan-text.search-hit {
+  inset: auto 8px 8px;
+  max-height: min(30%, 150px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  opacity: 1;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font: 14px/1.6 var(--serif);
+  color: var(--ui-text);
+  background: var(--ui-surface);
+  box-shadow: 0 2px 12px #0002;
+  white-space: pre-wrap;
+}

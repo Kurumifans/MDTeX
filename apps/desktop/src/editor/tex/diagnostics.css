@@ -1,0 +1,40 @@
+.tex-problems {
+  color:var(--ui-text); background:var(--ui-elevated); border:1px solid var(--ui-border);
+  border-radius:18px; box-shadow:var(--ui-shadow); padding:0; width:min(590px,88vw);
+  max-height:82vh; overflow:hidden; font:14px/1.55 "Segoe UI","Microsoft YaHei UI",sans-serif;
+}
+.tex-problems[open] {display:flex;flex-direction:column}
+.tex-problems::backdrop {background:var(--ui-scrim)}
+.tex-problems :is(.tp-head,.tp-meta,.tp-actions,.tp-footer) {display:flex;align-items:center;gap:8px}
+.tex-problems :is(.tp-head,.tp-footer) {justify-content:space-between;padding:14px 21px}
+.tex-problems h3 {font-size:17px;margin:0}
+.tex-problems .tp-list {overflow:auto;overscroll-behavior:contain;padding:0 21px 10px}
+.tex-problems .tp-empty {padding:20px 0 28px;text-align:center;color:var(--ui-muted)}
+.tex-problems .tp-footer {border-top:1px solid var(--ui-border);color:var(--ui-muted);font-size:12px}
+.tex-problems button {padding:0 12px;height:30px;min-width:0;font-size:13px;border-radius:16px;white-space:nowrap;color:var(--ui-text);background:var(--ui-hover);border:0;cursor:pointer}
+.tex-problems button:hover {background:var(--ui-active)}
+.tex-problems .tp-head button {width:30px;background:transparent;position:relative}
+.tex-problems .tp-head button:hover {background:var(--ui-hover)}
+.tex-problems .tp-head button:before,.tex-problems .tp-head button:after {content:"";position:absolute;top:14px;left:8px;width:14px;height:1.5px;transform:rotate(45deg);background:currentColor}
+.tex-problems .tp-head button:after {transform:rotate(-45deg)}
+.tex-problems details {border-top:1px solid var(--ui-border);--dot:var(--ui-muted)}
+.tex-problems .warning {--dot:#d89933}
+.tex-problems .error {--dot:#ea6464}
+.tex-problems .layout {--dot:#539fe8}
+.tex-problems summary {cursor:pointer;padding:11px 0;font-size:13px;font-weight:600;list-style:none}
+.tex-problems summary:before {content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--dot);margin:0 9px 1px 1px}
+.tex-problems summary:after {content:"";float:right;width:6px;height:6px;border:solid var(--ui-muted);border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);margin:6px 10px 0 0}
+.tex-problems details[open] summary:after {transform:rotate(45deg)}
+.tex-problems article {padding:8px 0 16px;overflow-wrap:anywhere}
+.tex-problems article+article {border-top:1px solid var(--ui-border);padding-top:15px}
+.tex-problems .tp-meta {color:var(--ui-muted);font-size:12px;margin:5px 0 9px}
+.tex-problems .tp-location {flex:1}
+.tex-problems .tp-meta button {padding:0;width:23px;height:23px;font:18px/1 "Segoe UI"}
+.tex-problems code {display:block;white-space:pre-wrap;background:var(--ui-hover);padding:9px 12px;border-radius:9px;font:13px/1.55 Consolas,monospace}
+.tex-problems mark {color:inherit;background:color-mix(in srgb,var(--dot) 26%,transparent);border-radius:3px}
+.tex-problems p,.tex-problems .tp-raw {color:var(--ui-muted);font-size:13px;margin:9px 0}
+.tex-problems .tp-raw {font:12px/1.5 Consolas,monospace}
+.tex-problems .tp-actions {justify-content:flex-end}
+.tex-problems .tp-actions button:last-child,.tex-problems .tp-footer button {color:var(--ui-accent);background:color-mix(in srgb,var(--ui-accent) 10%,transparent)}
+.tex-problems .tp-actions button:last-child:hover,.tex-problems .tp-footer button:hover {background:color-mix(in srgb,var(--ui-accent) 18%,transparent)}
+

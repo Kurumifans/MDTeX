@@ -1,0 +1,10 @@
+// Vite emits the same local assets for packaged printing as for the editor.
+import '@fontsource-variable/jetbrains-mono'
+import '@fontsource-variable/jetbrains-mono/wght-italic.css'
+import '@fontsource-variable/stix-two-text'
+import '@fontsource-variable/stix-two-text/wght-italic.css'
+import '@fontsource-variable/noto-sans-sc'
+import '@fontsource-variable/noto-serif-sc'
+import 'katex/dist/katex.min.css'
+import './editor/tex/paper.css'
+import './editor/tex/printPaper.css'

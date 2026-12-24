@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><title>MDTeX text figure regression</title>
+<style>body{max-width:920px;margin:28px auto;padding:10px}#status{font:16px sans-serif;margin-bottom:20px}</style>
+<div id="status">Running</div><article id="results" class="markdown-body"></article>
+<script type="module">
+import '../src/index.css'
+import '../src/App.css'
+import 'katex/dist/katex.min.css'
+import { parseTexDocumentSource } from '../src/lib/texDocumentAdapter.ts'
+import { renderMarkdown } from '../src/lib/renderMarkdown.ts'
+const fixture=await fetch('./fixtures/framebox-figure.tex').then(response=>response.text())
+const extra=String.raw`\begin{figure}
+\parbox[ t ][2cm][b]{0.9\linewidth}{Second text box. See \ref{fig:forecast_rigidity}.}
+\caption{Another caption with $x^2$.}\label{fig:second}
+\end{figure}`
+const parsed=parseTexDocumentSource(`\\begin{document}\nSee \\ref{fig:forecast_rigidity} and \\ref{fig:second}.\n\n${fixture}\n\n${extra}\n\\end{document}`)
+const rendered=renderMarkdown({parsedDocument:parsed,documentPath:null,bibliographyFiles:[]})
+const results=document.querySelector('#results');results.innerHTML=rendered.html
+const frames=results.querySelectorAll('.mdtex-tex-framebox')
+const paragraphs=results.querySelectorAll('.mdtex-tex-parbox')
+const figures=results.querySelectorAll('figure.mdtex-figure')
+const links=[...results.querySelectorAll('a.mdtex-ref')]
+const passed=rendered.stats.figures===2&&frames.length===1&&paragraphs.length===2&&figures.length===2&&results.querySelectorAll('figcaption').length===2&&results.querySelectorAll('img,[data-pdf-src]').length===0&&links.length===3&&links.every(link=>document.getElementById(link.hash.slice(1)))&&results.querySelectorAll('.katex').length>10&&results.textContent.includes('figures/forecast_error_rigidity.pdf')&&results.textContent.includes('(a) Protons')&&results.textContent.includes('(b) Helium')&&results.textContent.includes('(c) Electrons')&&!results.textContent.includes('Untranslated')&&!results.textContent.includes('\\framebox')&&!results.textContent.includes('\\small')
+document.querySelector('#status').textContent=`${passed?'PASS':'FAIL'} — ${JSON.stringify(rendered.stats)} — ${rendered.diagnostics.map(d=>d.message).join('; ')}`
+</script>

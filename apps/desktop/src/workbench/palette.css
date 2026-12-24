@@ -1,0 +1,17 @@
+.wb.wb-palette{width:min(630px,92vw);margin:clamp(24px,12vh,156px) auto auto}
+.wb-palette .wb-head{padding:12px 14px 8px;gap:6px}
+.wb-palette .wb-head input{flex:1;border:none;background:transparent;font-size:16px;padding:8px}
+.wb-palette .wb-head input:focus-visible{outline:none}
+.wb-palette .wb-strip{padding:0 16px 10px;gap:5px;border-bottom:1px solid var(--ui-border);overflow-x:auto}
+.wb-palette .wb-strip button{padding:4px 9px;color:var(--ui-muted);border-radius:16px}
+.wb-palette .wb-strip button[aria-pressed=true]{background:color-mix(in srgb,var(--ui-accent) 14%,transparent);color:var(--ui-accent)}
+.wb-palette .wb-body{padding:8px 10px;max-height:52vh}
+.wb-palette .wb-result{width:100%;display:flex;align-items:center;gap:16px;text-align:left;padding:9px 12px;font-size:14px}
+.wb-palette .wb-result>span,.wb-palette .wb-root{min-width:0;flex:1}
+.wb-palette .wb-result>span>*,.wb-palette .wb-root{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wb-palette .wb-result kbd{margin-inline-start:auto;font:12px/1.4 system-ui,sans-serif;color:var(--ui-muted)}
+.wb-palette .wb-result[aria-selected=true]:enabled{background:var(--wb-soft)}
+.wb-palette .wb-result[aria-selected=true] kbd{color:var(--ui-accent)}
+.wb-palette .wb-body p{padding-inline:12px}
+.wb-palette .wb-foot{padding:9px 15px}
+.wb-palette .wb-foot button{color:var(--ui-accent)}

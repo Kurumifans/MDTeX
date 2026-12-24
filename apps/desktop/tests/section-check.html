@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><title>MDTeX section reference regression</title>
+<style>body{font:20px Georgia;max-width:900px;margin:30px auto}h2{margin-top:50px}</style>
+<div id="results">Running</div>
+<script type="module">
+import { parseTexDocumentSource } from '../src/lib/texDocumentAdapter.ts'
+import { renderMarkdown } from '../src/lib/renderMarkdown.ts'
+const names=['data','models','results','product','discussion','conclusions']
+const paragraph=String.raw`Sections~\ref{sec:data} and~\ref{sec:models} describe the data, prediction tasks, and models. Section~\ref{sec:results} presents the comparisons, Section~\ref{sec:product} introduces the continuous product and solar scenarios, and Sections~\ref{sec:discussion} and~\ref{sec:conclusions} give the physical interpretation and conclusions.`
+const source=`\\begin{document}\n${paragraph}\n\n${names.map(name=>`\\section{${name==='data'?'Data and prediction tasks':name}}\n\\label{sec:${name}}`).join('\n\n')}\n\nMissing: \\ref{sec:absent}.\n\\end{document}`
+const parsed=parseTexDocumentSource(source)
+const rendered=renderMarkdown({parsedDocument:parsed,documentPath:null,bibliographyFiles:[]})
+const results=document.querySelector('#results');results.innerHTML=rendered.html
+const links=[...results.querySelectorAll('a.mdtex-ref')]
+const passed=links.length===6&&links.every((link,i)=>link.textContent===String(i+1)&&document.getElementById(link.hash.slice(1)))&&!results.textContent.includes('[ref:')&&!results.textContent.includes('\\ref')&&rendered.stats.crossReferences===7&&rendered.diagnostics.some(d=>d.message.includes('sec:absent'))
+const status=document.createElement('p');status.textContent=`${passed?'PASS':'FAIL'}: ${JSON.stringify(rendered.stats)}; ${rendered.diagnostics.map(d=>d.message).join('; ')}`;results.prepend(status)
+</script>

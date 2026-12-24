@@ -1,0 +1,81 @@
+/* Display math is sized by its contents, including the actual tag. KaTeX
+   positions tags absolutely by default, which makes shrink-to-fit cards
+   and narrow panes overlap. Keep the existing math/MathML tree and anchors. */
+.katex-display > .katex > .katex-html {
+  min-width: max-content;
+}
+.katex-display > .katex > .katex-html:has(> .tag) {
+  display: flex;
+  align-items: baseline;
+  white-space: nowrap;
+}
+.katex-display > .katex > .katex-html:has(> .tag)::before {
+  content: '';
+  flex: 1 0 0;
+}
+.katex-display > .katex > .katex-html:has(> .tag) > .base {
+  flex: none;
+}
+.katex-display:not(.leqno) > .katex > .katex-html > .tag,
+.katex-display.leqno > .katex > .katex-html > .tag {
+  position: static;
+  flex: 1 0 0;
+  min-width: max-content;
+  text-align: right;
+}
+.katex-display > .katex > .katex-html > .tag::before {
+  content: '';
+  display: inline-block;
+  width: .8em;
+}
+.katex-display.leqno > .katex > .katex-html:has(> .tag) {
+  flex-direction: row-reverse;
+}
+.katex-display.leqno > .katex > .katex-html > .tag {
+  text-align: left;
+}
+/* KaTeX's table strut and compensating negative margin otherwise leave
+   two extra scrollable pixels beyond the last number in align/gather. */
+.katex-html > .tag > .vlist-t2 { margin-right: 0; }
+.katex-html > .tag > .vlist-t2 > .vlist-r > .vlist-s { min-width: 0; width: 0; }
+.katex-display .katex-html > .tag :is(.mord.text, .eqn-num),
+:is(.math-block > .eqnum, .mdtex-equation-number, .mdtex-block-equation-number, .ag-equation-number) {
+  font-family: var(--equation-face, 'KaTeX_Main', serif);
+  font-weight: 400;
+  font-style: normal;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--ui-muted, currentColor);
+  white-space: nowrap;
+}
+:is(.katex, .math-block, .mdtex-formula-slot, pre, code, kbd, samp) {
+  text-autospace: no-autospace;
+}
+/* External numbers use the same centering rule. Allow the left margin to
+   collapse first, then scroll just the formula when the text cannot fit. */
+:is(.math-block:has(> .eqnum), .markdown-body .mdtex-equation.numbered,
+  .mdtex-block-equation-collapsed.numbered, .mdtex-block-equation-live.numbered,
+  .ag-formula:has(> .ag-equation-number)) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(max-content, 1fr);
+  align-items: center;
+  column-gap: 0;
+}
+:is(.math-block:has(> .eqnum), .ag-formula:has(> .ag-equation-number)) > .katex-display,
+.mdtex-equation.numbered > .mdtex-equation-body {
+  grid-column: 2;
+  min-width: 0;
+}
+:is(.math-block > .eqnum, .mdtex-equation-number, .mdtex-block-equation-number, .ag-equation-number) {
+  grid-column: 3;
+  justify-self: end;
+  margin-inline-start: .8em;
+}
+@media screen {
+  .math-block > .katex-display,
+  .mdtex-equation-body .katex-display,
+  .mdtex-block-equation-collapsed-body > .katex-display,
+  .mdtex-block-equation-live-body > .katex-display {
+    overflow: auto hidden;
+    scrollbar-width: thin;
+  }
+}

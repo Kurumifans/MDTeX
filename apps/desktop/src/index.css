@@ -1,0 +1,421 @@
+:root {
+  color-scheme: dark;
+  --sans:
+    'Segoe UI Variable Text', 'Aptos', 'Trebuchet MS', 'Segoe UI', sans-serif;
+  --serif:
+    'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', 'Times New Roman',
+    serif;
+  --mono:
+    'JetBrains Mono Variable', 'Noto Sans SC Variable', 'Cascadia Code', 'Consolas', monospace;
+  --radius-0: 0;
+  --radius-1: 4px;
+  --radius-2: 6px;
+  --radius-3: 8px;
+  --radius-4: 10px;
+  --radius-5: 12px;
+  --radius-pill: 999px;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* One semantic palette for application chrome, source, and document surfaces. */
+:root:not([data-theme]), :root[data-theme='warm'], .theme-preset-swatch[data-theme='warm'] {
+  color-scheme: light;
+  --ui-bg: #f1f3ef;
+  --ui-surface: #f7f8f5;
+  --ui-elevated: #fffefa;
+  --ui-hover: #e9ede7;
+  --ui-active: #e8f0e9;
+  --ui-border: #dce2d9;
+  --ui-text: #29352e;
+  --ui-muted: #59645c;
+  --ui-accent: #2d6652;
+  --ui-accent-soft: #e4eee6;
+  --ui-selection: #cfe2d6;
+  --ui-scrollbar: #bec9bd;
+  --ui-scrim: #17271e26;
+  --ui-shadow: 0 18px 48px #1d30232b, 0 2px 8px #1d30230d;
+  --ui-warning: #865714;
+  --ui-warning-soft: #f7efdc;
+  --ui-error: #aa3c37;
+  --ui-error-soft: #f8e9e6;
+}
+:root[data-theme='graphite'], .theme-preset-swatch[data-theme='graphite'] {
+  color-scheme: dark;
+  --ui-bg: #151c1b;
+  --ui-surface: #1a2321;
+  --ui-elevated: #202a27;
+  --ui-hover: #2a3630;
+  --ui-active: #2b4035;
+  --ui-border: #34423a;
+  --ui-text: #e3eae4;
+  --ui-muted: #b8c7bd;
+  --ui-accent: #9ccfb2;
+  --ui-accent-soft: #293e32;
+  --ui-selection: #3a5645;
+  --ui-scrollbar: #52665a;
+  --ui-scrim: #060c0970;
+  --ui-shadow: 0 18px 48px #0006, 0 2px 8px #0003;
+  --ui-warning: #e6c178;
+  --ui-warning-soft: #3a3324;
+  --ui-error: #ffb9b0;
+  --ui-error-soft: #422c2b;
+}
+/* A near-white warm paper, with substantially less yellow than the old warm theme. */
+:root[data-theme='ivory'], .theme-preset-swatch[data-theme='ivory'] {
+  color-scheme: light;
+  --ui-bg: #f7f4ef;
+  --ui-surface: #fbf8f2;
+  --ui-elevated: #fffdf8;
+  --ui-hover: #efe9df;
+  --ui-active: #eee5d8;
+  --ui-border: #dfd8cc;
+  --ui-text: #38332d;
+  --ui-muted: #655b50;
+  --ui-accent: #7b532d;
+  --ui-accent-soft: #f0e8dd;
+  --ui-selection: #e4d7c4;
+  --ui-scrollbar: #c8beaf;
+  --ui-scrim: #30251a26;
+  --ui-shadow: 0 18px 48px #45332122, 0 2px 8px #4533210d;
+  --ui-warning: #815914;
+  --ui-warning-soft: #f7eed8;
+  --ui-error: #9e3d36;
+  --ui-error-soft: #f8e7e1;
+}
+/* Neutral charcoal surfaces restore the earlier graphite hue without its gradients. */
+:root[data-theme='slate'], .theme-preset-swatch[data-theme='slate'] {
+  color-scheme: dark;
+  --ui-bg: #101115;
+  --ui-surface: #17191d;
+  --ui-elevated: #1c1e24;
+  --ui-hover: #282b32;
+  --ui-active: #2c303a;
+  --ui-border: #363a44;
+  --ui-text: #d7deea;
+  --ui-muted: #b1b8c6;
+  --ui-accent: #acbbd4;
+  --ui-accent-soft: #2b303c;
+  --ui-selection: #35425b;
+  --ui-scrollbar: #565d6b;
+  --ui-scrim: #04050870;
+  --ui-shadow: 0 18px 48px #0006, 0 2px 8px #0003;
+  --ui-warning: #e2c187;
+  --ui-warning-soft: #383126;
+  --ui-error: #f6b0a4;
+  --ui-error-soft: #422e2e;
+}
+:root {
+  --document-font: 'STIX Two Text Variable', 'Noto Serif SC Variable', 'Times New Roman', 'SimSun', serif;
+  --document-size: 18px;
+  --document-leading: 1.65;
+  --document-h1: 34px;
+  --document-h2: 25px;
+  --document-h3: 21px;
+  --app-bg: var(--ui-bg);
+  --app-bg-soft: var(--ui-bg);
+  --app-glow-primary: transparent;
+  --app-glow-secondary: transparent;
+  --chrome-border: var(--ui-border);
+  --chrome-surface: var(--ui-surface);
+  --chrome-highlight: none;
+  --chrome-shadow: none;
+  --chrome-shadow-soft: none;
+  --chrome-control-border: var(--ui-border);
+  --chrome-control-bg: transparent;
+  --chrome-control-hover-border: var(--ui-border);
+  --chrome-control-hover-bg: var(--ui-hover);
+  --chrome-control-active-border: var(--ui-border);
+  --chrome-control-active-bg: var(--ui-accent-soft);
+  --chrome-strip-bg: var(--ui-surface);
+  --chrome-panel-header-bg: var(--ui-surface);
+  --titlebar-button-hover-bg: var(--ui-hover);
+  --tab-hover-bg: var(--ui-hover);
+  --tab-active-bg: var(--ui-accent-soft);
+  --tab-active-border: var(--ui-border);
+  --menu-surface: var(--ui-elevated);
+  --menu-rail-bg: var(--ui-bg);
+  --menu-hover: var(--ui-hover);
+  --overlay-bg: var(--ui-scrim);
+  --drop-overlay-bg: var(--ui-scrim);
+  --drop-card-bg: var(--ui-elevated);
+  --drop-card-shadow: var(--ui-shadow);
+  --menu-shadow: var(--ui-shadow);
+  --context-shadow: var(--ui-shadow);
+  --divider-bg: var(--ui-border);
+  --scrollbar-thumb: var(--ui-scrollbar);
+  --editor-subview-bg: var(--ui-surface);
+  --editor-subview-inset: none;
+  --window-close-hover-bg: #c93636;
+  --window-close-hover-text: #ffffff;
+  --heading-text: var(--ui-text);
+  --muted-text: var(--ui-muted);
+  --accent-strong: var(--ui-accent);
+  --accent-border: var(--ui-border);
+  --accent-border-strong: var(--ui-border);
+  --accent-bg: var(--ui-accent-soft);
+  --accent-bg-strong: var(--ui-accent-soft);
+  --active-border: var(--ui-border);
+  --active-bg: var(--ui-accent-soft);
+  --focus-border: var(--ui-accent);
+  --dirty-dot: var(--ui-warning);
+  --dirty-dot-bg: var(--ui-accent-soft);
+  --dirty-border: var(--ui-warning);
+  --ink: var(--ui-text);
+  --ink-strong: var(--ui-text);
+  --ink-muted: var(--ui-muted);
+  --preview-header-bg: var(--ui-surface);
+  --preview-control-border: var(--ui-border);
+  --preview-control-bg: transparent;
+  --preview-control-hover-border: var(--ui-border);
+  --preview-control-hover-bg: var(--ui-hover);
+  --preview-control-active-text: var(--ui-accent);
+  --preview-control-active-bg: var(--ui-accent-soft);
+  --preview-count-bg: var(--ui-accent-soft);
+  --preview-popover-bg: var(--ui-elevated);
+  --preview-popover-shadow: var(--ui-shadow);
+  --preview-link: var(--ui-accent);
+  --preview-link-unresolved: var(--ui-error);
+  --preview-citation: var(--ui-accent);
+  --preview-rule: var(--ui-border);
+  --preview-inline-bg: var(--ui-hover);
+  --preview-quote-border: var(--ui-accent);
+  --preview-quote-bg: var(--ui-accent-soft);
+  --preview-code-bg: var(--ui-hover);
+  --preview-code-fg: var(--ui-text);
+  --preview-media-shadow: none;
+  --preview-placeholder-bg: var(--ui-hover);
+  --preview-placeholder-loading-text: var(--ui-muted);
+  --preview-placeholder-error-text: var(--ui-error);
+  --preview-placeholder-error-bg: var(--ui-error-soft);
+  --preview-figure-control-border: var(--ui-border);
+  --preview-figure-control-bg: var(--ui-elevated);
+  --preview-figure-control-hover-bg: var(--ui-hover);
+  --preview-figure-control-shadow: none;
+  --preview-table-border: var(--ui-border);
+  --preview-table-row-border: var(--ui-border);
+  --preview-table-head-bg: var(--ui-accent-soft);
+  --preview-raw-border: var(--ui-border);
+  --preview-raw-bg: var(--ui-accent-soft);
+  --preview-equation-bg: transparent;
+  --preview-equation-border: transparent;
+  --bridge-bg: var(--ui-warning-soft);
+  --bridge-border: var(--ui-border);
+  --diagnostics-bg: var(--ui-surface);
+  --diagnostic-item-bg: var(--ui-warning-soft);
+  --diagnostic-item-border: var(--ui-border);
+  --diagnostic-badge-bg: var(--ui-warning-soft);
+  --diagnostic-badge-text: var(--ui-warning);
+  --diagnostic-error-bg: var(--ui-error-soft);
+  --diagnostic-error-text: var(--ui-error);
+  --export-item-bg: var(--ui-hover);
+  --context-bg: var(--ui-elevated);
+  --context-border: var(--ui-border);
+  --context-control-bg: var(--ui-surface);
+  --preview-surface: var(--ui-elevated);
+  --editor-surface: var(--ui-surface);
+  --writing-surface: var(--ui-elevated);
+  --editor-text: var(--ui-text);
+  --editor-text-strong: var(--ui-text);
+  --editor-text-muted: var(--ui-muted);
+  --editor-heading: var(--ui-text);
+  --editor-link: var(--ui-accent);
+  --editor-syntax: var(--ui-accent);
+  --editor-syntax-muted: var(--ui-muted);
+  --editor-invalid: var(--ui-error);
+  --editor-invalid-underline: var(--ui-error);
+  --editor-gutter-bg: transparent;
+  --editor-gutter-text: var(--ui-muted);
+  --editor-active-line-bg: var(--ui-accent-soft);
+  --editor-cursor: var(--ui-accent);
+  --editor-selection-bg: var(--ui-selection);
+  --editor-selection-text: var(--ui-text);
+  --editor-inline-hover-bg: var(--ui-accent-soft);
+  --editor-inline-hover-line: var(--ui-accent);
+  --editor-rule: var(--ui-border);
+  --editor-quote-border: var(--ui-accent);
+  --editor-inline-code-bg: var(--ui-hover);
+  --editor-widget-bg: transparent;
+  --editor-widget-border: var(--ui-border);
+  --editor-widget-hover-bg: var(--ui-hover);
+  --editor-widget-hover-border: var(--ui-border);
+  --editor-widget-meta-bg: var(--ui-accent-soft);
+  --editor-widget-meta-text: var(--ui-accent);
+  --editor-equation-source-bg: var(--ui-accent-soft);
+  --editor-equation-source-active-bg: var(--ui-accent-soft);
+  --editor-equation-source-delimiter: var(--ui-muted);
+  --editor-figure-bg: transparent;
+  --editor-figure-image-bg: var(--ui-surface);
+  --editor-table-bg: var(--ui-surface);
+  --editor-table-border: var(--ui-border);
+  --editor-widget-accent-bg: var(--ui-accent-soft);
+  --editor-widget-accent-bg-strong: var(--ui-accent-soft);
+  --editor-widget-accent-border: var(--ui-border);
+  --editor-reference-bg: transparent;
+  --editor-reference-text: var(--ui-accent);
+  --editor-reference-border: var(--ui-border);
+  --minimal-preview-panel-bg: var(--ui-elevated);
+  --preview-document-bg: var(--ui-elevated);
+  --preview-document-shadow: none;
+  --preview-document-border: var(--ui-border);
+  --toast-bg: var(--ui-elevated);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.mdtex-tex-monospace {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  font-variant-ligatures: none;
+}
+
+.mdtex-tex-framebox,
+.mdtex-tex-parbox {
+  display: inline-block;
+  max-width: 100%;
+  box-sizing: border-box;
+  vertical-align: middle;
+}
+
+.mdtex-tex-framebox {
+  border: 1px solid currentColor;
+  padding: 0.35em;
+}
+
+.mdtex-tex-parbox {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.mdtex-tex-parbox-content {
+  display: flex;
+  flex-direction: column;
+  min-height: inherit;
+}
+
+.mdtex-tex-small { font-size: 0.9em; }
+
+*::selection {
+  background: var(--editor-selection-bg);
+  color: var(--editor-selection-text);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  min-height: 100%;
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  color: var(--heading-text);
+  font: 16px/1.5 var(--sans);
+  background: var(--ui-bg);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+/* Theme-specific source colors, shared by CodeMirror and the adapter view.
+   Keep punctuation quieter than commands without fading it into the surface. */
+:root:not([data-theme]),
+:root[data-theme='warm'] {
+  --syntax-heading: #69338b;
+  --syntax-command: #174b91;
+  --syntax-comment: #386034;
+  --syntax-number: #8c3d14;
+  --syntax-code: #90345b;
+  --syntax-link: #005d65;
+  --syntax-mark: #704915;
+  --syntax-bracket: #48566c;
+  --syntax-operator: #83365b;
+}
+:root[data-theme='graphite'] {
+  --syntax-heading: #e0bcff;
+  --syntax-command: #a7c9ff;
+  --syntax-comment: #afd5a3;
+  --syntax-number: #ffc184;
+  --syntax-code: #edb6d1;
+  --syntax-link: #71d6d3;
+  --syntax-mark: #dac58e;
+  --syntax-bracket: #c0ccdc;
+  --syntax-operator: #efb3d1;
+}
+:root[data-theme='ivory'] {
+  --syntax-heading: #6f4384;
+  --syntax-command: #285985;
+  --syntax-comment: #5c6038;
+  --syntax-number: #914717;
+  --syntax-code: #943e62;
+  --syntax-link: #24646d;
+  --syntax-mark: #755723;
+  --syntax-bracket: #585c66;
+  --syntax-operator: #854064;
+}
+:root[data-theme='slate'] {
+  --syntax-heading: #d5afff;
+  --syntax-command: #8cbcff;
+  --syntax-comment: #9ac78d;
+  --syntax-number: #ffc184;
+  --syntax-code: #e8a5c5;
+  --syntax-link: #71d6d3;
+  --syntax-mark: #dac58e;
+  --syntax-bracket: #b0bdd0;
+  --syntax-operator: #e3a0c3;
+}
+/* Put structural marks first so nested headings, links and code retain their colors. */
+.mdtex-syn-mark { color: var(--syntax-mark); }
+.mdtex-syn-bracket { color: var(--syntax-bracket); }
+.mdtex-syn-operator { color: var(--syntax-operator); }
+.mdtex-syn-heading { color: var(--syntax-heading); font-weight: 700; }
+.mdtex-syn-strong { color: var(--syntax-heading); font-weight: 700; }
+.mdtex-syn-emphasis { color: var(--syntax-code); font-style: italic; }
+.mdtex-syn-command { color: var(--syntax-command); }
+.mdtex-syn-comment { color: var(--syntax-comment); font-style: italic; }
+.mdtex-syn-number { color: var(--syntax-number); }
+.mdtex-syn-code { color: var(--syntax-code); }
+.mdtex-syn-link { color: var(--syntax-link); text-decoration: underline; }
+.mdtex-syn-invalid { color: var(--editor-invalid); text-decoration: wavy underline; }
+
+
+/* Completion popups follow the active writing theme, including info panels. */
+.cm-tooltip.cm-tooltip-autocomplete,
+.cm-tooltip.cm-completionInfo {
+  color: var(--editor-text);
+  background: var(--context-bg);
+  border: 1px solid var(--context-border);
+  border-radius: 8px;
+  box-shadow: 0 6px 24px #0003;
+  font: 13px/1.5 var(--mono);
+}
+.cm-tooltip.cm-tooltip-autocomplete.mdtex-completion > ul { max-width: min(560px, 85vw); max-height: 300px; }
+.cm-tooltip.cm-tooltip-autocomplete.mdtex-completion > ul > li { padding: 5px 10px; }
+.cm-tooltip.cm-tooltip-autocomplete.mdtex-completion > ul > li[aria-selected] {
+  background: var(--editor-selection-bg);
+  color: var(--editor-text-strong);
+}
+.cm-tooltip.mdtex-completion .cm-completionDetail { color: var(--editor-text-muted); font-size: 11px; margin-left: 14px; }
+.cm-tooltip.mdtex-completion .cm-completionMatchedText { color: var(--syntax-command); text-decoration: none; font-weight: 700; }
+.cm-tooltip.mdtex-completion::after {
+  content: '↑↓ 选择 · Enter / Tab 确认 · Esc 关闭';
+  display: block;
+  padding: 5px 10px;
+  border-top: 1px solid var(--context-border);
+  color: var(--editor-text-muted);
+  font: 11px/1.5 var(--sans);
+}
+.cm-snippetField { background-color: var(--editor-selection-bg); }
+html[lang='en'] .cm-tooltip.mdtex-completion::after {
+  content: '↑↓ Select · Enter / Tab Accept · Esc Close';
+}
+

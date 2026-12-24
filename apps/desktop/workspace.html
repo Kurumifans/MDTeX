@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self';style-src 'self' 'unsafe-inline';object-src 'none'"
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>MDTeX</title>
+  </head>
+  <body>
+    <div id="shell"><header>
+      <button data-act="menu" class="brand" title="MDTeX 菜单">
+        <img
+          src="/app-icon-24.png"
+          srcset="/app-icon-48.png 2x, /app-icon-128.png 3x"
+          width="24"
+          height="24"
+          alt=""
+          draggable="false"
+        />
+        <span>MDTeX</span><svg viewBox="0 0 16 16"><path d="m5 7 3 3 3-3" /></svg>
+      </button>
+      <button data-act="open" title="打开文件 (Ctrl+O)">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 18V6a2 2 0 0 1 2-2h4l3 3h7a2 2 0 0 1 2 2M3 18l3-7h16l-3 8H4Z" />
+        </svg>
+      </button>
+      <button id="back" title="向左滚动标签" aria-label="向左滚动标签" hidden>
+        <svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6" /></svg>
+      </button>
+      <div id="documents" role="tablist" aria-label="打开的文档"></div>
+      <button id="forward" title="向右滚动标签" aria-label="向右滚动标签" hidden>
+        <svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></svg>
+      </button>
+      <button data-act="newMenu" title="新建文稿">
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" /></svg>
+      </button>
+      <div class="drag"></div>
+      <div class="controls">
+        <button data-act="min" title="最小化">
+          <svg viewBox="0 0 16 16"><path d="M2 8.5h12" /></svg>
+        </button>
+        <button data-act="max" title="最大化">
+          <svg viewBox="0 0 16 16">
+            <rect x="2.5" y="2.5" width="11" height="11" rx="1" />
+            <path d="M5 5V2h9v9h-3M2 5h9v9H2Z" />
+          </svg>
+        </button>
+        <button data-act="quit" title="关闭窗口">
+          <svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3 3 13" /></svg>
+        </button>
+      </div>
+    </header></div>
+    <script type="module" src="/src/desktop.ts"></script>
+  </body>
+</html>

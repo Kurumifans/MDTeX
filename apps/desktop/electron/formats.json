@@ -1,0 +1,14 @@
+[
+  {"id":"markdown","name":"Markdown","engine":"markdown","extensions":["md","markdown"],"edit":"text","source":true,"convert":["txt","docx","epub","pdf"],"loader":"markdown","sample":"notes.md","tools":["pandoc"]},
+  {"id":"tex","name":"LaTeX","engine":"tex","extensions":["tex"],"edit":"text","source":true,"convert":["epub","pdf"],"loader":"tex","sample":"main.tex","tools":["pdflatex","pandoc"]},
+  {"id":"txt","name":"Text","engine":"reader","extensions":["txt"],"edit":"text","convert":["md","docx","epub"],"loader":"text","sample":"lines.txt","tools":["pandoc"]},
+  {"id":"docx","name":"Word","engine":"reader","extensions":["docx"],"edit":"runs","convert":["txt","md","epub"],"loader":"word","sample":"word.docx","archive":true,"tools":["pandoc"]},
+  {"id":"epub","name":"EPUB","engine":"reader","extensions":["epub"],"convert":["txt","md","docx","azw3"],"loader":"epub","sample":"book.epub","archive":true,"tools":["ebook-convert"]},
+  {"id":"mobi","name":"Mobipocket","engine":"reader","extensions":["mobi"],"convert":["epub","azw3","txt","md","docx"],"loader":"mobi","sample":"kindle.mobi","archive":true,"tools":["ebook-convert"]},
+  {"id":"azw3","name":"Kindle","engine":"reader","extensions":["azw3"],"convert":["epub","txt","md","docx"],"loader":"mobi","sample":"kindle.azw3","archive":true,"tools":["ebook-convert"]},
+  {"id":"book","name":"Book","engine":"reader","extensions":["azw","prc"],"convert":["epub","azw3","txt","md"],"loader":"mobi","sample":"kindle.prc","archive":true,"tools":["ebook-convert"]},
+  {"id":"fb2","name":"FictionBook","engine":"reader","extensions":["fb2","fbz","fb2z","fb2.zip"],"convert":["epub","azw3","txt","md"],"loader":"fiction","sample":"book.fb2","archive":true,"tools":["pandoc"]},
+  {"id":"comic","name":"Comic","engine":"reader","extensions":["cbz","cbr","cb7","cbt"],"loader":"fixed","sample":"book.cbz","archive":true},
+  {"id":"djvu","name":"DjVu","engine":"reader","extensions":["djvu","djv"],"loader":"fixed","sample":"book.djvu","archive":true},
+  {"id":"xhtml","name":"XHTML","engine":"reader","extensions":["xhtml","xht"],"loader":"xhtml","sample":"article.xhtml"}
+]

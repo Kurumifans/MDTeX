@@ -1,0 +1,9 @@
+\begin{figure}[t]
+\centering
+\framebox{\parbox{0.94\textwidth}{\centering\vspace{8pt}\textbf{Figure 1 Panel Layout (\texttt{figures/forecast\_error\_rigidity.pdf})}\\[4pt]
+\small (a) Protons ($1\text{--}100\;\mathrm{GV}$): Direct lag map outperforms persistence across all bins above $5.37\;\mathrm{GV}$ ($0.523\%$ vs.\ $0.628\%$), while persistence is lowest below $2.97\;\mathrm{GV}$ ($0.906\%$) and the LSTM control exhibits elevated low-rigidity error ($>2.5\%$ below $1.5\;\mathrm{GV}$).\\
+(b) Helium ($1.71\text{--}100\;\mathrm{GV}$): Both the direct lag map ($1.107\%$ for $\le 13\;\mathrm{GV}$) and LSTM control ($1.084\%$) consistently reduce error below persistence ($1.358\%$) across the entire rigidity spectrum.\\
+(c) Electrons ($1\text{--}41.9\;\mathrm{GV}$): The 66-bin direct lag map improves upon persistence in 9 of 10 native bins, achieving $18\%\text{--}27\%$ relative error reductions above $5.9\;\mathrm{GV}$.\vspace{8pt}}}
+\caption{One-day-ahead forecast MARE (\%) as a function of native rigidity bin on measured test dates (August 6, 2018 to October 29, 2019). Panels (a) and (b) compare the 56-output joint direct lag map, the matched-input LSTM control, and 1-day persistence for protons and helium. Panel (c) shows the 66-output electron extension evaluated on the identical calendar split.}
+\label{fig:forecast_rigidity}
+\end{figure}

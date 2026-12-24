@@ -1,0 +1,379 @@
+@import './typography.css';
+
+:is(.tex-preview, main:not(.tex-split) .cm-editor)
+  :is(
+    .paper-title,
+    .paper-author,
+    .paper-email,
+    .paper-affiliation,
+    .paper-date,
+    .paper-heading,
+    .paper-minor,
+    .paper-entry,
+    .paper-tocline,
+    .paper-subhead,
+    .paper-bibliography,
+    .paper-contents,
+    .paper-abstract,
+    .paper-keywords,
+    .paper-caption,
+    .paper-ack,
+    .paper-bibkey,
+    .paper-front
+  ) {
+  display: block;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+:is(.tex-preview, main:not(.tex-split) .cm-editor)
+  :is(.paper-title, .paper-heading, .paper-minor, .paper-subhead) {
+  font-weight: 650;
+  line-height: 1.35;
+  margin: 1em 0 0.5em;
+  letter-spacing: -0.015em;
+}
+.paper-title {
+  font-size: 1.65em;
+  text-align: center;
+}
+.paper-heading {
+  font-size: 1.44em;
+}
+.paper-minor {
+  font-size: 1.22em;
+}
+.paper-author,
+.paper-email,
+.paper-affiliation,
+.paper-date {
+  text-align: center;
+  line-height: 1.55;
+}
+.paper-affiliation,
+.paper-email,
+.paper-date,
+.paper-contents,
+.paper-small,
+.paper-footnote,
+.paper-caption,
+.paper-abstract {
+  font-size: 0.88em;
+  line-height: 1.6;
+}
+.paper-affiliation,
+.paper-date,
+.paper-small,
+.paper-footnote,
+.paper-caption {
+  color: var(--ui-muted);
+}
+.paper-code,
+.paper-pre {
+  font:
+    0.89em/1.55 Consolas,
+    monospace;
+  background: var(--ui-bg);
+  border-radius: 4px;
+  padding: 1px 4px;
+}
+.paper-pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.paper-email,
+.paper-citation,
+.paper-ref,
+.paper-url,
+.paper-bibkey {
+  color: var(--ui-accent);
+  overflow-wrap: anywhere;
+}
+.paper-unresolved {
+  color: var(--ui-warning);
+}
+.paper-caps {
+  font-variant: small-caps;
+}
+.paper-sans {
+  font-family: 'Segoe UI', sans-serif;
+}
+.paper-step {
+  font-weight: 600;
+}
+.paper-step:before {
+  content: '\A';
+  white-space: pre;
+}
+.paper-entry {
+  margin: 0.6em 0;
+  padding-left: 1.2em;
+  text-indent: -1.2em;
+}
+.paper-grid {
+  overflow: auto;
+  max-width: 100%;
+  margin: 1em auto;
+}
+.paper-table {
+  font-size: 0.9em;
+  line-height: 1.45;
+  margin: auto;
+  border-collapse: collapse;
+  border-block: 1.5px solid currentColor;
+}
+.paper-td {
+  white-space: normal;
+  padding: 0.4em 0.65em;
+  border-bottom: 1px solid var(--ui-border);
+  text-align: center;
+}
+.paper-tr:first-child .paper-td {
+  border-bottom: 1px solid currentColor;
+}
+.paper-subfig,
+:is(.tex-preview, main:not(.tex-split) .cm-editor) .image {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: middle;
+  text-align: center;
+}
+:is(.tex-preview, main:not(.tex-split) .cm-editor) .image img {
+  max-width: 100%;
+  height: auto;
+}
+.paper-subfig .image {
+  width: 100% !important;
+}
+.paper-drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 1em auto;
+  color: var(--ui-text);
+}
+.paper-unsupported {
+  display: block;
+  white-space: pre-wrap;
+  overflow: auto;
+  max-height: 15em;
+  font:
+    13px/1.6 Consolas,
+    monospace;
+  color: var(--ui-warning);
+  background: var(--ui-bg);
+}
+
+:is(.tex-preview, main:not(.tex-split) .cm-editor) .paper-unsupported {
+  white-space: normal;
+  max-height: none;
+  background: transparent;
+}
+.paper-unsupported summary {
+  cursor: pointer;
+  color: var(--ui-muted);
+  font:
+    12px/1.8 'Segoe UI',
+    sans-serif;
+}
+.paper-unsupported pre {
+  white-space: pre-wrap;
+  max-height: 240px;
+  overflow: auto;
+}
+
+.paper-equation {
+  display: block;
+  overflow-x: auto;
+  text-align: center;
+}
+.paper-equation .math-block {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+:is(.tex-preview, main:not(.tex-split) .cm-editor) .image canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+:is(.tex-preview, main:not(.tex-split) .cm-editor) .paper-entry {
+  font-size: 0.88em;
+  line-height: 1.6;
+  margin-bottom: 0.3em;
+}
+
+.paper-citation.raised {
+  font-size: 0.76em;
+  vertical-align: super;
+}
+.paper-citation:hover,
+.paper-entry .paper-bibkey:hover {
+  text-decoration: underline;
+}
+.tex-preview .paper-citation,
+.paper-entry .paper-bibkey {
+  cursor: pointer;
+}
+.paper-entry[data-cites] {
+  text-indent: 0;
+  padding-left: 3.5em;
+  position: relative;
+}
+.paper-entry[data-cites] > .paper-bibkey {
+  position: absolute;
+  left: 0;
+  width: 3em;
+  text-align: right;
+}
+.citation-card {
+  position: fixed;
+  z-index: 1000;
+  max-width: min(430px, 92vw);
+  max-height: 42vh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  border-radius: 12px;
+  box-shadow: 0 6px 28px #0003;
+  padding: 14px 16px;
+  font: 14px/1.6 system-ui;
+}
+.citation-card div:not(:first-child) {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #8884;
+}
+.citation-card button {
+  font: inherit;
+  font-size: 12px;
+  color: var(--ui-accent);
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: 5px 10px 0 0;
+}
+.citation-card button:hover {
+  text-decoration: underline;
+}
+.cm-tooltip-autocomplete {
+  max-width: min(680px, 90vw);
+}
+
+.paper-bibliography > .paper-entry {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 4em;
+}
+.paper-table {
+  border: 0;
+  font-variant-numeric: lining-nums tabular-nums;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.paper-table.ruled {
+  border-block: 3px double currentColor;
+}
+.paper-tr .paper-td,
+.paper-tr:first-child .paper-td {
+  border-bottom: 0;
+}
+.paper-grid {
+  overflow: auto;
+}
+.paper-td.numeric {
+  white-space: nowrap;
+}
+.image img,
+.image canvas {
+  cursor: zoom-in;
+}
+.image.graphic-fit img,
+.image.graphic-sized img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+}
+.image.graphic-sized img {
+  object-fit: fill;
+}
+:is(.tex-preview, main:not(.tex-split) .cm-editor) .caption {
+  display: inline;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: lining-nums;
+  font-weight: 400;
+}
+:is(.tex-preview, main:not(.tex-split) .cm-editor) .paper-subfig {
+  text-align: center;
+  vertical-align: top;
+}
+[data-xref] {
+  color: var(--ui-accent);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 28%, transparent);
+  text-underline-offset: 0.16em;
+}
+[data-xref]:hover {
+  text-decoration-color: currentColor;
+}
+.object-card {
+  width: max-content;
+  max-width: min(540px, 86vw);
+  max-height: 55vh;
+  overscroll-behavior: contain;
+}
+.object-card strong {
+  display: block;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+}
+.object-card p {
+  font:
+    15px/1.4 'MDTeX Latin Modern', 'Microsoft YaHei',
+    serif;
+  margin: 0.4em 0;
+  color: var(--ui-muted);
+}
+.object-card section {
+  max-height: 31vh;
+  overflow: auto;
+  margin: 6px auto;
+}
+.object-card section .image {
+  width: auto !important;
+  max-width: 100%;
+  margin: 0 auto;
+}
+.object-card img,
+.object-card canvas {
+  max-height: 28vh;
+  max-width: 100%;
+}
+.object-card section div {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+.object-card [data-xref] {
+  pointer-events: none;
+}
+/* Only the outer media box owns float alignment. Never center inline icons
+   or individual panels within a row of subfigures. */
+:is(.tex-preview, main:not(.tex-split) .cm-editor) .image[data-float-align] {
+  display: block;
+  margin-inline: auto;
+}
+:is(.tex-preview, main:not(.tex-split) .cm-editor) [data-float-align="left"]:is(.image, .paper-grid),
+[data-float-align="left"] > .paper-table { margin-left: 0 }
+:is(.tex-preview, main:not(.tex-split) .cm-editor) [data-float-align="right"]:is(.image, .paper-grid),
+[data-float-align="right"] > .paper-table { margin-right: 0 }
+:is(.tex-preview, main:not(.tex-split) .cm-editor) .caption {
+  margin: 0;
+  white-space: pre;
+}
+
+.paper-subfig { white-space: normal; }
+.paper-subfig > .image { margin-block: 0; }

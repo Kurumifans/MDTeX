@@ -1,0 +1,95 @@
+.agent-picker[popover] {
+  --blue:#0089fc; --ink:#0469bd; --thumb:28px;
+  --point:calc(14px + (100% - 28px)*var(--amount,0));
+  position:fixed; inset:auto; margin:0; box-sizing:border-box;
+  width:min(256px,calc(100vw - 20px)); max-height:calc(100vh - 16px); overflow:auto;
+  padding:7px 12px 10px; background:color-mix(in srgb,var(--ui-elevated,var(--ui-surface)) 94%,transparent);
+  color:var(--ui-text); backdrop-filter:blur(18px) saturate(130%);
+  border:1px solid color-mix(in srgb,currentColor 19%,transparent); border-radius:17px;
+  box-shadow:0 6px 22px #0002,0 1px 2px #0001;
+  text-align:center; font:12px/1.4 'Segoe UI','Microsoft YaHei UI',sans-serif;
+  scrollbar-width:thin; transform-origin:22% 100%; isolation:isolate;
+}
+[data-scheme=dark] .agent-picker[popover] {
+  --ink:#99caff;
+  background:color-mix(in srgb,var(--ui-elevated,var(--ui-surface)) 86%,#aaa 14%);
+}
+#appearance .agent-picker { transform-origin:85% 0 }
+.agent-picker[popover]:not(:popover-open) {opacity:0;transform:scale(.97);pointer-events:none}
+.agent-picker[popover] {transition:opacity .1s,transform .1s,display .1s allow-discrete,overlay .1s allow-discrete}
+.agent-picker:popover-open { animation:picker-in .17s cubic-bezier(.2,.85,.32,1.1) }
+@keyframes picker-in { from { opacity:0; transform:translateY(3px) scale(.95) } to {opacity:1;transform:none} }
+:is(#agent-panel,#appearance) .agent-picker button {
+  display:flex; align-items:center; justify-content:center; color:inherit; background:transparent;
+  border:0; border-radius:50%; font:inherit; cursor:pointer; min-width:0; height:26px; width:26px;
+  padding:5px; transition:background .14s,color .14s,transform .15s; line-height:1;
+}
+:is(#agent-panel,#appearance) .agent-picker button:hover:not(:disabled) { background:var(--ui-hover) }
+:is(#agent-panel,#appearance) .agent-picker button:active { transform:scale(.92) }
+:is(#agent-panel,#appearance) .agent-picker [hidden] { display:none!important }
+.agent-picker :is(.level-head,.levels) { display:flex; align-items:center; justify-content:space-between; gap:8px }
+.agent-picker .level-head {margin-inline:-4px}
+:is(#agent-panel,#appearance) .agent-picker .level-head strong { font-size:14px; font-weight:600; color:var(--ink) }
+:is(#agent-panel,#appearance) .agent-picker button.pick-name {
+  margin:-3px auto 9px; opacity:.8; height:19px; padding:0 5px; width:auto; gap:1px; border-radius:8px; font-weight:400
+}
+:is(#agent-panel,#appearance) .agent-picker svg {
+  width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:1.6; stroke-linejoin:round; stroke-linecap:round
+}
+:is(#agent-panel,#appearance) .agent-picker .pick-name svg {width:10px;height:10px}
+:is(#agent-panel,#appearance) .agent-picker .quick svg {fill:transparent;transition:fill .16s,color .16s}
+:is(#agent-panel,#appearance) .agent-picker.fast .quick svg {fill:currentColor;color:var(--ink);animation:bolt-pop .26s ease-out}
+.agent-picker .reset:hover svg {transform:rotate(-32deg)}
+.agent-picker .reset svg {transition:transform .2s}
+@keyframes bolt-pop { 0% {transform:scale(.75)} 50% {transform:scale(1.16)} 100% {transform:none} }
+.agent-picker .effort-rail { position:relative;flex:1;min-width:0;height:var(--thumb);border-radius:20px }
+.agent-picker .effort-rail::before,.agent-picker .effort-fill {
+  content:''; position:absolute; inset:2px 0; border-radius:16px;
+  background:color-mix(in srgb,var(--ui-text) 12%,transparent); box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ui-text) 14%,transparent)
+}
+.agent-picker .effort-fill {
+  width:var(--point);overflow:hidden;background:var(--blue);box-shadow:none;border-radius:16px 0 0 16px;
+  transition:width .18s cubic-bezier(.2,.8,.25,1)
+}
+.agent-picker .marks { position:absolute;inset:0 12px;display:flex;align-items:center;justify-content:space-between;pointer-events:none }
+.agent-picker .marks i { width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.4 }
+.agent-picker[data-minimum=true] .effort-fill {opacity:0}
+.agent-picker[data-minimum=true].fast .thumb {box-shadow:0 0 0 1.5px var(--blue),0 1px 4px #0002}
+.agent-picker .flow { display:none; position:absolute; inset:0 0 0 -4px }
+.agent-picker.fast:not([data-minimum=true]) .flow { display:block }
+.agent-picker .flow i { position:absolute; inset-inline:0; height:2px; animation:rail-flow linear infinite }
+.agent-picker .flow i::before { content:'';display:block;border-radius:50%;width:2px;height:2px;background:white }
+.agent-picker .flow i:nth-child(3n)::before {width:1.5px;height:1.5px}
+@keyframes rail-flow {
+  from {transform:translateX(0);opacity:0}
+  18% {opacity:.75} 78% {opacity:.44}
+  to {transform:translateX(100%);opacity:0}
+}
+.agent-picker .thumb {
+  position:absolute; top:0; left:var(--point); margin-left:-14px; width:var(--thumb); height:var(--thumb);
+  border-radius:50%; background:white; box-shadow:0 1px 4px #0002;
+  transition:left .18s cubic-bezier(.2,.8,.25,1),transform .12s;
+}
+.agent-picker .effort-rail:has(input:active) .thumb { transform:scale(1.06);transition-duration:.08s }
+.agent-picker .effort-rail:has(input:active) .effort-fill { transition-duration:.08s }
+:is(#agent-panel,#appearance) .agent-picker input[type=range] {
+  position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:none;background:transparent;appearance:none;cursor:pointer;border-radius:20px
+}
+.agent-picker input::-webkit-slider-thumb { appearance:none;width:var(--thumb);height:var(--thumb);background:transparent }
+:is(#agent-panel,#appearance) .agent-picker button.infinite {
+  width:28px;height:28px;border-radius:50%;background:#fff;color:#585858;box-shadow:0 1px 3px #0002
+}
+:is(#agent-panel,#appearance) .agent-picker button.infinite[aria-pressed=true] {background:var(--blue);color:white}
+:is(#agent-panel,#appearance) .agent-picker.choices {padding:6px;max-height:min(340px,calc(100vh - 24px));border-radius:15px}
+:is(#agent-panel,#appearance) .agent-picker.choices button {width:100%;justify-content:space-between;padding:6px 11px;height:32px;border-radius:10px}
+.agent-picker.choices [aria-pressed=true]::after {content:'✓';color:var(--ink)}
+:is(#agent-panel,#appearance) button.agent-chip[aria-haspopup] {
+  padding:4px 9px;display:inline-flex;align-items:center;gap:4px;border-radius:20px;
+  background:color-mix(in srgb,var(--ui-text) 9%,transparent);font-size:12px;max-width:100%;white-space:nowrap;overflow:hidden;height:26px
+}
+:is(#agent-panel,#appearance) button.agent-chip.fast svg {fill:currentColor;stroke:currentColor;width:13px;height:13px;animation:bolt-pop .22s ease-out}
+:is(#agent-panel,#appearance) button.agent-chip:hover {background:var(--ui-hover)}
+@media (prefers-reduced-motion:reduce) {
+  .agent-picker[popover],.agent-picker *,button.agent-chip.fast svg {animation:none!important;transition:none!important}
+  .agent-picker.fast .flow {display:none}
+}

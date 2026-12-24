@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+ <defs>
+  <linearGradient id="sheet" x1="16%" y1="0%" x2="92%" y2="100%">
+   <stop stop-color="#309FFF"/><stop offset=".54" stop-color="#196BED"/><stop offset="1" stop-color="#1F39B6"/>
+  </linearGradient>
+ </defs>
+ <path fill="url(#sheet)" d="M33 4H83Q87 4 90 7L109 26Q112 29 112 33V107Q112 124 95 124H33Q16 124 16 107V21Q16 4 33 4Z"/>
+ <path fill="#fff" fill-opacity=".64" d="M85 4.25Q87.5 4.5 90 7L109 26Q111.5 28.5 111.75 31H96Q85 31 85 20Z"/>
+ <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+  <path transform="translate(64 68) scale(1.24) translate(-64 -58)" stroke-width="8" d="M38 39L50 77L64 45L78 77L90 39"/>
+  
+ </g>
+</svg>

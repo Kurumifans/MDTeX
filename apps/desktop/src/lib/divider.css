@@ -1,0 +1,15 @@
+/* Extend the hit area into the pane on the right, away from the scrollbar. */
+.pane-divider {
+  position:absolute; inset-block:0; z-index:9; width:10px;
+  touch-action:none; cursor:col-resize; outline:none; -webkit-app-region:no-drag;
+}
+.split-handle { left:var(--source-width,50%) }
+.ag-divider { left:-1px }
+.pane-divider::after {
+  content:''; position:absolute; inset:0 auto 0 0; width:2px;
+  background:var(--ui-accent); opacity:0; transition:opacity 120ms ease-out;
+}
+.pane-divider:is(:hover,:focus-visible)::after { opacity:.82 }
+.pane-divider.dragging::after { opacity:1; transition:none }
+body.resizing-pane,body.resizing-pane * { cursor:col-resize!important; user-select:none!important }
+@media (prefers-reduced-motion:reduce) { .pane-divider::after { transition:none } }

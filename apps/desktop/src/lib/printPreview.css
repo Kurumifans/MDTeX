@@ -1,0 +1,112 @@
+#md-print {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  font:
+    13px 'Segoe UI',
+    'Microsoft YaHei UI',
+    sans-serif;
+}
+#md-print[open] {
+  display: grid;
+  grid-template-rows: 48px minmax(0, 1fr);
+}
+#md-print nav {
+  -webkit-app-region: no-drag;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(6, auto) minmax(0, 1fr);
+  align-items: center;
+  gap: 4px;
+  padding: 0 14px;
+  background: var(--ui-elevated);
+  border-bottom: 1px solid var(--ui-border);
+}
+#md-print nav > div {
+  display: flex;
+  gap: 4px;
+  justify-self: end;
+}
+#md-print button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 10px;
+  cursor: pointer;
+}
+#md-print button:not(.pdf-print):enabled:hover {
+  background: var(--ui-hover);
+}
+#md-print button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+#md-print nav > button:first-child {
+  justify-self: start;
+}
+#md-print .pdf-save {
+  border: 1px solid var(--ui-border);
+}
+#md-print .pdf-print {
+  background: var(--ui-text);
+  color: var(--ui-surface);
+}
+#md-print button:has(svg) { padding: 0; width: 32px; }
+#md-print button svg { display: block; width: 18px; height: 18px; pointer-events: none; }
+#md-print .zoom-reset {
+  width: 58px;
+  padding: 0;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 720px) {
+  #md-print nav { display: flex; overflow-x: auto; }
+  #md-print nav > * { flex: none; }
+  #md-print nav > button:first-child { margin-right: auto; }
+  #md-print nav > div { margin-left: auto; }
+}
+#md-print .zoom-out {
+  margin-left: 16px;
+}
+#md-print output {
+  min-width: 54px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+#md-print > div {
+  overflow: auto;
+  padding: 20px;
+  outline: none;
+  background: #80808020;
+  scrollbar-gutter: stable;
+}
+#md-print canvas {
+  display: block;
+  margin: auto;
+  box-shadow: 0 2px 12px #0002;
+}
+#md-print > span:not(:empty) {
+  position: absolute;
+  bottom: 20px;
+  justify-self: center;
+  padding: 8px 16px;
+  max-width: 80%;
+  background: var(--ui-elevated);
+  color: var(--ui-text);
+  border: 1px solid var(--ui-border);
+  border-radius: 8px;
+}

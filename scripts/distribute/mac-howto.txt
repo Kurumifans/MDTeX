@@ -1,0 +1,21 @@
+MDTeX @VERSION@ · Apple Silicon 自用版
+与 Windows、Linux 共用同一份 Electron 应用。新增工作区、书签、统一搜索、跨文稿审阅、可选的多种 Agent、依赖检查和偏好迁移。
+升级前请保存修改并完全退出 MDTeX，将 ~/Applications/MDTeX.app 移到其他目录作为备份。保留“资源库”内的所有数据，安装后沿用原设置及对话。请在新问题中验证引用，旧回答的原文保持不变。
+在 Codex 回答中悬停预览文本引用，点击定位，按 ⌘[ 返回。LaTeX 支持标签，Markdown 和 TXT 支持短句或行号，Word 支持唯一正文短句，电子书和漫画支持章节或页序。
+适用于 M 系列 Mac，macOS 12 或更新系统。Codex 功能另需可在这台 Mac 上正常运行且已登录的 Codex CLI。
+
+安装
+1. 在 Mac 上用归档实用工具解压外层 ZIP。保留目录中的 MDTeX.app.zip，不要手动解压内层。
+2. 双击 Install.command。它会校验内层文件，在本机为应用做临时签名，验证通过后安装到 ~/Applications/MDTeX.app 并尝试打开。无需 sudo，不覆盖同名应用。若安装目录已有同名应用，请先退出并将旧应用移到其他位置。
+3. 自用版没有 Apple Developer ID 和公证。若系统拦截，请先确认来源及外层 SHA-256，再按 macOS 的“隐私与安全性”提示单独允许打开此文件。不要全局关闭安全保护。若传输改变了脚本权限，可在终端输入 /bin/bash 和一个空格，再将 Install.command 拖入终端回车。
+
+Codex
+安装后可双击 Check-Codex.command 检查本机 CLI 与登录状态。它只做握手和账号状态查询，不提交文稿，也不创建聊天。若提示未登录，在终端用 codex login 登录。
+从 Finder 启动也会查找 ~/.local/bin/codex、~/.codex/packages/standalone/current 和 Homebrew 等目录。打开本地文件，展开 Codex 侧栏，发送第一条消息时自动连接。打开侧栏本身不会发送文稿。已登录账号沿用本机 CLI。发出任务时，CLI 可读取和修改当前项目的文件并使用其模型服务。CLI 的索引与日志单独存放，原生会话文件仍可能写入本机 Codex 主目录。
+如需试用，建议先打开一份测试文档，询问“请只读总结当前文件，不修改任何文件”。
+
+使用
+保留原有控件，并适配常用 Command 快捷键。已内置 Apple Silicon 版 Pandoc 和画布模块。使用独立 LaTeX 编译时，需本机已安装相应 TeX 工具链。依赖 ebook-convert 的电子书转换需安装 calibre.app。部分外部工具操作另需相应的 macOS 工具。
+访达中的“前往文件夹”输入 ~/Applications 可找到应用。安装程序不会主动设置默认打开方式，也不导入 Windows 的配置或文件。用户数据保存在本机“资源库/Application Support”下的 MDTeX 相关目录，删除应用不会自动删除这些数据。
+
+本包在 Windows 上交叉组装，已检查包结构、二进制架构和脚本。尚未在真实 Mac 上验收签名、首次启动和登录后完整对话。

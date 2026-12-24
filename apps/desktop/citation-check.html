@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><title>MDTeX citation regression</title>
+<style>body{font:20px Georgia;max-width:1000px;margin:40px auto}section{margin-bottom:30px}h2{font:18px sans-serif}</style>
+<h1>MDTeX textual citation regression (synthetic bibliography)</h1>
+<div id="results">Running...</div>
+<script type="module">
+import { parseTexDocumentSource } from './src/lib/texDocumentAdapter.ts'
+import { renderMarkdown } from './src/lib/renderMarkdown.ts'
+const body = String.raw`Recent data-driven studies address complementary parts of this problem. \citet{du2025} used one year of solar activity and, in selected configurations, particle-flux history in an LSTM forecast. \citet{zhao2026} reconstructed proton spectra from contemporaneous neutron-monitor (NM) observations and assessed them using a random daily split. The former tests prediction beyond a chronological training interval; the latter tests spectral reconstruction within an observed solar-cycle sample. The delayed relation between polar fields and positively charged cosmic rays found by \citet{gong2025} further motivates inputs spanning several solar rotations and approximately one year. These approaches suggest that temporal information is valuable, without requiring the same model or input set at every horizon.`
+const bib = `@article{du2025, author={Du, A. and Li, B. and Wu, C.}, year={2025}, title={Synthetic Du fixture}}
+@article{zhao2026, author={Zhao, A. and Li, B. and Wu, C.}, year={2026}, title={Synthetic Zhao fixture}}
+@article{gong2025, author={Gong, A. and Li, B. and Wu, C.}, year={2025}, title={Synthetic Gong fixture}}`
+const results = document.querySelector('#results'); results.textContent = ''
+for (const style of ['default', 'apa', 'harvard']) {
+ const parsed = parseTexDocumentSource(`\\begin{document}\n${body}\n\nParenthetical \\citep{du2025}; missing \\citet{absent}.\n\\bibliography{test}\n\\end{document}`)
+ if (style !== 'default') parsed.metadata.citationStyle = style
+ const rendered = renderMarkdown({parsedDocument:parsed,documentPath:null,bibliographyFiles:[{path:'test.bib',content:bib}]})
+ const section=document.createElement('section'); section.id=style; section.innerHTML=`<h2>${style}</h2>${rendered.html}`;results.append(section)
+ const text=section.textContent
+ const passed=/Du.*2025/.test(text)&&/Zhao.*2026/.test(text)&&/Gong.*2025/.test(text)&&['Du','Zhao','Gong'].every(name=>text.includes(`Synthetic ${name} fixture`))&&!text.includes('\\citet')&&!text.includes('mdtex-citet')&&text.includes('?absent')&&rendered.stats.citations===5&&rendered.stats.bibliographyEntries===3&&rendered.diagnostics.some(d=>d.message.includes('absent'))
+ section.dataset.passed=String(passed)
+ const status=document.createElement('p');status.textContent=`${passed?'PASS':'FAIL'}: ${JSON.stringify(rendered.stats)}; ${rendered.diagnostics.map(d=>d.message).join('; ')}`;section.append(status)
+}
+</script>

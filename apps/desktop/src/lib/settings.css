@@ -1,0 +1,51 @@
+dialog#appearance[open] {
+  display: grid; grid-template-columns: 176px minmax(0,1fr); grid-template-rows: minmax(0,1fr);
+  width: min(738px, 94vw); height: min(496px, 90vh); background:var(--ui-surface);
+}
+#appearance .pref-side {display:flex; flex-direction:column; gap:4px; padding:20px 12px; background:var(--ui-bg); overflow:auto}
+#appearance .pref-side strong { font-size:18px; line-height:27px; margin:0 12px 16px; font-weight:600 }
+#appearance .pref-side button { display:flex; align-items:center; gap:11px; padding:10px 12px; color:var(--ui-muted); text-align:left }
+#appearance .pref-side svg {width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
+#appearance .pref-side button:hover { background:var(--ui-hover) }
+#appearance .pref-side button[aria-current=true] { background:var(--ui-active); color:var(--ui-text); font-weight:550 }
+#appearance .pref-side button:last-child {margin-top:auto}
+#appearance .pref-content { display:flex; flex-direction:column; min-width:0 }
+#appearance .pref-content .appearance-top { padding:17px 22px 10px 28px }
+#appearance .pref-body {overflow:auto; scrollbar-width:thin; flex:1; padding-bottom:18px}
+#appearance [data-page][hidden] {display:none!important}
+#appearance [data-page]:not([data-page=appearance]) { padding:0 28px }
+#appearance .pref-row {display:flex; align-items:center; justify-content:space-between; min-height:62px; border-bottom:1px solid var(--ui-border); gap:15px; margin:0; font:inherit; color:inherit}
+#appearance .pref-row select {background:var(--ui-elevated); border:1px solid var(--ui-border); color:inherit; font:inherit; border-radius:9px; padding:6px 9px; cursor:pointer}
+#appearance button.pref-link {color:var(--ui-accent); font-size:13px; padding:5px 0}
+#appearance .pref-link:hover {text-decoration:underline}
+#appearance .reset-general {margin-top:16px}
+#appearance .pref-row kbd {font:13px 'Segoe UI'; color:var(--ui-muted); background:none; border:none; box-shadow:none}
+#appearance [data-page=shortcuts] .pref-row {min-height:44px}
+#appearance [data-page=about] {display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:85%;gap:6px;color:var(--ui-muted)}
+#appearance [data-page=about] strong {font:600 24px Georgia; color:var(--ui-text);margin-top:10px}
+#appearance .pref-body .appearance-bottom {background:transparent;border:0;justify-content:flex-start}
+#appearance .pref-body .palettes {overflow:visible}
+#appearance #typeset .tools button {min-width:32px;height:32px;display:grid;place-items:center}
+#appearance #typeset .tools button:hover {background:var(--ui-hover)}
+#appearance #typeset svg {width:17px;height:17px;stroke:currentColor;stroke-width:1.7}
+
+#appearance .pref-side strong {color:var(--ui-text)}
+#appearance .pref-row[hidden] {display:none}
+#appearance .key-filter {font:inherit; width:100%; padding:8px 12px; color:inherit; background:var(--ui-bg); border:1px solid var(--ui-border);border-radius:10px;margin:8px 0}
+#appearance .no-match {text-align:center;color:var(--ui-muted);padding:32px}
+#appearance [data-page=appearance] .appearance-bottom {padding:4px 28px 16px}
+@media(max-height:480px){#appearance .pref-side{gap:2px;padding-top:12px}#appearance .pref-side strong{margin-bottom:6px}}
+
+#appearance .shortcut-list .key-message{display:block;color:var(--ui-accent);padding-top:6px}
+#appearance .shortcut-list .key-message:empty{display:none}
+#appearance .shortcut-list .key-change{color:var(--ui-muted);font:13px/1.35 system-ui,sans-serif;padding:4px 9px;border-radius:7px}
+#appearance .key-change:hover,#appearance .key-change:focus-visible{background:var(--ui-hover);color:var(--ui-text)}
+#appearance .shortcut-list .pref-link{margin-top:14px}
+#appearance .pref-row[hidden]{display:none}
+
+#appearance .pref-side button[hidden] {display:none}
+#appearance .settings-search {font:inherit;font-size:13px;width:100%;box-sizing:border-box;padding:7px 10px;color:inherit;background:var(--ui-surface);border:1px solid var(--ui-border);border-radius:10px;margin:0 0 6px;outline:none}
+#appearance .settings-search:focus {border-color:var(--ui-accent)}
+#appearance .pref-side strong {margin-bottom:7px}
+#appearance .pref-side button{padding-block:9px}
+#appearance #pref-empty {padding:12px;color:var(--ui-muted)}

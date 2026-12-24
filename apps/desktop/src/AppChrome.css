@@ -1,0 +1,259 @@
+/* Shared visual system. Layout and editing behavior remain in App.css. */
+.app-shell {
+  grid-template-rows: auto minmax(0, 1fr);
+  padding: 0;
+  gap: 0;
+  background: var(--ui-bg);
+}
+.app-shell:has(> .workspace-notices) { grid-template-rows: auto auto minmax(0, 1fr); }
+.app-titlebar {
+  min-width: 0;
+  height: 52px;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  gap: 8px;
+  padding: 0 0 0 12px;
+  border: 0;
+  border-bottom: 1px solid var(--ui-border);
+  border-radius: 0;
+  background: var(--ui-surface);
+  box-shadow: none;
+  user-select: none;
+  -webkit-app-region: drag;
+}
+.app-titlebar .chrome-leading { flex: 0 0 auto; width: auto; padding-right: 12px; }
+.app-titlebar button, .document-strip button, .panel button,
+.context-menu-layer button, .preview-inspector-shell button { -webkit-app-region: no-drag; }
+.titlebar-tabs {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  padding: 0 8px 0 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.titlebar-tabs .document-strip-scroll {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  scrollbar-width: none;
+}
+.titlebar-tabs .document-strip-scroll::-webkit-scrollbar { display: none; }
+.titlebar-tabs .document-tab {
+  flex: 0 0 auto;
+  min-width: 96px;
+  max-width: 230px;
+  min-height: 34px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ui-muted);
+  box-shadow: none;
+}
+.titlebar-tabs .document-tab:hover { background: var(--ui-hover); }
+.titlebar-tabs .document-tab.active {
+  color: var(--ui-text);
+  background: var(--ui-elevated);
+  border-color: var(--ui-border);
+  box-shadow: 0 1px 2px #00000005;
+}
+.titlebar-tabs .document-tab-trigger {
+  height: 32px;
+  padding: 0 5px 0 10px;
+  gap: 7px;
+  font: 500 12px/1 var(--sans);
+  color: inherit;
+}
+.document-tab-trigger > svg { flex: 0 0 auto; width: 14px; height: 14px; color: var(--ui-muted); }
+.document-tab.active .document-tab-trigger > svg { color: var(--ui-accent); }
+.titlebar-tabs .document-tab-title { max-width: 158px; }
+.titlebar-tabs .document-tab-close {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin: 0 4px 0 0;
+  border-radius: 4px;
+  color: var(--ui-muted);
+  opacity: .65;
+}
+.titlebar-tabs .document-tab-close svg { width: 12px; height: 12px; }
+.titlebar-tabs .document-tab-close:hover { background: var(--ui-hover); color: var(--ui-text); transform: none; opacity: 1; }
+.document-tab-dirty { width: 5px; height: 5px; box-shadow: none; background: var(--ui-accent); }
+.app-titlebar .toolbar { flex: 0 0 auto; width: auto; height: 100%; gap: 14px; margin: 0; }
+.app-titlebar .mode-switch {
+  height: 32px;
+  padding: 3px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--ui-bg);
+  align-self: center;
+}
+.app-titlebar .mode-switch button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 70px;
+  height: 26px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 5px;
+  color: var(--ui-muted);
+  background: transparent;
+  box-shadow: none;
+  font: 500 12px/1 var(--sans);
+  letter-spacing: 0;
+  transform: none;
+}
+.app-titlebar .mode-switch button svg { width: 14px; height: 14px; }
+.app-titlebar .mode-switch button.active { background: var(--ui-elevated); color: var(--ui-accent); box-shadow: 0 1px 3px #0000000d; }
+.app-titlebar .mode-switch button:hover:not(.active) { background: var(--ui-hover); color: var(--ui-text); }
+.window-controls { display: flex; height: 100%; align-self: stretch; margin: 0; }
+.window-control {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  color: var(--ui-muted);
+  background: transparent;
+}
+.window-control svg { width: 14px; height: 14px; }
+.window-control:hover { background: var(--ui-hover); color: var(--ui-text); }
+.window-control.close:hover { background: var(--window-close-hover-bg); color: white; }
+.app-shell button:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: -2px; }
+/* Change foreground and background together when switching light/dark themes. */
+.app-shell button, .titlebar-tabs .document-tab { transition-property: opacity, transform; }
+
+.workspace { min-width: 0; gap: 0; padding: 0; position: relative; }
+.workspace.workspace-source { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; padding: 0; }
+.panel { min-width: 0; border: 0; border-radius: 0; box-shadow: none; }
+.workspace.workspace-source .preview-panel { border-left: 1px solid var(--ui-border); }
+.workspace.workspace-writing, .workspace.workspace-reading { gap: 0; padding: 0; }
+.workspace.workspace-writing > .panel, .workspace.workspace-reading > .panel { width: 100%; height: 100%; border: 0; border-radius: 0; box-shadow: none; }
+.workspace.workspace-writing .writing-panel { background: var(--ui-elevated); box-shadow: none; }
+.chrome-minimal-panel { grid-template-rows: minmax(0, 1fr); }
+.preview-panel { position: relative; background: var(--ui-elevated); }
+.preview-scroll { padding: 0; }
+.diagnostics-panel { padding: 24px; }
+.bridge-warning { margin: 24px; }
+.source-panel-header {
+  min-height: 46px;
+  padding: 0 22px;
+  border: 0;
+  border-bottom: 1px solid var(--ui-border);
+  border-radius: 0;
+  background: var(--ui-surface);
+  backdrop-filter: none;
+}
+.panel-label, .source-panel-header .panel-label {
+  font: 500 11px/1.4 var(--sans);
+  letter-spacing: .02em;
+  text-transform: none;
+  color: var(--ui-muted);
+}
+.subview-switch { gap: 12px; padding: 0; border: 0; border-radius: 0; background: transparent; }
+.editor-panel .subview-switch { background: transparent; box-shadow: none; }
+.subview-switch button {
+  min-height: 46px;
+  padding: 0 1px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  color: var(--ui-muted);
+  background: transparent;
+  font: 500 12px/1 var(--sans);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.editor-panel .subview-switch button.active { color: var(--ui-accent); border-bottom-color: var(--ui-accent); background: transparent; }
+.status-pill { font: 500 11px/1.4 var(--sans); letter-spacing: 0; text-transform: none; padding: 5px 8px; border-radius: 5px; }
+.floating-preview-tools { position: absolute; top: 12px; right: 18px; z-index: 18; opacity: 1; pointer-events: auto; }
+.floating-preview-tools .panel-header-tools { display: flex; }
+.preview-inspect-trigger { background: var(--ui-elevated); border: 1px solid var(--ui-border); color: var(--ui-muted); }
+.preview-inspector-popover { top: calc(100% + 8px); border-radius: 10px; border-color: var(--ui-border); box-shadow: var(--ui-shadow); }
+.preview-inspect-count { border-radius: 4px; }
+.code-editor.mode-source .cm-content { padding-top: 26px; padding-bottom: 50px; }
+.code-editor.mode-source .cm-scroller { font: 15px/1.65 var(--mono); }
+.code-editor.mode-source .cm-content, .code-editor.format-tex .cm-content,
+.markdown-body pre, .markdown-body code { font-variant-ligatures: none; }
+.preview-document, .adapter-debug-document {
+  width: 100%;
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 46px clamp(26px, 4vw, 58px) 72px;
+  border: 0;
+  border-radius: 0;
+  background: var(--ui-elevated);
+  box-shadow: none;
+}
+.editor-panel .adapter-debug-document { padding: 28px; background: var(--ui-surface); }
+.workspace.workspace-reading .preview-document,
+.workspace.workspace-writing .preview-document { width: min(880px, 100%); padding: 54px 52px 90px; }
+.workspace.workspace-writing .code-editor .cm-content { max-width: min(880px, 100%); padding: 54px 52px 90px; }
+.workspace.workspace-writing .code-editor .cm-scroller { scrollbar-gutter: stable; font: var(--document-size)/var(--document-leading) var(--document-font); }
+.workspace.workspace-writing .code-editor.format-tex .cm-scroller { font-family: var(--mono); }
+.markdown-body { color: var(--ui-text); font: var(--document-size)/var(--document-leading) var(--document-font); font-kerning: normal; }
+.markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4,
+.mdtex-tex-writing-block h1, .mdtex-tex-writing-block h2, .mdtex-tex-writing-block h3, .mdtex-tex-writing-block h4 { font-family: var(--document-font); font-weight: 600; line-height: 1.3; letter-spacing: normal; color: var(--ui-text); }
+.markdown-body h1, .mdtex-tex-writing-block h1 { font-size: var(--document-h1); margin: 0 0 .8em; }
+.markdown-body h2, .mdtex-tex-writing-block h2 { font-size: var(--document-h2); margin: 1.65em 0 .65em; }
+.markdown-body h3, .mdtex-tex-writing-block h3 { font-size: var(--document-h3); margin: 1.4em 0 .6em; }
+.markdown-body h4, .mdtex-tex-writing-block h4 { font-size: 18px; }
+.markdown-body p, .markdown-body li, .markdown-body blockquote { font-size: var(--document-size); line-height: var(--document-leading); }
+.markdown-body blockquote { border-left: 2px solid var(--ui-accent); padding: 4px 18px; background: transparent; color: var(--ui-muted); }
+.markdown-body .mdtex-equation { padding: 6px 0; margin: 1.25em 0; gap: 14px; border-radius: 0; box-shadow: none; background: transparent; }
+.markdown-body .katex-display { padding: 4px 0; margin: .5em 0; }
+.markdown-body .mdtex-equation-number { font: 400 13px/1 var(--sans); }
+.markdown-body th, .markdown-body td { padding: 10px 14px; }
+.markdown-body table, .markdown-body pre, .markdown-body .mdtex-table-shell,
+.markdown-body .mdtex-figure-media, .markdown-body img { border-radius: 6px; }
+.markdown-body pre, .markdown-body code { font-family: var(--mono); font-size: .88em; }
+.mdtex-tex-writing-block { font-family: var(--document-font); }
+.mdtex-tex-writing-block:hover { outline-color: var(--ui-border); }
+.editor-context-menu, .context-submenu, .preview-context-menu,
+.text-input-dialog { border: 1px solid var(--ui-border); border-radius: 10px; background: var(--ui-elevated); box-shadow: var(--ui-shadow); }
+.context-menu-row, .context-menu-icon, .text-input-dialog button, .text-input-dialog input { border-radius: 6px; }
+.context-menu-row { font: 13px/1.5 var(--sans); }
+.text-input-dialog { font: 14px/1.5 var(--sans); }
+.text-input-dialog input { font-family: var(--sans); }
+.text-input-dialog button.primary { color: var(--ui-accent); background: var(--ui-accent-soft); }
+.status-toast { background: var(--ui-elevated); color: var(--ui-text); border: 1px solid var(--ui-border); border-radius: 8px; box-shadow: var(--ui-shadow); font-size: 12px; }
+.diagnostic-item, .adapter-block-item, .export-report-item, .bridge-warning { border-radius: 6px; }
+.theme-warm, .theme-graphite { color: inherit; }
+@media (max-width: 1100px) {
+  .workspace.workspace-source { grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr)); padding: 0; gap: 0; }
+  .workspace.workspace-source .preview-panel { border-left: 0; border-top: 1px solid var(--ui-border); }
+  .app-titlebar .toolbar { gap: 8px; }
+  .app-titlebar .mode-switch button { min-width: 54px; padding: 0 8px; }
+  .app-titlebar .mode-switch button svg { display: none; }
+  .source-panel-header { padding-inline: 20px; }
+}
+@media (max-width: 800px) {
+  .app-titlebar { padding-left: 8px; gap: 4px; }
+  .app-titlebar .chrome-leading { padding-right: 6px; }
+  .window-control { width: 34px; }
+  .workspace.workspace-reading .preview-document, .workspace.workspace-writing .code-editor .cm-content { padding: 38px 30px 64px; }
+}
+
+/* Replace the existing source scrollbar in place; no extra control. */
+.code-editor .cm-scroller.mdtex-sync-scroller { scrollbar-width: none; padding-right: 12px; }
+.code-editor .cm-scroller.mdtex-sync-scroller::-webkit-scrollbar { display: none; }
+.scroll-sync-track { position: absolute; width: 12px; z-index: 8; user-select: none; }
+.scroll-sync-thumb { position: absolute; left: 3px; width: 6px; border-radius: 5px; background: var(--scrollbar-thumb); cursor: default; touch-action: none; }
+.scroll-sync-thumb:hover, .scroll-sync-thumb:focus-visible { background: var(--ui-muted); outline: none; }
+.scroll-sync-track.is-linked .scroll-sync-thumb, .scroll-sync-track.is-ready .scroll-sync-thumb { background: var(--ui-accent); }
+.workspace.mdtex-scroll-linked .preview-panel { border-left-color: var(--ui-accent); }
+.scroll-sync-hint { position: absolute; right: 18px; padding: 5px 8px; border: 1px solid var(--ui-border); border-radius: 4px; color: var(--ui-text); background: var(--ui-elevated); font: 12px/1.5 var(--sans); white-space: nowrap; pointer-events: none; }

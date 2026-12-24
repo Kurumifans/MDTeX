@@ -1,0 +1,65 @@
+#agent-panel .ag-rich {
+  white-space:normal; overflow-wrap:anywhere; line-height:1.72; font-size:14px;
+  --ag-shade:color-mix(in srgb,var(--ui-text) 5%,transparent);
+  --ag-muted:color-mix(in srgb,var(--ui-text) 72%,transparent);
+}
+#agent-panel .ag-rich :is(p,ol,ul,blockquote,pre,h1,h2,h3,h4,h5,h6) {margin:0 0 .85em;padding:0;color:inherit}
+#agent-panel .ag-rich :is(h1,h2,h3,h4,h5,h6) {font-size:1.08em;line-height:1.45;font-weight:650;margin:1.3em 0 .55em}
+#agent-panel .ag-rich h1 {font-size:1.27em}
+#agent-panel .ag-rich h2 {font-size:1.17em}
+#agent-panel .ag-rich strong {font-size:inherit;font-weight:650}
+#agent-panel .ag-rich :is(ol,ul) {padding-left:1.6em}
+#agent-panel .ag-rich li {margin:.35em 0;padding-left:.2em}
+#agent-panel .ag-rich li>:is(p,ol,ul) {margin:.3em 0}
+#agent-panel .ag-rich blockquote {padding-left:.9em;color:var(--ag-muted);border-left:3px solid var(--ui-accent)}
+#agent-panel .ag-rich hr {border:none;border-top:1px solid var(--ui-border);margin:1.1em 0}
+#agent-panel .ag-rich a {color:var(--ui-accent);text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 42%,transparent);text-underline-offset:3px;cursor:pointer}
+#agent-panel .ag-rich a:hover {text-decoration-color:currentColor}
+.ag-citation {
+  position:fixed;z-index:1100;pointer-events:none;box-sizing:border-box;
+  width:min(384px,calc(100vw - 24px));padding:12px 14px;border:1px solid var(--ui-border);
+  border-radius:14px;background:var(--ui-surface);color:var(--ui-text);
+  box-shadow:0 8px 30px #0002;font:13px/1.55 system-ui;text-align:left
+}
+.ag-citation strong,.ag-citation div {display:block;overflow:hidden;white-space:pre;text-overflow:ellipsis}
+.ag-citation strong {margin-bottom:6px}
+.ag-citation section {font-size:15px;overflow:hidden;margin:4px 0 8px}
+.ag-citation section .katex-display {margin:.35em 0}
+.ag-citation div {opacity:.78;font:12px/1.65 ui-monospace,Consolas,monospace}
+.ag-citation .current {color:var(--ui-accent);opacity:1;font-weight:600}
+.ag-citation small {display:block;margin-top:7px;opacity:.65}
+#agent-panel .ag-rich code {font: .92em/1.6 Consolas,monospace;border-radius:5px;background:var(--ag-shade);padding:.12em .3em}
+#agent-panel .ag-code {margin:1em 0;background:var(--ag-shade);border:1px solid var(--ui-border);border-radius:13px;overflow:hidden}
+#agent-panel .ag-code .ag-bar {display:flex;align-items:center;justify-content:space-between;padding:5px 7px 5px 13px;color:var(--ag-muted);font-size:12px}
+#agent-panel .ag-code button {font-size:12px;height:25px;padding:0 8px}
+#agent-panel .ag-code pre {margin:0;padding:6px 13px 13px;white-space:pre;overflow:auto;text-align:left}
+#agent-panel .ag-code pre code {background:none;padding:0;display:block;color:inherit}
+#agent-panel .ag-code .mdtex-syn-command {color:light-dark(#8544af,#d9afff)}
+#agent-panel .ag-code .mdtex-syn-code {color:light-dark(#137053,#93dfbd)}
+#agent-panel .ag-code .mdtex-syn-number {color:light-dark(#ac5011,#ffb47c)}
+#agent-panel .ag-code .mdtex-syn-comment {color:var(--ag-muted);font-style:italic}
+#agent-panel .ag-code .mdtex-syn-operator {color:var(--ui-accent)}
+#agent-panel .ag-table {max-width:100%;overflow:auto;margin:.9em 0}
+#agent-panel .ag-table table {width:100%;border-collapse:collapse;line-height:1.5;font-size:.95em}
+#agent-panel .ag-table :is(td,th) {padding:8px 10px;text-align:start;border-bottom:1px solid var(--ui-border);min-width:4em;word-break:normal;overflow-wrap:break-word}
+#agent-panel .ag-table th {font-weight:650}
+#agent-panel .ag-rich .ag-formula {font-size:1em;white-space:nowrap;overflow-wrap:normal}
+#agent-panel .ag-formula.display {display:block;overflow:auto hidden;padding:.45em 1px;margin:.75em 0;text-align:center}
+#agent-panel .ag-formula .katex-display {width:max-content;min-width:100%;margin:0}
+#agent-panel .ag-formula .katex {font-size:1.12em}
+#agent-panel .ag-formula svg {width:100%;height:inherit;stroke:none;fill:currentColor;position:absolute}
+#agent-panel .ag-rich>:first-child {margin-top:0}
+#agent-panel .ag-rich>:last-child {margin-bottom:0}
+#agent-panel .ag-tail {display:contents}
+
+#agent-panel .ag-pending-math {white-space:pre-wrap;font: .92em/1.55 Consolas,monospace;color:var(--ag-muted);margin-block:.8em}
+[data-scheme=dark] #agent-panel .ag-code {color-scheme:dark}
+[data-scheme=light] #agent-panel .ag-code {color-scheme:light}
+
+.ag-citation mark{color:inherit;background:color-mix(in srgb,var(--ui-accent,#5dc6ae) 32%,transparent);border-radius:3px}
+
+#agent-panel .ag-rich { counter-reset: katexEqnNo mmlEqnNo; text-autospace: normal; font-variant-numeric: lining-nums; }
+#agent-panel .ag-rich :is(td,th) { font-variant-numeric: lining-nums tabular-nums; }
+#agent-panel .ag-formula:not(.display) .katex { font-size:1.06em; }
+#agent-panel .ag-formula.display:has(> .ag-equation-number) {display:grid}
+#agent-panel .ag-formula.display:has(> .ag-equation-number) > .katex-display {width:auto;min-width:0;overflow:auto hidden}

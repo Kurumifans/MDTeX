@@ -1,0 +1,100 @@
+main.proof-open > .tex-preview,
+main.proof-child > .cm-editor:not(.proof-source) {
+  display: none !important;
+}
+main.proof-open #tex-proof {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border-left: 1px solid var(--ui-border);
+}
+main.proof-child .proof-source {
+  grid-column: 1;
+  grid-row: 1;
+  padding-top: 34px;
+}
+main.proof-child .proof-back {
+  position: absolute;
+  top: 4px;
+  left: 10px;
+  max-width: 35%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#tex-proof .proof-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 5px;
+  font: 12px var(--sans, system-ui);
+  color: var(--ui-muted);
+  border-bottom: 1px solid var(--ui-border);
+}
+#tex-proof button,
+main.proof-child .proof-back {
+  height: 28px;
+  padding: 0 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: 12px system-ui;
+  color: var(--ui-text);
+  background: none;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+}
+#tex-proof button:enabled:hover,
+main.proof-child .proof-back:hover {
+  background: var(--ui-hover);
+}
+#tex-proof button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+#tex-proof svg {
+  width: 16px;
+  height: 16px;
+}
+#tex-proof .proof-area {
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  scrollbar-gutter: stable;
+  padding: 12px;
+  background: color-mix(in srgb, var(--ui-text) 5%, transparent);
+}
+#tex-proof .proof-sheet {
+  position: relative;
+  width: max-content;
+  margin: auto;
+  box-shadow: 0 2px 10px #0002;
+}
+#tex-proof canvas {
+  display: block;
+  cursor: crosshair;
+}
+#tex-proof i {
+  position: absolute;
+  pointer-events: none;
+  width: 38%;
+  height: 1.8%;
+  transform: translate(-3%, -85%);
+  background: #48a4ff47;
+  border-left: 3px solid #3498e8;
+  animation: proof-fade 3s ease forwards;
+}
+@keyframes proof-fade {
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}

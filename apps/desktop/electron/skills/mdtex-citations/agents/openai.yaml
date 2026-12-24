@@ -1,0 +1,3 @@
+interface:
+  display_name: "MDTeX 文稿引用"
+  short_description: "在文稿问答中为公式、关键结论和数据生成可验证的原文定位链接"

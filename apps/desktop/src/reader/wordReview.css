@@ -1,0 +1,5 @@
+@media screen{
+  .word-review{flex:none;border-top:1px solid var(--hair)}
+  .word-text ::highlight(word-agent){background-color:rgba(62,200,156,.24)}
+  .word-text ::highlight(word-current){background-color:rgba(62,200,156,.4);text-decoration:underline}
+}

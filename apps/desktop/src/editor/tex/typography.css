@@ -1,0 +1,43 @@
+@import '../../lib/formulaLayout.css';
+@import '../../lib/latinModern.css';
+
+/* Override only automatic TeX reading mode. Explicit faces, source panes,
+   application controls and the assistant keep their own fonts. */
+html[data-width][data-face="0"] main > .cm-editor:not(.source) {
+  --paper-face: 'MDTeX Latin Modern', 'Noto Serif SC Variable', 'Microsoft YaHei', Georgia, serif;
+}
+html[data-width][data-space="1"] main > .cm-editor:not(.source) {
+  --paper-line: 1.72;
+}
+html[data-width][data-space="2"] main > .cm-editor:not(.source) {
+  --paper-line: 1.94;
+}
+.object-zoom .zoom-body,
+.object-card section {
+  font-family: 'MDTeX Latin Modern', 'Noto Serif SC Variable', 'Microsoft YaHei', serif;
+}
+:is(main > .cm-editor:not(.source) .cm-content, .tex-print, .object-zoom .zoom-body, .object-card) {
+  font-variant-numeric: lining-nums;
+}
+
+/* KaTeX defaults to 1.21em to match other text faces. CM and LM already
+   share the same design size. Keep math glyphs and vlist metrics intact. */
+:is(main > .cm-editor:not(.source) .cm-content, .tex-print, .object-zoom .zoom-body, .object-card) .katex {
+  font-size: 1em;
+}
+
+:is(main > .cm-editor:not(.source) .cm-content, .tex-print, .object-zoom .zoom-body, .object-card) {
+  --equation-face: 'MDTeX Latin Modern', 'Noto Serif SC Variable', 'Microsoft YaHei', serif;
+  text-autospace: normal;
+}
+main > .cm-editor:not(.source) > .cm-scroller > .cm-content { min-width: 0; }
+.object-card section:has(> .math-block) { overflow: auto; }
+:is(.object-card section,.object-zoom .zoom-body) > .math-block {
+  width: max-content;
+  max-width: none;
+  overflow: visible;
+}
+:is(.object-card section,.object-zoom .zoom-body) > .math-block > .katex-display {
+  overflow: visible;
+  margin-block: .4em;
+}

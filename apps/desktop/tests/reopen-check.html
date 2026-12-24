@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><title>MDTeX reopen regression</title>
+<div id="fixture" style="position:fixed;z-index:999999;top:65px;left:20px;background:#eee;padding:5px">
+<button id="open">Fixture: open disk</button><button id="v2">Fixture: disk V2</button><button id="v3">Fixture: disk V3</button>
+<span id="disk">disk V1</span></div><div id="root"></div>
+<script type="module">
+import React from 'react'
+import { createRoot } from 'react-dom/client'
+import App from '../src/App.tsx'
+import '../src/index.css'
+localStorage.removeItem('mdtex-open-session-v1')
+let version=1, externalOpen
+const path='C:\\fixtures\\reopen-fixture.tex'
+const content=()=>`\\documentclass{article}\n\\begin{document}\nDisk version V${version}.\n\\end{document}\n`
+window.mdtex={
+ consumeExternalOpenPaths:async()=>[],onOpenDocumentPaths:callback=>{externalOpen=callback;return()=>{}},
+ openDocumentPaths:async()=>[{path,content:content()}],openDocuments:async()=>[{path,content:content()}],
+ loadBundledDemoDocument:async()=>({path:'fixture-demo.md',content:'# Reopen test fixture'}),
+ getExportToolStatus:async()=>({}),getPathInfo:async()=>({exists:false,isFile:false,isDirectory:false}),
+ resolveAssetUrl:()=>'',readTextFile:async()=>{throw Error('no resource in this fixture')},
+}
+document.querySelector('#open').onclick=()=>externalOpen([path])
+for(const next of [2,3])document.querySelector(`#v${next}`).onclick=()=>{version=next;document.querySelector('#disk').textContent=`disk V${version}`}
+createRoot(document.querySelector('#root')).render(React.createElement(App))
+</script>

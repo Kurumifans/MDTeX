@@ -1,0 +1,31 @@
+node_modules/
+
+apps/*/node_modules/
+apps/*/dist/
+
+# Bundled third-party runtimes and downloaded archives stay out of the source repository.
+tools/
+output/
+benchmarks/
+samples/
+arXiv-2507.21534v2/
+
+# Local launch and build state.
+*.log
+*.zip
+*.exe
+*.dll
+*.node
+*.dylib
+*.so
+*.pyc
+__pycache__/
+.mdtex-local/
+
+# Historical local launcher copy.
+start-mdtex.cmd.before-startup-fix
+({className
+
+# Local third-party papers and frozen benchmark evidence are not redistributed.
+output/benchmark/
+apps/desktop/.benchmark-baseline/

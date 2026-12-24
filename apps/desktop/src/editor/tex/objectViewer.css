@@ -1,0 +1,66 @@
+.object-zoom {
+  --room: min(2.4vw, 30px);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  border: 1px solid var(--ui-border);
+  border-radius: 17px;
+  box-shadow: 0 16px 54px #0003;
+  padding: 10px 0 0;
+  max-width: 94vw;
+  max-height: 92vh;
+  overflow: hidden;
+  -webkit-app-region: no-drag;
+}
+.object-zoom::backdrop { background: rgb(0 0 0 / 46%); backdrop-filter: blur(3px); }
+.zoom-tools {
+  display:flex;
+  align-items:center;
+  gap: 3px;
+  margin: 0 11px 0 20px;
+  font: 500 13px/1.3 var(--sans, "Microsoft Yahei", sans-serif);
+  color: var(--ui-muted);
+  user-select: none;
+}
+.zoom-tools > span { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.zoom-tools button {
+  display:grid;
+  place-items:center;
+  width:32px;
+  height:32px;
+  padding:0;
+  border:0;
+  border-radius:9px;
+  font:inherit;
+  cursor:pointer;
+  background:transparent;
+  color:inherit;
+}
+.zoom-tools button:last-child { margin-left:6px; }
+.zoom-tools .zoom-percent { width:52px; font-variant-numeric:tabular-nums; color:var(--ui-text); }
+.zoom-tools svg { width:18px; height:18px; }
+.zoom-tools button:disabled { opacity:.38; cursor:default; }
+.zoom-tools button:focus-visible { outline:2px solid var(--ui-accent); }
+.zoom-tools button:enabled:hover,.zoom-tools button[aria-pressed=true] {
+  background:color-mix(in srgb,var(--ui-accent) 12%,transparent);
+  color:var(--ui-accent);
+}
+[data-motion=full] .zoom-tools button { transition:color .12s,background-color .12s,transform .12s; }
+.zoom-tools button:enabled:active { transform:scale(.92); }
+.zoom-body {
+  display: flex;
+  margin: 8px var(--room) 20px;
+  max-width: calc(94vw - 2 * var(--room) - 4px);
+  max-height: calc(92vh - 74px);
+  overflow:auto;
+  overscroll-behavior:contain;
+  overflow-anchor:none;
+}
+.zoom-body > section { flex:none; margin:auto; width:max-content; max-width:none; }
+.zoom-body .image { width:auto; margin:0; }
+.zoom-body .image :is(img,canvas) { max-width:86vw; max-height:75vh; object-fit:contain; cursor:grab; }
+.zoom-body .paper-grid { overflow:visible; max-width:none; }
+.object-zoom .zoom-body .math-block { width:max-content; max-width:none; }
+.object-zoom .zoom-body .math-block > .katex-display { overflow:visible; }
+
+.zoom-body.panning, .zoom-body.panning * { cursor:grabbing; user-select:none; }
+.zoom-body:focus { outline:none; }

@@ -1,0 +1,80 @@
+@import './formulaLayout.css';
+
+/* The writing widgets and the split document use the same inherited
+   settings. Never apply proportional text styles to the source editor. */
+html[data-width] .workspace {
+  --document-font: var(--paper-face);
+  --document-size: calc(18px * var(--paper-scale, 1));
+  --document-h1: calc(34px * var(--paper-scale, 1));
+  --document-h2: calc(25px * var(--paper-scale, 1));
+  --document-h3: calc(21px * var(--paper-scale, 1));
+  --document-leading: var(--paper-line);
+  --equation-face: var(--document-font);
+}
+html[data-face="0"] .workspace {
+  --paper-face: 'STIX Two Text Variable', 'Noto Serif SC Variable', 'Times New Roman', SimSun, serif;
+}
+html[data-space="1"] .workspace { --paper-line: 1.75; }
+html[data-space="2"] .workspace { --paper-line: 1.98; }
+:is(.markdown-body, .code-editor.mode-writing .cm-content) {
+  font-variant-numeric: lining-nums;
+  text-autospace: normal;
+}
+/* Keep trailing punctuation with inline math in narrow reading panes. */
+.workspace .markdown-body p:has(.katex),
+.workspace .markdown-body p:has(.mdtex-formula-slot) { text-wrap: pretty; }
+.markdown-body :is(td, th) { font-variant-numeric: lining-nums tabular-nums; }
+.workspace .markdown-body h4 { font-size: var(--document-size); }
+.workspace .markdown-body :is(p, li, blockquote) {
+  font-size: inherit;
+  line-height: inherit;
+}
+.workspace .markdown-body .katex,
+.workspace .mdtex-inline-math-widget .katex {
+  font-size: 1.06em;
+  line-height: 1.2;
+}
+.workspace .katex-display > .katex,
+.workspace .markdown-body .katex-display > .katex { font-size: 1.1em; }
+.workspace .katex-display .tag :is(.mord.text, .eqn-num) { font-size: .909091em; }
+.workspace .mdtex-equation-body > .mdtex-formula-slot { display: block; }
+.workspace .markdown-body .mdtex-equation-number,
+.workspace .mdtex-editor-widget .mdtex-block-equation-number {
+  font: 400 1em/1.2 var(--equation-face);
+  color: var(--ui-muted);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.workspace .mdtex-editor-widget :is(.mdtex-block-equation-live,.mdtex-block-equation-collapsed):not(.numbered) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.workspace .mdtex-editor-widget :is(.mdtex-block-equation-live,.mdtex-block-equation-collapsed):not(.numbered)
+  > :is(.mdtex-block-equation-live-body,.mdtex-block-equation-collapsed-body) {
+  grid-column: 1;
+  justify-self: stretch;
+}
+.workspace .mdtex-editor-widget :is(.mdtex-block-equation-live-body,.mdtex-block-equation-collapsed-body) {
+  max-width: 100%;
+  min-width: 0;
+}
+.workspace .mdtex-editor-widget .mdtex-block-equation-hitbox { pointer-events: none; }
+.workspace .mdtex-block-equation-live-body .katex-display { pointer-events: auto; }
+.workspace .code-editor.mode-writing .cm-content { min-width: 0; }
+
+.workspace .mdtex-editor-widget :is(.mdtex-block-equation-collapsed, .mdtex-block-equation-live) {
+  white-space: normal;
+  column-gap: 0;
+}
+.workspace :is(.mdtex-equation-preview-slot, .mdtex-equation-body) .katex-display {
+  padding-block: .45em;
+  margin: 0;
+}
+.workspace .markdown-body .mdtex-equation { margin: .8em 0; padding-block: 0; }
+.workspace .markdown-body :is(.mdtex-figure-caption, .mdtex-table-caption, .mdtex-bibliography-body) {
+  font-size: .92em;
+  line-height: 1.55;
+}
+.workspace .markdown-body .csl-left-margin {
+  font: inherit;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.workspace .markdown-body :is(.mdtex-caption-number, .mdtex-ref, .mdtex-citation) { font-weight: 500; }

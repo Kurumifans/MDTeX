@@ -1,0 +1,100 @@
+/* Shared interaction states. Performance and quality use identical geometry. */
+:root { --motion-fast: 0ms; --motion-medium: 0ms; --motion-ease: cubic-bezier(.2,.8,.2,1); }
+:root[data-motion='full'] { --motion-fast: 110ms; --motion-medium: 180ms; }
+.app-shell button, .app-command-menu button, .text-input-dialog button {
+  transition: background-color var(--motion-fast) ease, color var(--motion-fast) ease, opacity var(--motion-fast) ease;
+}
+.app-shell button:focus-visible, .app-command-menu button:focus-visible, .text-input-dialog :is(button,input):focus-visible {
+  outline: 2px solid var(--ui-accent); outline-offset: -2px;
+}
+.app-shell button:disabled { cursor: default; opacity: .42; }
+.app-shell :is(.mode-switch button,.document-tab-close,.context-menu-icon):hover { transform: none; }
+.app-shell :is(.context-menu-row,.context-menu-icon,.app-command-heading,.window-control,.document-tab-close,.app-command-trigger):not(:disabled):active {
+  background: var(--ui-active); color: var(--ui-text);
+}
+.mode-switch, .subview-switch, .app-command-segmented { position: relative; isolation: isolate; }
+:is(.mode-switch,.app-command-segmented).has-indicator::before {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  left: 0; top: 0; width: var(--indicator-width); height: var(--indicator-height);
+  transform: translate(var(--indicator-x),var(--indicator-y)); border-radius: 5px;
+  background: var(--ui-elevated); box-shadow: 0 1px 3px #00000012;
+  transition: transform var(--motion-medium) var(--motion-ease), width var(--motion-medium) var(--motion-ease);
+}
+.app-titlebar .mode-switch.has-indicator button.active, .app-command-segmented.has-indicator button.active { background: transparent; box-shadow: none; }
+.app-titlebar .mode-switch button:hover:enabled { transform: none; }
+.app-titlebar .mode-switch button:active:enabled { background: var(--ui-active); }
+.editor-panel .subview-switch { gap: 4px; }
+.editor-panel .subview-switch button { position: relative; padding: 0 8px; border: 0; min-height: 46px; background: transparent; isolation: isolate; }
+.editor-panel .subview-switch button::before { content: ''; position: absolute; inset: 9px 0; border-radius: 6px; z-index: -1; transition: background-color var(--motion-fast) ease; }
+.editor-panel .subview-switch button:hover, .editor-panel .subview-switch button:focus-visible, .editor-panel .subview-switch button.active { background: transparent; }
+.editor-panel .subview-switch button:hover::before { background: var(--ui-hover); }
+.editor-panel .subview-switch button:active::before { background: var(--ui-active); }
+.editor-panel .subview-switch button:focus-visible { outline: none; }
+.editor-panel .subview-switch button:focus-visible::before { outline: 2px solid var(--ui-accent); outline-offset: -2px; }
+.subview-switch.has-indicator::after { content: ''; position: absolute; bottom: 0; left: 0; width: var(--indicator-width); height: 2px; pointer-events: none; background: var(--ui-accent); transform: translateX(var(--indicator-x)); transition: transform var(--motion-medium) var(--motion-ease), width var(--motion-medium) var(--motion-ease); }
+.app-command-trigger:focus-visible { outline-offset: -2px; }
+.app-command-theme:active { background: var(--ui-active); }
+.app-command-menu, .editor-context-menu, .context-submenu, .preview-context-menu, .preview-inspector-popover, .text-input-dialog {
+  border: 1px solid var(--ui-border); border-radius: 10px; background: var(--ui-elevated); color: var(--ui-text); box-shadow: var(--ui-shadow); backdrop-filter: none;
+}
+.editor-context-menu-shell { max-height: calc(100vh - 16px); }
+.editor-context-menu { gap: 3px; padding: 7px; max-height: calc(100vh - 16px); overflow-y: auto; overscroll-behavior: contain; }
+.context-menu-grid { gap: 4px; }
+.context-menu-row { min-height: 32px; padding: 6px 9px; font: 13px/1.4 var(--sans); border: 0; color: var(--ui-text); }
+.context-menu-icon { display: grid; place-items: center; min-height: 30px; border: 0; background: transparent; color: var(--ui-muted); }
+.context-menu-row:hover, .context-menu-row:focus-visible, .context-menu-row.with-submenu:hover, .context-menu-row.with-submenu:focus-visible, .context-menu-icon:hover, .context-menu-icon:focus-visible { background: var(--ui-hover); color: var(--ui-text); transform: none; }
+.context-menu-divider { margin: 5px 4px; background: var(--ui-border); }
+.context-submenu { position: fixed; min-width: 200px; width: 238px; max-width: calc(100vw - 16px); max-height: calc(100vh - 16px); overflow-y: auto; overscroll-behavior: contain; padding: 6px; gap: 2px; }
+.context-submenu-group:hover > .context-submenu, .context-submenu-group:focus-within > .context-submenu { display: none; }
+.context-submenu-group.submenu-open > .context-submenu { display: grid; }
+.context-submenu-group.submenu-open > button { background: var(--ui-hover); }
+.preview-context-menu { max-height: calc(100vh - 16px); overflow-y: auto; }
+.preview-inspector-popover { max-width: calc(100vw - 32px); max-height: calc(100vh - 120px); overflow-y: auto; }
+.preview-inspect-trigger[aria-expanded='true'] { background: var(--ui-accent-soft); color: var(--ui-accent); }
+.is-closing { pointer-events: none !important; }
+:root[data-motion='full'] .app-command-menu, :root[data-motion='full'] .editor-context-menu, :root[data-motion='full'] .preview-context-menu, :root[data-motion='full'] .preview-inspector-popover, :root[data-motion='full'] .text-input-dialog { animation: mdtex-surface-in 160ms var(--motion-ease) both; }
+:root[data-motion='full'] .context-submenu-group.submenu-open > .context-submenu { animation: mdtex-fade-in 110ms ease-out both; }
+:root[data-motion='full'] .app-command-content { animation: mdtex-fade-in 120ms ease-out; }
+:root[data-motion='full'] .is-closing :is(.app-command-menu,.editor-context-menu,.preview-context-menu) { animation: mdtex-surface-out 100ms ease-in both; }
+:root[data-motion='full'] .status-toast { animation: mdtex-surface-in 140ms var(--motion-ease); }
+/* Fixed submenus need the viewport as containing block; never transform this menu. */
+:root[data-motion='full'] .editor-context-menu { animation-name: mdtex-fade-in; }
+:root[data-motion='full'] .is-closing .editor-context-menu { animation-name: mdtex-fade-out; }
+@keyframes mdtex-surface-in { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes mdtex-surface-out { to { opacity: 0; transform: translateY(-2px); } }
+@keyframes mdtex-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes mdtex-fade-out { to { opacity: 0; } }
+.scroll-sync-thumb::before { content: ''; position: absolute; inset: 0 -5px; }
+.scroll-sync-thumb:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 2px; }
+.scroll-sync-track { transition: none; }
+.scroll-sync-track.is-dragging { transition: none; }
+/* Library UI follows the same control vocabulary, preserving search behavior. */
+.cm-panels, .cm-panels.cm-panels-bottom { background: var(--ui-surface); color: var(--ui-text); border-color: var(--ui-border); }
+.cm-search .cm-textfield { color: var(--ui-text); background: var(--ui-elevated); border: 1px solid var(--ui-border); border-radius: 6px; min-height: 28px; padding: 3px 7px; }
+.cm-search .cm-button { background: var(--ui-elevated); color: var(--ui-text); border: 1px solid var(--ui-border); border-radius: 6px; min-height: 28px; font: 12px/1.4 var(--sans); padding: 3px 8px; text-transform: none; }
+.cm-search .cm-button:hover { background: var(--ui-hover); }
+.cm-search .cm-button:active { background: var(--ui-active); }
+.cm-search :is(input,button):focus-visible { outline: 2px solid var(--ui-accent); outline-offset: -2px; }
+.cm-search input[type='checkbox'] { accent-color: var(--ui-accent); vertical-align: middle; }
+.cm-search > label { white-space: nowrap; }
+.cm-tooltip.cm-tooltip-autocomplete, .cm-tooltip.cm-completionInfo { border-radius: 10px; box-shadow: var(--ui-shadow); }
+.cm-tooltip.mdtex-completion::after { display: none; }
+:root[data-motion='none'] :is(.mdtex-figure-controls,.mdtex-inline-math-widget,.mdtex-widget-actions,.mdtex-widget-button,.document-tab,.document-tab-close) { transition: none !important; }
+:root[data-motion='none'] .app-shell :is(button,.subview-switch button::before,.scroll-sync-track) { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .app-shell *, .app-command-menu *, .text-input-dialog { --motion-fast: 0ms; --motion-medium: 0ms; }
+}
+:root[data-motion='full'] .preview-inspector-popover.is-closing, :root[data-motion='full'] .status-toast.is-closing { animation: mdtex-surface-out 100ms ease-in both; }
+:root[data-theme-changing] *, :root[data-theme-changing] *::before, :root[data-theme-changing] *::after { transition: none !important; }
+.context-menu-icon:disabled:hover, .context-menu-row:disabled:hover { background: transparent; color: var(--ui-muted); }
+@keyframes mdtex-content-in { from { opacity: .7; } to { opacity: 1; } }
+:root[data-motion='full'] .app-command-content { animation-name: mdtex-content-in; }
+/* Performance applies to headers and editor widgets as well as menus. */
+:root[data-effects='performance'] :is(.panel-header,.context-submenu,.editor-context-menu,.preview-context-menu) { backdrop-filter: none; }
+.pdf-preview-retry { margin-top: 10px; min-height: 28px; padding: 4px 12px; border: 1px solid var(--ui-border); border-radius: 6px; background: var(--ui-elevated); color: var(--ui-text); font: 12px/1.5 var(--sans); }
+.pdf-preview-retry:hover { background: var(--ui-hover); }
+.mdtex-pdf-preview[data-pdf-ratio] .mdtex-pdf-placeholder { height: 100%; min-height: 0; }
+.mdtex-pdf-preview-image { height: auto; }
+
+:root[data-motion='full'] .titlebar-tabs .document-tab { animation: mdtex-content-in 120ms ease-out; }
+:root[data-motion='full'] .cm-tooltip.cm-tooltip-autocomplete { animation: mdtex-content-in 90ms ease-out; }

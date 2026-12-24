@@ -1,0 +1,91 @@
+body > .action-menu {
+  position: fixed;
+  z-index: 1200;
+  box-sizing: border-box;
+  width: 274px;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100vh - 14px);
+  overflow: auto;
+  padding: 5px;
+  border: 1px solid var(--ui-border);
+  border-radius: 14px;
+  background: var(--ui-elevated);
+  color: var(--ui-text);
+  box-shadow:
+    0 8px 28px #0002,
+    0 2px 5px #0001;
+  font:
+    13px/1.4 'Segoe UI Variable Text',
+    'Microsoft YaHei UI',
+    sans-serif;
+  user-select: none;
+  -webkit-app-region: no-drag;
+}
+body > #new-menu {
+  width: 202px;
+}
+body > .action-menu[role='menu'] > button[role^='menuitem'] {
+  display: grid;
+  width: 100%;
+  box-sizing: border-box;
+  height: 35px;
+  margin: 0;
+  border: 0;
+  padding: 0 10px;
+  grid-template-columns: 17px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+body > .action-menu[role='menu'] > button[role^='menuitem']:enabled:is(:hover, :focus-visible) {
+  background: var(--ui-hover);
+  outline: none;
+}
+.action-menu svg {
+  display: block;
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  fill: none;
+  color: var(--ui-muted);
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.action-menu[role='menu'] kbd {
+  padding: 0;
+  border: 0;
+  font:
+    12px 'Segoe UI',
+    sans-serif;
+  color: var(--ui-muted);
+  background: none;
+  text-align: right;
+}
+.action-menu[role='menu'] hr {
+  margin: 5px 8px;
+  border: 0;
+  border-top: 1px solid var(--ui-border);
+}
+@media print {
+  .action-menu {
+    display: none !important;
+  }
+}
+
+body > #main-menu { width: 286px; }
+body > #tab-menu { width: 288px; }
+body > .action-menu[role='menu'] > button[role^='menuitem']:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+.action-menu [aria-checked=true] kbd svg { color: var(--ui-accent); }
+
+body > #convert-menu { width: 214px; z-index: 1201; }
+#tab-menu button[aria-expanded=true] { background: var(--ui-hover); }

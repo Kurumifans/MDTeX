@@ -1,0 +1,8 @@
+{
+  "name": "mdtex-optional-agents",
+  "private": true,
+  "dependencies": {
+    "@anthropic-ai/claude-code": "2.1.357",
+    "@earendil-works/pi-coding-agent": "1.11.0"
+  }
+}

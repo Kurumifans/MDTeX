@@ -1,0 +1,101 @@
+.tex-print {
+  --ui-surface: white;
+  --ui-text: #181818;
+  --ui-bg: #f5f5f5;
+  --ui-border: #ccc;
+  --ui-muted: #474747;
+  --ui-accent: #1a4771;
+  --ui-warning: #983d16;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  font:
+    15px/1.65 'MDTeX Latin Modern', 'STIX Two Text Variable',
+    'Noto Serif SC Variable',
+    serif;
+}
+.tex-print :is(.heading, .title, .paper-heading, .paper-minor, .paper-title, .paper-subhead) {
+  display: block;
+  break-after: avoid;
+  font-weight: bold;
+}
+.tex-print .title {
+  font-size: 1.65em;
+  text-align: center;
+}
+.tex-print .heading {
+  font-size: 1.4em;
+}
+.tex-print
+  :is(.paper-grid, .paper-equation, .math-block, .image, .paper-entry, .paper-caption, .cd-grid, tr) {
+  break-inside: avoid;
+  overflow: visible;
+}
+.tex-print .paper-grid {
+  display: block;
+  white-space: normal;
+}
+.tex-print .paper-grid table {
+  max-width: 100%;
+}
+.tex-print .paper-drawing {
+  max-height: 230mm;
+}
+.tex-print .paper-drawing + details {
+  display: none;
+}
+.tex-print .image img {
+  max-height: 230mm;
+  object-fit: contain;
+}
+.tex-print .math-block:has(> .eqnum) {
+  display: grid;
+  align-items: center;
+}
+.tex-print .tex-caption {
+  display: block;
+  font-size: 0.9em;
+  margin: 0.6em auto 1.2em;
+  break-before: avoid;
+  text-align: center;
+}
+.tex-preview.tex-print > .image {
+  display: block;
+  margin: 0.8em auto;
+}
+.tex-print .math-block:has(> .eqnum) > .katex-display,
+.tex-print .math-block > .katex-display {
+  overflow: visible;
+}
+.tex-print .katex {
+  white-space: normal;
+}
+.tex-print .eqnum {
+  white-space: nowrap;
+  margin-inline-start: .8em;
+}
+.tex-print .cd-grid {
+  display: inline-grid;
+  align-items: center;
+  justify-items: center;
+  position: relative;
+  column-gap: 6em;
+  row-gap: 3em;
+  padding: 1.4em 2em;
+  vertical-align: middle;
+}
+.tex-print .cd-grid > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  fill: none;
+}
+.tex-print .cd-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 0.8em;
+  white-space: nowrap;
+  background: white;
+}

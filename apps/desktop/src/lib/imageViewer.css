@@ -1,0 +1,74 @@
+dialog.picture-viewer[open] {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  border: none;
+  background: transparent;
+  padding: 0;
+  user-select: none;
+  color: var(--ui-text);
+}
+dialog.picture-viewer::backdrop {
+  background: rgb(0 0 0 / 78%);
+}
+.picture-viewer img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  cursor: grab;
+  touch-action: none;
+  max-width: none;
+  max-height: none;
+}
+.picture-viewer img:active {
+  cursor: grabbing;
+}
+.picture-viewer div {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  gap: 2px;
+  border-radius: 14px;
+  border: 1px solid var(--ui-border);
+  background: var(--ui-elevated);
+  box-shadow: 0 4px 20px #0003;
+}
+.picture-viewer button {
+  display: grid;
+  place-items: center;
+  padding: 0 8px;
+  min-width: 34px;
+  height: 34px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  border-radius: 10px;
+  font: 13px 'Segoe UI';
+  cursor: pointer;
+}
+.picture-viewer button:nth-child(2) {
+  min-width: 62px;
+  font-variant-numeric: tabular-nums;
+}
+.picture-viewer button:hover {
+  background: var(--ui-hover);
+}
+.picture-viewer svg {
+  width: 18px;
+  height: 18px;
+}
+body > #image-menu {
+  width: 236px;
+}
+body > :is(#syntax-menu, #resize-menu) {
+  width: 192px;
+}

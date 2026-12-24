@@ -1,0 +1,1901 @@
+{
+  "latex": [
+    {
+      "label": "\\begin",
+      "template": "\\begin{",
+      "detail": "Begin a new environment",
+      "postAction": true
+    },
+    {
+      "label": "\\beginend",
+      "template": "\\begin{${1}}\n\t${999}\n\\end{${1}}",
+      "detail": "Insert \\begin/\\end",
+      "postAction": true
+    },
+    {
+      "label": "\\left(",
+      "template": "\\left(${1}\\right)${999}",
+      "detail": "\\left( ... \\right), shortcut @(",
+      "postAction": false
+    },
+    {
+      "label": "\\left[",
+      "template": "\\left[${1}\\right]${999}",
+      "detail": "\\left[ ... \\right], shortcut @[",
+      "postAction": false
+    },
+    {
+      "label": "\\left{",
+      "template": "\\left\\\\{${1}\\right\\\\}${999}",
+      "detail": "\\left\\{ ... \\right\\}, shortcut @{",
+      "postAction": false
+    },
+    {
+      "label": "\\bigl(",
+      "template": "\\bigl(${1}\\bigr)${999}",
+      "detail": "\\bigl( ... \\bigr)",
+      "postAction": false
+    },
+    {
+      "label": "\\bigl[",
+      "template": "\\bigl[${1}\\bigr]${999}",
+      "detail": "\\bigl[ ... \\bigr]",
+      "postAction": false
+    },
+    {
+      "label": "\\bigl{",
+      "template": "\\bigl\\\\{${1}\\bigr\\\\}${999}",
+      "detail": "\\bigl\\{ ... \\bigr\\}",
+      "postAction": false
+    },
+    {
+      "label": "\\Bigl(",
+      "template": "\\Bigl(${1}\\Bigr)${999}",
+      "detail": "\\Bigl( ... \\Bigr)",
+      "postAction": false
+    },
+    {
+      "label": "\\Bigl[",
+      "template": "\\Bigl[${1}\\Bigr]${999}",
+      "detail": "\\Bigl[ ... \\Bigr]",
+      "postAction": false
+    },
+    {
+      "label": "\\Bigl{",
+      "template": "\\Bigl\\\\{${1}\\Bigr\\\\}${999}",
+      "detail": "\\Bigl\\{ ... \\Bigr\\}",
+      "postAction": false
+    },
+    {
+      "label": "\\biggl(",
+      "template": "\\biggl(${1}\\biggr)${999}",
+      "detail": "\\biggl( ... \\biggr)",
+      "postAction": false
+    },
+    {
+      "label": "\\biggl[",
+      "template": "\\biggl[${1}\\biggr]${999}",
+      "detail": "\\biggl[ ... \\biggr]",
+      "postAction": false
+    },
+    {
+      "label": "\\biggl{",
+      "template": "\\biggl\\\\{${1}\\biggr\\\\}${999}",
+      "detail": "\\biggl\\{ ... \\biggr\\}",
+      "postAction": false
+    },
+    {
+      "label": "\\Biggl(",
+      "template": "\\Biggl(${1}\\Biggr)${999}",
+      "detail": "\\Biggl( ... \\Biggr)",
+      "postAction": false
+    },
+    {
+      "label": "\\Biggl[",
+      "template": "\\Biggl[${1}\\Biggr]${999}",
+      "detail": "\\Biggl[ ... \\Biggr]",
+      "postAction": false
+    },
+    {
+      "label": "\\Biggl{",
+      "template": "\\Biggl\\\\{${1}\\Biggr\\\\}${999}",
+      "detail": "\\Biggl\\{ ... \\Biggr\\}",
+      "postAction": false
+    },
+    {
+      "label": "\\frame",
+      "template": "\\begin{frame}\n\t\\frametitle{${1:<title>}}\n\n\t${999}\n\n\\end{frame}",
+      "detail": "Insert a frame \\begin{frame} ... \\end{frame}",
+      "postAction": false
+    },
+    {
+      "label": "\\(",
+      "template": "\\(${1}\\)${999}",
+      "detail": "inline math \\( ... \\)",
+      "postAction": false
+    },
+    {
+      "label": "\\[",
+      "template": "\\[${1}\\]${999}",
+      "detail": "display math \\[ ... \\]",
+      "postAction": false
+    },
+    {
+      "label": "\\{",
+      "template": "\\\\{${1}\\\\}${999}",
+      "detail": "curly brackets \\{ ... \\}",
+      "postAction": false
+    },
+    {
+      "label": "\\title{}",
+      "template": "\\title{${1:title}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\part{}",
+      "template": "\\part{${1}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\chapter{}",
+      "template": "\\chapter{${1}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\section{}",
+      "template": "\\section{${1}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\subsection{}",
+      "template": "\\subsection{${1}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\subsubsection{}",
+      "template": "\\subsubsection{${1}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\paragraph{}",
+      "template": "\\paragraph{${1}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\subparagraph{}",
+      "template": "\\subparagraph{${1}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\bibliography{}",
+      "template": "\\bibliography{${1}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\bibliographystyle{}",
+      "template": "\\bibliographystyle{${1}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\caption{}",
+      "template": "\\caption{${1}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\footnote{}",
+      "template": "\\footnote{${1}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\cite{}",
+      "template": "\\cite{${1}}${999}",
+      "detail": "reference",
+      "postAction": true
+    },
+    {
+      "label": "\\textcite{}",
+      "template": "\\textcite{${1}}${999}",
+      "detail": "reference",
+      "postAction": true
+    },
+    {
+      "label": "\\parencite{}",
+      "template": "\\parencite{${1}}${999}",
+      "detail": "reference",
+      "postAction": true
+    },
+    {
+      "label": "\\citeyear{}",
+      "template": "\\citeyear{${1}}${999}",
+      "detail": "LaTeX command",
+      "postAction": true
+    },
+    {
+      "label": "\\shortcite{}",
+      "template": "\\shortcite{${1}}${999}",
+      "detail": "LaTeX command",
+      "postAction": true
+    },
+    {
+      "label": "\\emph{}",
+      "template": "\\emph{${1}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\textbf{}",
+      "template": "\\textbf{${1}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\textit{}",
+      "template": "\\textit{${1}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\textmd{}",
+      "template": "\\textmd{${1}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\textnormal{}",
+      "template": "\\textnormal{${1}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\textrm{}",
+      "template": "\\textrm{${1}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\textsc{}",
+      "template": "\\textsc{${1}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\textsf{}",
+      "template": "\\textsf{${1}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\textsl{}",
+      "template": "\\textsl{${1}}${999}",
+      "detail": "slanted text",
+      "postAction": false
+    },
+    {
+      "label": "\\texttt{}",
+      "template": "\\texttt{${1}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\textup{}",
+      "template": "\\textup{${1}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\textwidth",
+      "template": "\\textwidth",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\ttfamily",
+      "template": "\\ttfamily",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\label{}",
+      "template": "\\label{${1}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\ref{}",
+      "template": "\\ref{${1}}${999}",
+      "detail": "LaTeX command",
+      "postAction": true
+    },
+    {
+      "label": "\\pageref{}",
+      "template": "\\pageref{${1}}${999}",
+      "detail": "LaTeX command",
+      "postAction": true
+    },
+    {
+      "label": "\\author{}",
+      "template": "\\author{${1}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\pagestyle{}",
+      "template": "\\pagestyle{${1}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\hspace{}",
+      "template": "\\hspace{${1:l}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\hspace*{}",
+      "template": "\\hspace*{${1:l}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\vspace{}",
+      "template": "\\vspace{${1:l}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\vspace*{}",
+      "template": "\\vspace*{${1:l}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\usepackage{}",
+      "template": "\\usepackage{${1}}${999}",
+      "detail": "LaTeX command",
+      "postAction": true
+    },
+    {
+      "label": "\\item",
+      "template": "\\item ${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\multicolumn{}{}{}",
+      "template": "\\multicolumn{${1:n}}{${2:cols}}{${3:text}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\documentclass{}",
+      "template": "\\documentclass{${1}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\tableofcontents",
+      "template": "\\tableofcontents",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\linespread{}",
+      "template": "\\linespread{${1:x}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\date",
+      "template": "\\date{${1}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\today",
+      "template": "\\today",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\underline{}",
+      "template": "\\underline{${1}}${999}",
+      "detail": " ̲",
+      "postAction": false
+    },
+    {
+      "label": "\\rule{}{}",
+      "template": "\\rule{${1:width}}{${2:height}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\pagebreak",
+      "template": "\\pagebreak",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\noindent",
+      "template": "\\noindent",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\nonumber",
+      "template": "\\nonumber",
+      "detail": "Insert nonumber, shortcut @,",
+      "postAction": false
+    },
+    {
+      "label": "\\kill",
+      "template": "\\kill",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\tiny",
+      "template": "\\tiny",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\scriptsize",
+      "template": "\\scriptsize",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\footnotesize",
+      "template": "\\footnotesize",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\small",
+      "template": "\\small",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\normalsize",
+      "template": "\\normalsize",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\large",
+      "template": "\\large",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\Large",
+      "template": "\\Large",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\LARGE",
+      "template": "\\LARGE",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\huge",
+      "template": "\\huge",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\Huge",
+      "template": "\\Huge",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\raggedleft",
+      "template": "\\raggedleft",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\raggedright",
+      "template": "\\raggedright",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\centering",
+      "template": "\\centering",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\cline{}",
+      "template": "\\cline{${1:x}-${2:y}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\hline",
+      "template": "\\hline",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\text{}",
+      "template": "\\text{${1}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\sqrt{}",
+      "template": "\\sqrt{${1}}${999}",
+      "detail": "√, shortcut @2",
+      "postAction": false
+    },
+    {
+      "label": "\\frac{}{}",
+      "template": "\\frac{${1}}{${2}}${999}",
+      "detail": "Insert fraction, shortcuts @/ or @%",
+      "postAction": false
+    },
+    {
+      "label": "\\bar{}",
+      "template": "\\bar{${1}}${999}",
+      "detail": "¯, shortcut @_",
+      "postAction": false
+    },
+    {
+      "label": "\\alpha",
+      "template": "\\alpha",
+      "detail": "α, shortcut @a",
+      "postAction": false
+    },
+    {
+      "label": "\\beta",
+      "template": "\\beta",
+      "detail": "β, shortcut @b",
+      "postAction": false
+    },
+    {
+      "label": "\\chi",
+      "template": "\\chi",
+      "detail": "χ, shortcut @c",
+      "postAction": false
+    },
+    {
+      "label": "\\delta",
+      "template": "\\delta",
+      "detail": "δ, shortcut @d",
+      "postAction": false
+    },
+    {
+      "label": "\\epsilon",
+      "template": "\\epsilon",
+      "detail": "ϵ, shortcut @e",
+      "postAction": false
+    },
+    {
+      "label": "\\varepsilon",
+      "template": "\\varepsilon",
+      "detail": "ε, shortcut @ve",
+      "postAction": false
+    },
+    {
+      "label": "\\eta",
+      "template": "\\eta",
+      "detail": "η, shortcut @h",
+      "postAction": false
+    },
+    {
+      "label": "\\gamma",
+      "template": "\\gamma",
+      "detail": "γ, shortcut @g",
+      "postAction": false
+    },
+    {
+      "label": "\\iota",
+      "template": "\\iota",
+      "detail": "ι, shortcut @i",
+      "postAction": false
+    },
+    {
+      "label": "\\kappa",
+      "template": "\\kappa",
+      "detail": "κ, shortcut @k",
+      "postAction": false
+    },
+    {
+      "label": "\\lambda",
+      "template": "\\lambda",
+      "detail": "λ, shortcut @l",
+      "postAction": false
+    },
+    {
+      "label": "\\mu",
+      "template": "\\mu",
+      "detail": "μ, shortcut @m",
+      "postAction": false
+    },
+    {
+      "label": "\\nu",
+      "template": "\\nu",
+      "detail": "ν, shortcut @n",
+      "postAction": false
+    },
+    {
+      "label": "\\omega",
+      "template": "\\omega",
+      "detail": "ω, shortcut @o",
+      "postAction": false
+    },
+    {
+      "label": "\\phi",
+      "template": "\\phi",
+      "detail": "φ, shortcut @f",
+      "postAction": false
+    },
+    {
+      "label": "\\varphi",
+      "template": "\\varphi",
+      "detail": "ϕ, shortcut @vf",
+      "postAction": false
+    },
+    {
+      "label": "\\pi",
+      "template": "\\pi",
+      "detail": "π, shortcut @p",
+      "postAction": false
+    },
+    {
+      "label": "\\varpi",
+      "template": "\\varpi",
+      "detail": "ϖ, shortcut @vp",
+      "postAction": false
+    },
+    {
+      "label": "\\psi",
+      "template": "\\psi",
+      "detail": "ψ, shortcut @y",
+      "postAction": false
+    },
+    {
+      "label": "\\rho",
+      "template": "\\rho",
+      "detail": "ρ, shortcut @r",
+      "postAction": false
+    },
+    {
+      "label": "\\varrho",
+      "template": "\\varrho",
+      "detail": "ϱ, shortcut @vr",
+      "postAction": false
+    },
+    {
+      "label": "\\sigma",
+      "template": "\\sigma",
+      "detail": "σ, shortcut @s",
+      "postAction": false
+    },
+    {
+      "label": "\\varsigma",
+      "template": "\\varsigma",
+      "detail": "ς, shortcut @vs",
+      "postAction": false
+    },
+    {
+      "label": "\\tau",
+      "template": "\\tau",
+      "detail": "τ, shortcut @t",
+      "postAction": false
+    },
+    {
+      "label": "\\theta",
+      "template": "\\theta",
+      "detail": "θ, shortcut @q",
+      "postAction": false
+    },
+    {
+      "label": "\\vartheta",
+      "template": "\\vartheta",
+      "detail": "ϑ, shortcut @vq",
+      "postAction": false
+    },
+    {
+      "label": "\\upsilon",
+      "template": "\\upsilon",
+      "detail": "υ, shortcut @u",
+      "postAction": false
+    },
+    {
+      "label": "\\xi",
+      "template": "\\xi",
+      "detail": "ξ, shortcut @x",
+      "postAction": false
+    },
+    {
+      "label": "\\zeta",
+      "template": "\\zeta",
+      "detail": "ζ, shortcut @z",
+      "postAction": false
+    },
+    {
+      "label": "\\Delta",
+      "template": "\\Delta",
+      "detail": "Δ, shortcut @D",
+      "postAction": false
+    },
+    {
+      "label": "\\Gamma",
+      "template": "\\Gamma",
+      "detail": "Γ, shortcut @G",
+      "postAction": false
+    },
+    {
+      "label": "\\Lambda",
+      "template": "\\Lambda",
+      "detail": "Λ, shortcut @L",
+      "postAction": false
+    },
+    {
+      "label": "\\Omega",
+      "template": "\\Omega",
+      "detail": "Ω, shortcut @W",
+      "postAction": false
+    },
+    {
+      "label": "\\Phi",
+      "template": "\\Phi",
+      "detail": "Φ, shortcut @F",
+      "postAction": false
+    },
+    {
+      "label": "\\Pi",
+      "template": "\\Pi",
+      "detail": "Π, shortcut @P",
+      "postAction": false
+    },
+    {
+      "label": "\\Psi",
+      "template": "\\Psi",
+      "detail": "Ψ, shortcut @Y",
+      "postAction": false
+    },
+    {
+      "label": "\\Sigma",
+      "template": "\\Sigma",
+      "detail": "Σ, shortcut @S",
+      "postAction": false
+    },
+    {
+      "label": "\\Theta",
+      "template": "\\Theta",
+      "detail": "Θ, shortcut @Q",
+      "postAction": false
+    },
+    {
+      "label": "\\Upsilon",
+      "template": "\\Upsilon",
+      "detail": "Υ, shortcut @U",
+      "postAction": false
+    },
+    {
+      "label": "\\Xi",
+      "template": "\\Xi",
+      "detail": "Ξ, shortcut @X",
+      "postAction": false
+    },
+    {
+      "label": "\\exists",
+      "template": "\\exists",
+      "detail": "∃",
+      "postAction": false
+    },
+    {
+      "label": "\\in",
+      "template": "\\in",
+      "detail": "∈",
+      "postAction": false
+    },
+    {
+      "label": "\\notin",
+      "template": "\\notin",
+      "detail": "∉",
+      "postAction": false
+    },
+    {
+      "label": "\\subset",
+      "template": "\\subset",
+      "detail": "⊂",
+      "postAction": false
+    },
+    {
+      "label": "\\supset",
+      "template": "\\supset",
+      "detail": "⊃",
+      "postAction": false
+    },
+    {
+      "label": "\\leftarrow",
+      "template": "\\leftarrow",
+      "detail": "←",
+      "postAction": false
+    },
+    {
+      "label": "\\Leftarrow",
+      "template": "\\Leftarrow",
+      "detail": "⇐",
+      "postAction": false
+    },
+    {
+      "label": "\\Leftrightarrow",
+      "template": "\\Leftrightarrow",
+      "detail": "⇔",
+      "postAction": false
+    },
+    {
+      "label": "\\rightarrow",
+      "template": "\\rightarrow",
+      "detail": "→",
+      "postAction": false
+    },
+    {
+      "label": "\\Rightarrow",
+      "template": "\\Rightarrow",
+      "detail": "⇒",
+      "postAction": false
+    },
+    {
+      "label": "\\infty",
+      "template": "\\infty",
+      "detail": "∞, shortcut @8",
+      "postAction": false
+    },
+    {
+      "label": "\\div",
+      "template": "\\div",
+      "detail": "division",
+      "postAction": false
+    },
+    {
+      "label": "\\approx",
+      "template": "\\approx",
+      "detail": "≈",
+      "postAction": false
+    },
+    {
+      "label": "\\mid",
+      "template": "\\mid",
+      "detail": "∣",
+      "postAction": false
+    },
+    {
+      "label": "\\neg",
+      "template": "\\neg",
+      "detail": "¬",
+      "postAction": false
+    },
+    {
+      "label": "\\setminus",
+      "template": "\\setminus",
+      "detail": "∖",
+      "postAction": false
+    },
+    {
+      "label": "\\sum",
+      "template": "\\sum",
+      "detail": "∑",
+      "postAction": false
+    },
+    {
+      "label": "\\prime",
+      "template": "\\prime",
+      "detail": "′",
+      "postAction": false
+    },
+    {
+      "label": "\\geq",
+      "template": "\\geq",
+      "detail": "≥, shortcut @>",
+      "postAction": false
+    },
+    {
+      "label": "\\partial",
+      "template": "\\partial",
+      "detail": "∂, shortcut @6",
+      "postAction": false
+    },
+    {
+      "label": "\\pm",
+      "template": "\\pm",
+      "detail": "±",
+      "postAction": false
+    },
+    {
+      "label": "\\times",
+      "template": "\\times",
+      "detail": "×, shortcut @*",
+      "postAction": false
+    },
+    {
+      "label": "\\cap",
+      "template": "\\cap",
+      "detail": "∩",
+      "postAction": false
+    },
+    {
+      "label": "\\bigcap",
+      "template": "\\bigcap",
+      "detail": "∩, shortcut @-",
+      "postAction": false
+    },
+    {
+      "label": "\\cup",
+      "template": "\\cup",
+      "detail": "∪",
+      "postAction": false
+    },
+    {
+      "label": "\\bigcup",
+      "template": "\\bigcup",
+      "detail": "∪, shortcut @+",
+      "postAction": false
+    },
+    {
+      "label": "\\vee",
+      "template": "\\vee",
+      "detail": "∨",
+      "postAction": false
+    },
+    {
+      "label": "\\prod",
+      "template": "\\prod",
+      "detail": "∏",
+      "postAction": false
+    },
+    {
+      "label": "\\circ",
+      "template": "\\circ",
+      "detail": "°, shortcut @@",
+      "postAction": false
+    },
+    {
+      "label": "\\wedge",
+      "template": "\\wedge",
+      "detail": "∧, shortcut @&",
+      "postAction": false
+    },
+    {
+      "label": "\\neq",
+      "template": "\\neq",
+      "detail": "≠",
+      "postAction": false
+    },
+    {
+      "label": "\\forall",
+      "template": "\\forall",
+      "detail": "∀",
+      "postAction": false
+    },
+    {
+      "label": "\\leq",
+      "template": "\\leq",
+      "detail": "≤, shortcut @<",
+      "postAction": false
+    },
+    {
+      "label": "\\equiv",
+      "template": "\\equiv",
+      "detail": "≡, shortcut @=",
+      "postAction": false
+    },
+    {
+      "label": "\\dot{}",
+      "template": "\\dot{${1}}${999}",
+      "detail": "˙, shortcut @;",
+      "postAction": false
+    },
+    {
+      "label": "\\ddot{}",
+      "template": "\\ddot{${1}}${999}",
+      "detail": "¨, shortcut @: ",
+      "postAction": false
+    },
+    {
+      "label": "\\acute{}",
+      "template": "\\acute{${1}}${999}",
+      "detail": " ́",
+      "postAction": false
+    },
+    {
+      "label": "\\breve{}",
+      "template": "\\breve{${1}}${999}",
+      "detail": " ̆",
+      "postAction": false
+    },
+    {
+      "label": "\\check{}",
+      "template": "\\check{${1}}${999}",
+      "detail": " ̌",
+      "postAction": false
+    },
+    {
+      "label": "\\grave{}",
+      "template": "\\grave{${1}}${999}",
+      "detail": " ̀",
+      "postAction": false
+    },
+    {
+      "label": "\\hat{}",
+      "template": "\\hat{${1}}${999}",
+      "detail": " ̂, shortcut @^",
+      "postAction": false
+    },
+    {
+      "label": "\\widehat{}",
+      "template": "\\widehat{${1}}${999}",
+      "detail": " ̂",
+      "postAction": false
+    },
+    {
+      "label": "\\tilde{}",
+      "template": "\\tilde{${1}}${999}",
+      "detail": " ̃",
+      "postAction": false
+    },
+    {
+      "label": "\\widetilde{}",
+      "template": "\\widetilde{${1}}${999}",
+      "detail": " ̃",
+      "postAction": false
+    },
+    {
+      "label": "\\vec{}",
+      "template": "\\vec{${1}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\addcontentsline{}{}{}",
+      "template": "\\addcontentsline{${1:file}}{${2:secunit}}{${3:entry}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\appendix",
+      "template": "\\appendix",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\appendixname",
+      "template": "\\appendixname",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\arabic{}",
+      "template": "\\arabic{${1:counter}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\ensuremath{}",
+      "template": "\\ensuremath{${1:text}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\bibitem{}",
+      "template": "\\bibitem{${1:citekey}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\bibitem[]{}",
+      "template": "\\bibitem[${2:label}]{${1:citekey}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\caption[]{}",
+      "template": "\\caption[${2:short}]{${1:title}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\chapter*{}",
+      "template": "\\chapter*{${1:title}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\chapter[]{}",
+      "template": "\\chapter[${2:short}]{${1:title}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\chaptermark{}",
+      "template": "\\chaptermark{${1:code}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\chaptername{}",
+      "template": "\\chaptername{${1:name}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\cite[]{}",
+      "template": "\\cite[${2:text}]{${1:keylist}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\cleardoublepage",
+      "template": "\\cleardoublepage",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\clearpage",
+      "template": "\\clearpage",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\contentsline{}{}{}",
+      "template": "\\contentsline{${1:type}}{${2:text}}{${3:page}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\contentsname{}",
+      "template": "\\contentsname{${1:name}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\cdot",
+      "template": "\\cdot",
+      "detail": "·, shortcut @.",
+      "postAction": false
+    },
+    {
+      "label": "\\cdots",
+      "template": "\\cdots",
+      "detail": "···",
+      "postAction": false
+    },
+    {
+      "label": "\\ldots",
+      "template": "\\ldots",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\ddots",
+      "template": "\\ddots",
+      "detail": "⋱",
+      "postAction": false
+    },
+    {
+      "label": "\\documentclass[]{}",
+      "template": "\\documentclass[${2:options}]{${1:style}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\fbox{}",
+      "template": "\\fbox{${1:text}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\figurename{}",
+      "template": "\\figurename{${1:name}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\footnotemark",
+      "template": "\\footnotemark",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\footnotemark[]",
+      "template": "\\footnotemark[${1:number}]${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\footnotetext[]{}",
+      "template": "\\footnotetext[${2:number}]{${1:text}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\footnotetext{}",
+      "template": "\\footnotetext{${1:text}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\footnote[]{}",
+      "template": "\\footnote[${2:number}]{${1:text}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\glossaryentry{}{}",
+      "template": "\\glossaryentry{${1:text}}{${2:pagenum}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\glossary",
+      "template": "\\glossary{${1:text}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\hlinefill",
+      "template": "\\hlinefill",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\input",
+      "template": "\\input{${1}}${999}",
+      "detail": "LaTeX command",
+      "postAction": true
+    },
+    {
+      "label": "\\include{}",
+      "template": "\\include{${1}}${999}",
+      "detail": "LaTeX command",
+      "postAction": true
+    },
+    {
+      "label": "\\includegraphics{}",
+      "template": "\\includegraphics{${1}}${999}",
+      "detail": "LaTeX command",
+      "postAction": true
+    },
+    {
+      "label": "\\includegraphics[]{}",
+      "template": "\\includegraphics[${2:options}]{${1:name}}${999}",
+      "detail": "LaTeX command",
+      "postAction": true
+    },
+    {
+      "label": "\\includeonly{}",
+      "template": "\\includeonly{${1:filelist}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\indexname{}",
+      "template": "\\indexname{${1:name}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\index{}",
+      "template": "\\index{${1:entry}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\inputlineno",
+      "template": "\\inputlineno",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\item[]",
+      "template": "\\item[${1:label}]${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\itshape",
+      "template": "\\itshape",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\LaTeX",
+      "template": "\\LaTeX",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\linebreak",
+      "template": "\\linebreak",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\linebreak[]",
+      "template": "\\linebreak[${1:number}]${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\makeatletter",
+      "template": "\\makeatletter",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\makeatother",
+      "template": "\\makeatother",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\maketitle",
+      "template": "\\maketitle",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\marginpar[]{}",
+      "template": "\\marginpar[${2:left}]{${1:right}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\marginpar{}",
+      "template": "\\marginpar{${1:right}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\markboth{}{}",
+      "template": "\\markboth{${1:lefthead}}{${2:righthead}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\markright{}",
+      "template": "\\markright{${1:righthead}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\mbox{}",
+      "template": "\\mbox{${1:text}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\newline",
+      "template": "\\newline",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\newpage",
+      "template": "\\newpage",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\newtheorem{}[]{}",
+      "template": "\\newtheorem{${1:envname}}[${2:numberedlike}]{${3:caption}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\newtheorem{}{}",
+      "template": "\\newtheorem{${1:envname}}{${2:caption}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\newtheorem{}{}[]",
+      "template": "\\newtheorem{${1:envname}}{${2:caption}}[${3:within}]${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\nocite{}",
+      "template": "\\nocite{${1:keylist}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\nolinebreak",
+      "template": "\\nolinebreak",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\nolinebreak[]",
+      "template": "\\nolinebreak[${1:number}]${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\nopagebreak",
+      "template": "\\nopagebreak",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\nopagebreak[]",
+      "template": "\\nopagebreak[${1:number}]${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\underbrace{}",
+      "template": "\\underbrace{${1:text}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\overbrace{}",
+      "template": "\\overbrace{${1:text}}${999}",
+      "detail": "⏞",
+      "postAction": false
+    },
+    {
+      "label": "\\overline{}",
+      "template": "\\overline{${1:text}}${999}",
+      "detail": " ̅",
+      "postAction": false
+    },
+    {
+      "label": "\\pagebreak[]",
+      "template": "\\pagebreak[${1:number}]${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\pagename",
+      "template": "\\pagename",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\pagenumbering{}",
+      "template": "\\pagenumbering{${1:numstyle}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\paragraph*{}",
+      "template": "\\paragraph*{${1:title}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\paragraph[]{}",
+      "template": "\\paragraph[${2:short}]{${1:title}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\parbox[]{}{}",
+      "template": "\\parbox[${3:position}]{${1:width}}{${2:text}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\parbox{}{}",
+      "template": "\\parbox{${1:width}}{${2:text}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\part*{}",
+      "template": "\\part*{${1:title}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\part[]{}",
+      "template": "\\part[${2:short}]{${1:title}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\rule[]{}{}",
+      "template": "\\rule[${3:lift}]{${1:width}}{${2:thickness}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\section*{}",
+      "template": "\\section*{${1:title}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\section[]{}",
+      "template": "\\section[${2:short}]{${1:title}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\stackrel{}{}",
+      "template": "\\stackrel{${1:above}}{${2:under}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\subparagraph*{}",
+      "template": "\\subparagraph*{${1:title}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\subparagraph[]{}",
+      "template": "\\subparagraph[${2:short}]{${1:title}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\subsection*{}",
+      "template": "\\subsection*{${1:title}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\subsection[]{}",
+      "template": "\\subsection[${2:short}]{${1:title}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\subsubsection*{}",
+      "template": "\\subsubsection*{${1:title}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\subsubsection[]{}",
+      "template": "\\subsubsection[${2:short}]{${1:title}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\thanks{}",
+      "template": "\\thanks{${1:text}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\thispagestyle",
+      "template": "\\thispagestyle{${1:empty/plain/headings/myheadings}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\usepackage[]{}",
+      "template": "\\usepackage[${2:options}]{${1:package}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\newcommand{}[][]{}",
+      "template": "\\newcommand{${1:cmd}}[${2:args}][${3:default}]{${4:def}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\newcommand{}[]{}",
+      "template": "\\newcommand{${1:cmd}}[${2:args}]{${3:def}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\newcommand{}{}",
+      "template": "\\newcommand{${1:cmd}}{${2:def}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\providecommand{}[][]{}",
+      "template": "\\providecommand{${1:cmd}}[${2:args}][${3:default}]{${4:def}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\providecommand{}[]{}",
+      "template": "\\providecommand{${1:cmd}}[${2:args}]{${3:def}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\providecommand{}{}",
+      "template": "\\providecommand{${1:cmd}}{${2:def}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\newenvironment{}[][]{}{}",
+      "template": "\\newenvironment{${1:nam}}[${2:args}][${3:default}]{${4:begdef}}{${5:enddef}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\newenvironment{}[]{}{}",
+      "template": "\\newenvironment{${1:nam}}[${2:args}]{${3:begdef}}{${4:enddef}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\newenvironment{}{}{}",
+      "template": "\\newenvironment{${1:name}}{${2:begdef}}{${3:enddef}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\renewcommand{}[][]{}",
+      "template": "\\renewcommand{${1:cmd}}[${2:args}][${3:default}]{${4:def}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\renewcommand{}[]{}",
+      "template": "\\renewcommand{${1:cmd}}[${2:args}]{${3:def}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\renewcommand{}{}",
+      "template": "\\renewcommand{${1:cmd}}{${2:def}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\renewenvironment{}[][]{}{}",
+      "template": "\\renewenvironment{${1:name}}[${2:args}][${3:default}]{${4:begdef}}{${5:enddef}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\renewenvironment{}[]{}{}",
+      "template": "\\renewenvironment{${1:name}}[${2:args}]{${3:begdef}}{${4:enddef}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\renewenvironment{}{}{}",
+      "template": "\\renewenvironment{${1:name}}{${2:begdef}}{${3:enddef}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\roman{}",
+      "template": "\\roman{${1:counter}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\Roman{}",
+      "template": "\\Roman{${1:counter}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\framebox[][]{}",
+      "template": "\\framebox[${2:width}][${3:position}]{${1:text}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\framebox[]{}",
+      "template": "\\framebox[${2:width}]{${1:text}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\listoffigures",
+      "template": "\\listoffigures",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\listoftables",
+      "template": "\\listoftables",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\makeglossary",
+      "template": "\\makeglossary",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\makeindex",
+      "template": "\\makeindex",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\mathbb{}",
+      "template": "\\mathbb{${1:text}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\mathbf{}",
+      "template": "\\mathbf{${1:text}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\mathcal{}",
+      "template": "\\mathcal{${1:text}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\mathds{}",
+      "template": "\\mathds{${1:text}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\mathit{}",
+      "template": "\\mathit{${1:text}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\mathnormal{}",
+      "template": "\\mathnormal{${1:text}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\mathrm{}",
+      "template": "\\mathrm{${1:text}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\mathscr{}",
+      "template": "\\mathscr{${1:text}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\mathsf{}",
+      "template": "\\mathsf{${1:text}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\mathtt{}",
+      "template": "\\mathtt{${1:text}}${999}",
+      "detail": "LaTeX command",
+      "postAction": false
+    },
+    {
+      "label": "\\displaystyle",
+      "template": "\\displaystyle",
+      "detail": "LaTeX command",
+      "postAction": false
+    }
+  ],
+  "markdown": [
+    {
+      "label": "bold",
+      "template": "**${1}**${999}",
+      "detail": "Insert bold text"
+    },
+    {
+      "label": "italic",
+      "template": "*${1}*${999}",
+      "detail": "Insert italic text"
+    },
+    {
+      "label": "quote",
+      "template": "> ${1:text}${999}",
+      "detail": "Insert quoted text"
+    },
+    {
+      "label": "code",
+      "template": "`${1}`${999}",
+      "detail": "Insert inline code"
+    },
+    {
+      "label": "fenced codeblock",
+      "template": "```${1:python}\n${999}\n```",
+      "detail": "Insert fenced code block"
+    },
+    {
+      "label": "heading1",
+      "template": "# ${1}${999}",
+      "detail": "Insert heading level 1"
+    },
+    {
+      "label": "heading2",
+      "template": "## ${1}${999}",
+      "detail": "Insert heading level 2"
+    },
+    {
+      "label": "heading3",
+      "template": "### ${1}${999}",
+      "detail": "Insert heading level 3"
+    },
+    {
+      "label": "heading4",
+      "template": "#### ${1}${999}",
+      "detail": "Insert heading level 4"
+    },
+    {
+      "label": "heading5",
+      "template": "##### ${1}${999}",
+      "detail": "Insert heading level 5"
+    },
+    {
+      "label": "heading6",
+      "template": "###### ${1}${999}",
+      "detail": "Insert heading level 6"
+    },
+    {
+      "label": "unordered list",
+      "template": "- ${1:first}\n- ${2:second}\n- ${3:third}\n${999}",
+      "detail": "Insert unordered list"
+    },
+    {
+      "label": "ordered list",
+      "template": "1. ${1:first}\n2. ${2:second}\n3. ${3:third}\n${999}",
+      "detail": "Insert ordered list"
+    },
+    {
+      "label": "horizontal rule",
+      "template": "----------\n",
+      "detail": "Insert horizontal rule"
+    },
+    {
+      "label": "link",
+      "template": "[${1:text}](${2:https://})${999}",
+      "detail": "Insert link"
+    },
+    {
+      "label": "image",
+      "template": "![${1:alt}](${2:https://})${999}",
+      "detail": "Insert image"
+    },
+    {
+      "label": "strikethrough",
+      "template": "~~${1}~~${999}",
+      "detail": "Insert strikethrough"
+    },
+    {
+      "label": "inline math",
+      "template": "$${1}$${999}",
+      "detail": "Insert inline math"
+    },
+    {
+      "label": "fenced math",
+      "template": "$$\n${1}\n$$${999}",
+      "detail": "Insert fenced math"
+    }
+  ]
+}

@@ -1,0 +1,596 @@
+* {
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ui-scrollbar) transparent;
+}
+[hidden] {
+  display: none !important;
+}
+::selection {
+  background: var(--ui-selection);
+}
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  font:
+    14px/1.5 'Segoe UI Variable Text',
+    'Microsoft YaHei UI',
+    sans-serif;
+  --hair: color-mix(in srgb, var(--ui-text) 9%, transparent);
+  --quiet: color-mix(in srgb, var(--ui-text) 64%, var(--ui-surface));
+  --serif:
+    Georgia, 'Noto Serif SC Variable', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'SimSun',
+    serif;
+  --sans: 'Segoe UI Variable Text', 'Microsoft YaHei', sans-serif;
+}
+#bar,
+footer,
+.tools,
+.caption,
+#chapters,
+#format,
+.directory,
+#findbar {
+  display: flex;
+  align-items: center;
+  user-select: none;
+  gap: 4px;
+}
+button,
+input {
+  font: inherit;
+  background: transparent;
+  color: inherit;
+  border: none;
+  -webkit-app-region: no-drag;
+}
+body > :not(#appearance,.action-menu,#shell) button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 30px;
+  height: 32px;
+  padding: 0 7px;
+  white-space: nowrap;
+  cursor: pointer;
+  border-radius: 9px;
+  transition: opacity 0.12s;
+}
+button:enabled:hover {
+  background: var(--ui-hover);
+}
+button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: -2px;
+}
+svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.65;
+  stroke: currentColor;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  flex: none;
+  pointer-events: none;
+}
+#bar {
+  height: 50px;
+  flex: none;
+  padding-left: 12px;
+  gap: 14px;
+  /* The embedded reader stays behind WebContentsViews. Its drag regions
+     still participate in WM_NCHITTEST even when another editor covers it. */
+  -webkit-app-region: no-drag;
+  position: relative;
+  border-bottom: 1px solid var(--hair);
+}
+.left {
+  min-width: 0;
+  flex: 1;
+}
+.right {
+  margin-left: auto;
+  flex: none;
+  height: 100%;
+}
+#bar .tools {
+  gap: 2px;
+}
+#document {
+  font-size: 13px;
+  font-weight: 550;
+  min-width: 0;
+  max-width: min(30vw, 360px);
+  margin-left: 3px;
+}
+#document svg:first-child {
+  width: 18px;
+  color: var(--ui-accent);
+}
+#info:empty { display: none; }
+#document svg {
+  width: 14px;
+  color: var(--quiet);
+}
+#state,
+#info,
+#bookname,
+#author {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#bar button[aria-expanded='true'],
+#outline[aria-pressed='true'] {
+  background: var(--ui-hover);
+}
+.dirty #save {
+  color: var(--ui-accent);
+}
+.caption {
+  height: 100%;
+  gap: 0;
+  margin-left: 9px;
+}
+#bar .caption button {
+  height: 100%;
+  width: 43px;
+  border-radius: 0;
+}
+.caption svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.55;
+}
+#max:not(.maximized) svg:last-child,
+#max.maximized svg:first-child {
+  display: none;
+}
+#close:hover {
+  background: #c42b1c;
+  color: white;
+}
+#workspace {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+aside {
+  width: clamp(218px, 24vw, 310px);
+  background: var(--ui-bg);
+  padding: 0 12px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  border-right: 1px solid var(--hair);
+}
+.book {
+  padding: 25px 10px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+#bookname {
+  font-size: 16px;
+  font-weight: 600;
+}
+#author,
+.directory,
+#empty {
+  color: var(--quiet);
+  font-size: 12px;
+}
+#author:empty {
+  display: none;
+}
+.directory {
+  margin: 0 10px 9px;
+  justify-content: space-between;
+  font-weight: 500;
+}
+#filter {
+  padding: 7px 10px;
+  border-radius: 9px;
+  margin: 0 1px 9px;
+  background: var(--ui-hover);
+}
+nav {
+  overflow: auto;
+  min-height: 0;
+  flex: 1;
+  padding-bottom: 16px;
+  scroll-padding: 10px;
+}
+#workspace nav button {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+  text-align: left;
+  height: 36px;
+  padding-inline: calc(12px + var(--depth) * 13px) 10px;
+  font-size: 13px;
+}
+#workspace nav button.current {
+  background: var(--ui-accent-soft);
+  font-weight: 550;
+  color: var(--ui-text);
+}
+nav .current:before {
+  content: '';
+  background: var(--ui-accent);
+  width: 3px;
+  height: 14px;
+  position: absolute;
+  top: 11px;
+  left: 3px;
+  border-radius: 3px;
+}
+#empty {
+  position: absolute;
+  top: 210px;
+  left: 30px;
+}
+main {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  outline: 0;
+  scroll-padding-top: 42px;
+  scrollbar-gutter: stable both-edges;
+}
+#page {
+  --measure: 40em;
+  --leading: 1.91;
+  --margin: clamp(25px, 5vw, 68px);
+  --inset: max(var(--margin), calc((100% - var(--measure)) / 2));
+  --pad: clamp(36px, 6.5vh, 80px);
+  font: 18px/var(--leading) var(--sans);
+  width: 100%;
+  padding: var(--pad) var(--inset) 5em;
+  overflow-wrap: anywhere;
+  font-kerning: normal;
+}
+#page.epub {
+  font-family: var(--serif);
+  --leading: 1.99;
+}
+#page.docx {
+  font-family: 'Times New Roman', var(--serif);
+  --leading: 1.7;
+  font-size: 17px;
+  --measure: 42em;
+}
+#page[data-face='1'] {
+  font-family: var(--serif);
+}
+#page[data-face='2'] {
+  font-family: var(--sans);
+}
+#page[data-width='0'] {
+  --measure: 31em;
+}
+#page[data-width='2'] {
+  --measure: 55em;
+}
+#page[data-space='0'] {
+  --leading: 1.5;
+}
+#page[data-space='2'] {
+  --leading: 2.25;
+}
+#page :is(h1, h2, h3, h4, [data-outline]) {
+  font-family: var(--sans);
+  line-height: 1.42;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  text-wrap: pretty;
+}
+#page h1 {
+  font-size: 1.72em;
+  margin: 0 0 1.25em;
+}
+#page h2 {
+  font-size: 1.35em;
+  margin: 1.9em 0 0.75em;
+}
+#page p {
+  margin: 0 0 0.82em;
+}
+#page img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+.epub img:only-child {
+  display: block;
+  margin: auto;
+}
+#page table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin: 1.5em 0;
+  font-size: 0.95em;
+}
+#page :is(th, td) {
+  padding: 0.44em 0.8em;
+  border: 1px solid var(--ui-border);
+  vertical-align: top;
+}
+#page tr:nth-child(even),
+#page th {
+  background: color-mix(in srgb, var(--ui-text) 3%, transparent);
+}
+#page pre {
+  white-space: pre-wrap;
+  background: var(--ui-hover);
+  padding: 0.85em 1em;
+  border-radius: 10px;
+  font-size: 0.9em;
+}
+#page a[tabindex] {
+  color: var(--ui-accent);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+#page blockquote {
+  border-left: 3px solid var(--ui-accent);
+  padding-left: 1em;
+  margin: 1em 0;
+  color: var(--ui-muted);
+}
+main:has(#page.txt) {
+  overflow: hidden;
+  scrollbar-gutter: auto;
+}
+#page.txt {
+  height: 100%;
+  padding: 0;
+}
+.txt .cm-editor {
+  height: 100%;
+  outline: none;
+}
+.txt .cm-scroller {
+  font: inherit;
+  scrollbar-gutter: stable both-edges;
+}
+.txt .cm-content {
+  padding: var(--pad) var(--inset) 5em;
+  caret-color: var(--ui-cursor);
+  tab-size: 4;
+}
+.txt .cm-line {
+  padding: 0;
+}
+.txt .chapter-title {
+  font-size: 1.26em;
+  font-weight: 600;
+  line-height: 1.48;
+  letter-spacing: -0.02em;
+}
+.txt .txt-match {
+  background: var(--ui-accent-soft);
+}
+.txt .txt-selected {
+  background: var(--ui-accent);
+  color: var(--ui-on-solid);
+}
+#page.docx p {
+  margin: 0 0 0.58em;
+  min-height: 1.55em;
+  white-space: pre-wrap;
+}
+#page.docx p[data-outline] {
+  margin-block-end: 0.8em;
+}
+#page.docx > p:first-child,
+#page.epub > :first-child {
+  margin-top: 0 !important;
+}
+#page.docx td p {
+  margin: 0;
+}
+.docx [contenteditable='true'] {
+  outline: 0;
+  cursor: text;
+  caret-color: var(--ui-cursor);
+}
+.docx p:has(> span:only-child) > span:only-child {
+  display: block;
+  min-height: 1.55em;
+}
+.docx p.bullet {
+  display: list-item;
+  margin-left: 1.3em;
+}
+footer {
+  height: 38px;
+  padding: 0 16px;
+  flex: none;
+  justify-content: space-between;
+  font-size: 12px;
+  gap: 14px;
+  color: var(--quiet);
+  font-variant-numeric: tabular-nums;
+  position: relative;
+}
+.meta,
+.status {
+  min-width: 0;
+  gap: 12px;
+}
+.meta {
+  max-width: 40vw;
+}
+#info {
+  letter-spacing: 0.02em;
+}
+#state {
+  color: var(--ui-accent);
+}
+#amount {
+  white-space: nowrap;
+}
+#format {
+  position: fixed;
+  z-index: 5;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 13px;
+  border: 1px solid var(--hair);
+  background: var(--ui-surface);
+  box-shadow: 0 5px 18px #0002;
+}
+#format button[aria-pressed='true'] {
+  color: var(--ui-accent);
+  background: var(--ui-accent-soft);
+}
+#chapters {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+#position {
+  min-width: 58px;
+  white-space: nowrap;
+  text-align: center;
+}
+#format button {
+  font:
+    16px Georgia,
+    serif;
+  color: var(--ui-text);
+}
+body footer button {
+  height: 27px;
+}
+.track {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  pointer-events: none;
+}
+#progress {
+  display: block;
+  height: 100%;
+  background: var(--ui-accent);
+  opacity: 0.72;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.popover {
+  position: fixed;
+  top: 46px;
+  z-index: 4;
+  background: var(--ui-elevated);
+  border: 1px solid var(--ui-border);
+  box-shadow: var(--ui-shadow);
+  padding: 6px;
+  border-radius: 15px;
+  user-select: none;
+}
+#findbar {
+  right: 18px;
+  padding-left: 13px;
+}
+#matches {
+  color: var(--quiet);
+  font-size: 12px;
+  margin-right: 5px;
+}
+#query {
+  padding: 5px 8px;
+  width: 198px;
+  outline: 0;
+}
+#warning {
+  color: var(--ui-error);
+  background: var(--ui-warning-soft);
+  padding: 9px 18px;
+  overflow-wrap: anywhere;
+}
+.focus :is(aside, footer, #bar .left, #bar .right > button:not(#focus)) {
+  display: none !important;
+}
+.focus #bar {
+  height: 36px;
+  border-bottom: none;
+  color: var(--quiet);
+}
+.focus #focus {
+  color: var(--ui-accent);
+}
+.focus .popover {
+  top: 34px;
+}
+@media (max-width: 970px) {
+  #bar {
+    gap: 7px;
+  }
+  #bar .caption button {
+    width: 36px;
+  }
+  #document {
+    max-width: 25vw;
+  }
+  .caption {
+    margin-left: 4px;
+  }
+}
+@media (max-width: 810px) {
+  #bar .caption button {
+    width: 32px;
+  }
+  #bar {
+    padding-left: 5px;
+  }
+  .meta {
+    gap: 6px;
+    max-width: 36vw;
+  }
+}
+
+::highlight(matches) {
+  background-color: var(--ui-accent-soft);
+  color: var(--ui-text);
+}
+::highlight(selected-match) {
+  background-color: var(--ui-accent);
+  color: var(--ui-on-solid);
+}
+footer {
+  border-top: 1px solid var(--hair);
+}
+
+#page.txt-sample { white-space:pre-wrap; overflow-wrap:anywhere; padding: 24px; }
+
+.book-unlock {
+  display: grid;
+  justify-content: center;
+  gap: 16px;
+  margin: 15vh auto 0;
+  font: 14px/1.5 'Segoe UI','Microsoft YaHei UI',sans-serif;
+}
+.book-unlock div { display:flex; gap:8px }
+.book-unlock input { width: min(220px,45vw); padding: 6px 12px; border: 1px solid var(--ui-border); border-radius:9px; background:var(--ui-elevated) }
+#page .book-unlock button { background:var(--ui-text); color:var(--ui-surface); padding-inline:16px; height:auto }
+.book-unlock small { color:var(--ui-error); max-width:300px }

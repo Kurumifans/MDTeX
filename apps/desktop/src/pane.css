@@ -1,0 +1,217 @@
+@import './lib/divider.css';
+
+/* The only draggable area and window controls live in the shared title bar. */
+.pane body > header,
+.pane .app-shell .app-titlebar {
+  -webkit-app-region: no-drag;
+}
+.pane
+  :is(
+    #bar .caption,
+    .window-actions,
+    #bar #open,
+    .app-titlebar .window-controls,
+    .app-titlebar .titlebar-tabs
+  ),
+.pane body > header :is(strong, #name, #open),
+.pane #workbar,
+.pane body.landing > header {
+  display: none !important;
+}
+.pane body.landing #home {
+  inset: 0;
+}
+.pane body {
+  --strip-height: 0px;
+  --caption-height: 44px;
+}
+.pane body > header,
+.pane #bar,
+.pane .app-shell .app-titlebar {
+  height: 44px;
+  min-height: 44px;
+  background: var(--ui-surface);
+  border-bottom: 1px solid color-mix(in srgb, var(--ui-text) 9%, transparent);
+  padding-inline: 14px;
+  position: relative;
+}
+.pane body:not(.landing) :is(header#bar, header:has(.document-tools)) {
+  gap: 10px;
+  background: color-mix(in srgb, var(--ui-bg) 70%, var(--ui-surface));
+  font: 14px/1.5 'Segoe UI Variable Text', 'Microsoft YaHei UI', sans-serif;
+}
+.pane header .document-tools button,
+.pane header .document-tools button#save {
+  gap: 6px;
+  padding: 0 7px;
+}
+.pane .cm-editor .cm-panels.cm-panels-top {
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  border-bottom: 1px solid var(--ui-border);
+}
+.pane .cm-editor .cm-search :is(input,button):focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: -2px;
+}
+.pane body > header .utilities,
+.pane .app-titlebar .toolbar {
+  margin-left: auto;
+}
+.pane header #parts {
+  max-width: 26vw;
+}
+.pane #bar #document {
+  max-width: 25vw;
+}
+.pane #bar .right {
+  margin-left: auto;
+}
+.pane #typeset {
+  right: 36px;
+}
+.pane .popover {
+  top: 41px;
+}
+.pane #bar .caption {
+  display: none;
+}
+.pane .focus #bar {
+  height: 34px;
+  min-height: 34px;
+}
+.pane .app-titlebar .chrome-leading {
+  max-width: 30vw;
+}
+.pane .app-shell .app-titlebar .toolbar {
+  margin-left: auto;
+}
+
+/* Keep both document engines side by side even at the desktop minimum size. */
+main.tex-split, .pane .workspace.workspace-source {
+  display: grid;
+  position: relative;
+  grid-template-columns: var(--source-width, 50%) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  width: 100%;
+  gap: 0;
+  padding: 0;
+}
+main.tex-split > .cm-editor { min-width: 0; }
+main.tex-split > .tex-preview, .pane .workspace.workspace-source .preview-panel {
+  border-top: 0;
+  border-left: 1px solid var(--ui-border);
+}
+html[data-width] main.tex-split > .tex-preview:not(.source) > .cm-scroller > .cm-content {
+  padding: 24px max(clamp(14px, 2vw, 36px), calc((100% - var(--paper-width, 55em)) / 2)) 5em;
+}
+.pane .workspace.workspace-source .preview-document {
+  overflow-wrap: anywhere;
+  padding: 24px max(clamp(14px, 2vw, 36px), calc((100% - var(--paper-width, 55em)) / 2)) 5em;
+}
+.pane .workspace.workspace-source .preview-document img {max-width:100%}
+.pane .workspace.workspace-source .preview-document :is(pre, .katex-display) {overflow-x:auto}
+
+main.tex-split > .tex-preview .meta { display: none; }
+main:not(.tex-split) > .cm-editor .meta {
+  opacity: 0;
+  cursor: pointer;
+  position: absolute;
+  transform: translateY(-100%);
+}
+main:not(.tex-split) > .cm-editor .meta:hover { opacity: 1; }
+main.tex-split > .source > .cm-scroller { padding: 24px 12px 12vh 0; }
+main.tex-split > .source .cm-gutters {
+  color: var(--ui-muted);
+  background: var(--ui-surface);
+  border: 0;
+  padding-right: 10px;
+}
+main.tex-split > .source .cm-lineNumbers .cm-gutterElement { min-width: 3em; }
+main > .cm-editor:not(.source) .math-block { max-width: 100%; overflow-x: auto; }
+
+.pane .workspace-source .scroll-sync-track { transform: translateX(-10px); }
+.pane .workspace-source > article { min-width: 0; }
+
+.preview-document .mdtex-formula-slot { display: inline-block; max-width: 100%; vertical-align: baseline; }
+.preview-document .mdtex-formula-slot:empty { width: 2em; height: 1em; }
+.preview-document .mdtex-equation-body > .mdtex-formula-slot:empty { height: 2.5em; }
+.preview-document.long-preview > :is(p,ul,ol,blockquote,pre,.mdtex-equation) {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 2em;
+}
+
+/* CodeMirror preserves source whitespace. Rendered HTML owns its own breaks. */
+.mode-writing .mdtex-editor-widget.block .markdown-body {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: text;
+}
+.mode-writing .markdown-body pre { white-space: pre; overflow-x: auto; }
+.mode-writing .markdown-body img { max-width: 100%; }
+.mode-writing .markdown-body > :is(h1,h2,h3,h4,h5,h6,p) { margin: 0; }
+.mode-writing .markdown-body .katex-display { overflow-x: auto; }
+
+.mode-writing .mdtex-editor-widget.block:has(> .markdown-body) { padding-block: .35em; }
+.mode-writing .mdtex-editor-widget.block:has(> .mdtex-heading-widget) { padding-block: .7em .3em; }
+.mode-writing .mdtex-editor-widget.block:first-child { padding-top: 0; }
+html[data-width] .cm-editor.rendered-idle > .cm-scroller > .cm-content { caret-color: transparent; }
+.cm-editor.rendered-idle > .cm-scroller > .cm-cursorLayer { visibility: hidden; }
+.cm-editor.rendered-idle .cm-line.cm-activeLine { background: none; }
+::highlight(mdtex-drag) { background: var(--editor-selection-bg, Highlight); }
+
+/* Align CodeMirror's built-in search controls in both editor engines. */
+.pane .cm-editor .cm-panel.cm-search {
+  padding: 8px 44px 8px 12px;
+  font: 13px/1.4 'Segoe UI Variable Text', 'Microsoft YaHei UI', sans-serif;
+  color: var(--ui-text);
+}
+.pane .cm-panel.cm-search > :is(.cm-textfield, .cm-button, label) {
+  box-sizing: border-box;
+  height: 28px;
+  vertical-align: middle;
+  margin: 2px 6px 2px 0;
+  font: inherit;
+}
+.pane .cm-panel.cm-search > :is(.cm-textfield, .cm-button) {
+  border: 1px solid var(--ui-border);
+  border-radius: 6px;
+  background: var(--ui-elevated);
+  color: inherit;
+  padding: 0 8px;
+}
+.pane .cm-panel.cm-search .cm-textfield { width: min(164px, 35%); }
+.pane .cm-panel.cm-search > label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.pane .cm-panel.cm-search label input[type=checkbox] {
+  margin: 0;
+  accent-color: var(--ui-accent);
+}
+.pane .cm-panel.cm-search button[name=close] {
+  top: 10px;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  font-size: 0;
+  background: transparent;
+  color: inherit;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.pane .cm-panel.cm-search button[name=close]::before,
+.pane .cm-panel.cm-search button[name=close]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 13px;
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+.pane .cm-panel.cm-search button[name=close]::after { transform: rotate(-45deg); }
+.pane .cm-panel.cm-search button:hover { background: var(--ui-hover); }

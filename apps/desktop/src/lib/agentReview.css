@@ -1,0 +1,33 @@
+:is(.cm-editor .cm-panel.agent-review,.word-review.agent-review){
+  font:13px/1.5 var(--sans,"Segoe UI","Microsoft YaHei UI",sans-serif);
+  color:var(--ui-text);background:var(--ui-surface);padding:8px 12px 10px;max-height:35vh;
+  overflow:auto;min-width:0;box-sizing:border-box;white-space:normal;cursor:default;text-align:left;
+  -webkit-app-region:no-drag;
+}
+.agent-review .ar-bar{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.agent-review .ar-bar b{color:var(--ui-accent,#50bca9);margin-right:4px}
+.agent-review .ar-bar span{flex:1}
+:is(.cm-editor .agent-review,.word-review) .ar-bar button{
+  padding:4px 8px;font:inherit;cursor:pointer;border:0;border-radius:8px;background:transparent;color:inherit;
+  transition:background-color .12s;
+}
+:is(.cm-editor .agent-review,.word-review) .ar-bar button[hidden]{display:none}
+:is(.cm-editor .agent-review,.word-review) .ar-bar button:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+:is(.cm-editor .agent-review,.word-review) .ar-bar button:disabled{opacity:.46;cursor:default}
+:is(.cm-editor .agent-review,.word-review) .ar-bar button[data-a=yes]{background:color-mix(in srgb,#39bc98 19%,transparent)}
+.agent-review .ar-diff{margin-top:5px;display:grid;gap:3px;grid-template-columns:minmax(0,1fr);user-select:text}
+.agent-review .ar-diff :is(del,ins){font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:6px;text-decoration:none;padding:4px 9px;background:color-mix(in srgb,var(--tone) 8%,transparent)}
+.agent-review del{--tone:#f46f79}
+.agent-review ins{--tone:#38bf98}
+.agent-review .ar-diff strong{font-weight:500;background:color-mix(in srgb,var(--tone) 26%,transparent);border-radius:3px}
+.agent-review del strong{text-decoration:line-through}
+.cm-editor .agent-change{background:rgba(62,200,156,.19);border-radius:2px}
+.cm-editor .agent-change.current{background:rgba(62,200,156,.32);text-decoration:underline;text-decoration-color:#3abe9b}
+.cm-editor .agent-change-line{box-shadow:inset 3px 0 #43bd9e;background:rgba(62,200,156,.055)}
+@media print{.word-review{display:none!important}.cm-editor .agent-review{display:none!important}.cm-editor :is(.agent-change,.agent-change-line){background:none!important;box-shadow:none;text-decoration:none}}
+
+@media screen{
+  .cm-editor .cm-content .agent-review-widget{background:rgba(62,200,156,.10);box-shadow:inset 3px 0 #43bd9e;border-radius:4px}
+}
+
+.review-multiple :is(.cm-editor .agent-review,.word-review) .ar-bar button:is([data-a=prev],[data-a=next])[hidden]{display:inline-flex!important}
