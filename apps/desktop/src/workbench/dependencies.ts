@@ -35,7 +35,7 @@ export async function dependencies(){
   })
   box.addEventListener('close',()=>stopProgress?.(),{once:true})
   const repair=async(name?:string)=>{try{await request({op:'dependencyRepair',kind:name?'tool':'application',name,source:'builtin'});await load()}catch(e){warn(e)}}
-  const choosePath=async(name:string)=>{try{return await request<Tool|null>({op:'tool',name,mode:'choose'})}catch(e){warn(e);return null}}
+  const choosePath=async(name:string)=>{try{const value=await request<Tool|null>({op:'tool',name,mode:'choose'});if(value)await load();return value}catch(e){warn(e);return null}}
   const installOne=async(name:string,location?:InstallLocation)=>{
     if(installing||!box.open)return
     const target=location??await request<InstallLocation|null>({op:'dependencyInstallLocation'})
