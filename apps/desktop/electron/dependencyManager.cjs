@@ -448,9 +448,15 @@ async function installOnlineTool(name, onProgress, options = {}) {
       onProgress?.({ id, name, phase: 'install', received: 0, total: 0, percent: null, message: `正在安装 ${packageSpec}…` })
       const child = execFile(npm, ['install', '--prefix', managedDirectory, '--no-audit', '--no-fund', '--registry', registry.href, packageSpec], { windowsHide: true, shell: process.platform === 'win32', timeout: 300000, env: { ...process.env, npm_config_update_notifier: 'false' } })
       entry.process = child
+      let stderr = ''
+      child.stderr?.on('data', chunk => { stderr += String(chunk) })
       await new Promise((resolve, reject) => {
         child.once('error', reject)
-        child.once('exit', code => code === 0 ? resolve() : reject(Error(`npm 安装退出码 ${code}`)))
+        child.once('exit', code => {
+          if (code === 0) return resolve()
+          const detail = stderr.trim().replace(/\s+/g, ' ').slice(-800)
+          reject(Error(`npm 安装退出码 ${code}${detail ? `：${detail}` : ''}`))
+        })
       })
     } else {
       await downloadPackage(descriptor.url, download, descriptor.sha256, id, name, onProgress)
@@ -493,6 +499,30 @@ async function installOnlineTool(name, onProgress, options = {}) {
     await fsp.rm(staging, { recursive: true, force: true }).catch(() => {})
     await fsp.rm(download, { force: true }).catch(() => {})
   }
+}
+
+async function temporaryManagedRootPermission(root, grant) {
+  if (process.platform !== 'win32') throw Error('临时权限请求仅支持 Windows')
+  const target = path.resolve(root || '')
+  if (!target || target === path.parse(target).root) throw Error('无法确定依赖目录')
+  const identity = String((await execute('whoami', [], { windowsHide: true })).stdout || '').trim()
+  if (!identity) throw Error('无法确定当前 Windows 用户')
+  const safeTarget = target.replaceAll("'", "''")
+  const safeIdentity = identity.replaceAll("'", "''")
+  const action = grant ? '/grant' : '/remove'
+  const permission = grant ? `${safeIdentity}:(OI)(CI)M` : safeIdentity
+  const script = `$root='${safeTarget}';$args=@($root,'${action}','${permission}','/T','/C');$p=Start-Process -FilePath 'icacls.exe' -ArgumentList $args -Verb RunAs -Wait -PassThru;exit $p.ExitCode`
+  const result = await execute('powershell.exe', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-Command', script], { windowsHide: true, timeout: 120000 })
+  if (result.stderr && !grant) return true
+  return true
+}
+
+async function grantTemporaryManagedRoot(root) {
+  return temporaryManagedRootPermission(root, true)
+}
+
+async function revokeTemporaryManagedRoot(root) {
+  try { return await temporaryManagedRootPermission(root, false) } catch { return false }
 }
 
 function cancelOnlineInstall(id) {
@@ -544,4 +574,4 @@ async function repair(req) {
   throw Error('未知修复目标')
 }
 
-module.exports = { checkApplication, checkAll, networkStatus, repair, installOnlineTool, cancelOnlineInstall, uninstallTool, verifyManifestSignature }
+module.exports = { checkApplication, checkAll, networkStatus, repair, installOnlineTool, cancelOnlineInstall, uninstallTool, grantTemporaryManagedRoot, revokeTemporaryManagedRoot, verifyManifestSignature }

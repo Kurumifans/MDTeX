@@ -555,9 +555,21 @@ ipcMain.handle('desk:work',async(e,req)=>{
         return await require('./toolWindow.cjs').repair(win,dialog,req)
       case 'dependencyInstall':
         if(require('./codexAgent.cjs').active())throw Error('任务期间不能安装依赖')
-        return await require('./dependencyManager.cjs').installOnlineTool(req.name, data => {
-          try { e.sender.send('desk:dependency-progress', data) } catch {}
-        }, { installRoot: req.installRoot })
+        {
+          const manager=require('./dependencyManager.cjs')
+          const progress=data=>{try { e.sender.send('desk:dependency-progress', data) } catch {}}
+          try {
+            return await manager.installOnlineTool(req.name, progress, { installRoot: req.installRoot })
+          } catch (error) {
+            if (!/\b(?:EPERM|EACCES|permission|权限)\b/i.test(String(error?.message||error))) throw error
+            const root=path.resolve(req.installRoot||require('./platform.cjs').managedRoot())
+            const choice=await dialog.showMessageBox(win,{type:'warning',title:'需要临时权限',message:'当前目录没有写入权限',detail:`npm 需要在以下目录创建依赖文件：\n${root}\n\n是否临时请求管理员权限并重试？安装结束后会撤销这次权限。`,buttons:['取消','临时授权并重试'],defaultId:1,cancelId:0})
+            if(choice.response!==1)throw error
+            await manager.grantTemporaryManagedRoot(root)
+            try { return await manager.installOnlineTool(req.name, progress, { installRoot: req.installRoot }) }
+            finally { await manager.revokeTemporaryManagedRoot(root) }
+          }
+        }
       case 'dependencyInstallLocation': {
         const platform=require('./platform.cjs')
         const defaultPath=platform.managedRoot()
