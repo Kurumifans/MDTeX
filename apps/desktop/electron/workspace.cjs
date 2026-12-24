@@ -12,7 +12,9 @@ const dir = path.join(base, 'MDTeX')
 fs.mkdirSync(dir, { recursive: true })
 app.setPath('userData', dir)
 app.setPath('sessionData', dir)
-require('./platform.cjs').configure(dir,app.isPackaged&&process.platform==='win32'?{managedRoot:path.join(path.dirname(process.execPath),'managed-tools')}: {})
+const packagedManagedRoot=process.platform==='win32'&&(app.isPackaged||path.basename(process.execPath).toLowerCase()==='mdtex.exe')
+  ? path.join(path.dirname(process.execPath),'managed-tools') : null
+require('./platform.cjs').configure(dir,packagedManagedRoot?{managedRoot:packagedManagedRoot}: {})
 const workspace = require('./session.cjs').sessionStore(dir)
 let library
 function catalogue(){return library??=require('./library.cjs').createLibrary(dir)}
