@@ -553,32 +553,6 @@ ipcMain.handle('desk:work',async(e,req)=>{
       case 'dependencyRepair':
         if(require('./codexAgent.cjs').active())throw Error('任务期间不能修复依赖')
         return await require('./toolWindow.cjs').repair(win,dialog,req)
-      case 'dependencyInstall':
-        if(require('./codexAgent.cjs').active())throw Error('任务期间不能安装依赖')
-        {
-          const manager=require('./dependencyManager.cjs')
-          const progress=data=>{try { e.sender.send('desk:dependency-progress', data) } catch {}}
-          try {
-            return await manager.installOnlineTool(req.name, progress, { installRoot: req.installRoot })
-          } catch (error) {
-            if (!/\b(?:EPERM|EACCES|permission|权限)\b/i.test(String(error?.message||error))) throw error
-            const root=path.resolve(req.installRoot||require('./platform.cjs').managedRoot())
-            const choice=await dialog.showMessageBox(win,{type:'warning',title:'需要临时权限',message:'当前目录没有写入权限',detail:`npm 需要在以下目录创建依赖文件：\n${root}\n\n是否临时请求管理员权限并重试？安装结束后会撤销这次权限。`,buttons:['取消','临时授权并重试'],defaultId:1,cancelId:0})
-            if(choice.response!==1)throw error
-            await manager.grantTemporaryManagedRoot(root)
-            try { return await manager.installOnlineTool(req.name, progress, { installRoot: req.installRoot }) }
-            finally { await manager.revokeTemporaryManagedRoot(root) }
-          }
-        }
-      case 'dependencyInstallLocation': {
-        const platform=require('./platform.cjs')
-        const defaultPath=platform.managedRoot()
-        const choice=await dialog.showMessageBox(win,{type:'question',title:'依赖安装位置',message:'选择依赖安装位置',detail:`默认路径：${defaultPath}`,buttons:['默认路径','选择其他目录','取消'],defaultId:0,cancelId:2})
-        if(choice.response===0)return {path:defaultPath,default:true}
-        if(choice.response!==1)return null
-        const pick=await dialog.showOpenDialog(win,{title:'选择依赖安装目录',defaultPath,properties:['openDirectory']})
-        return pick.canceled?null:{path:pick.filePaths[0],default:false}
-      }
       case 'dependencyOpenFolder': {
         const result=require('./platform.cjs').resolve(req.name)
         if(!result.found||!result.path)return null
@@ -592,8 +566,6 @@ ipcMain.handle('desk:work',async(e,req)=>{
           if(choice.response!==1)return null
         }
         return await require('./dependencyManager.cjs').uninstallTool(req.name)
-      case 'dependencyInstallCancel':
-        return require('./dependencyManager.cjs').cancelOnlineInstall(req.installId)
       case 'documents':return {tabs:tabs.model(),...navigation.flags(),root:searchRoot(),
         recent:workspace.settings.remember?[...recentFiles].reverse().filter(([,file])=>!tabs.byFile(file)).map(([key,file])=>({key,file})):[]}
       case 'navigate':return await run(()=>navigateTo({key:req.key,target:req.target}))
