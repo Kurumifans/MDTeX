@@ -23,6 +23,8 @@ function spec(id,cfg,opts,tmp){
     // mode in this invocation, and its non-interactive print mode does not
     // prompt for approvals, so passing either legacy flag makes it abort
     // before reading the request.
+    // JSON mode is required because MDTeX sends the host-mediated read/edit
+    // request back to Pi between turns.
     args=['--mode','json','--print','--no-session','--no-tools','--no-extensions','--no-skills','--no-prompt-templates','--no-context-files','--no-themes']
     env.PI_SKIP_VERSION_CHECK='1'
     if(opts.url){
@@ -128,7 +130,11 @@ function invoke(id,s,cfg,opts,prompt,onText){
         }
         child.stdout.setEncoding('utf8').on('data',v=>{
           size+=v.length
-          if(size>32*1024*1024){kill('Agent 输出超出限制');return}
+          // Pi JSON mode serializes the growing partial message in each event.
+          // A long valid answer can therefore exceed 32 MiB of cumulative
+          // stdout even though the parsed assistant output remains bounded.
+          const maxStdout=id==='pi'?256*1024*1024:32*1024*1024
+          if(size>maxStdout){kill('Agent 输出超出限制');return}
           const parts=(line+v).split('\n')
           line=parts.pop()
           for(const part of parts)feed(part)

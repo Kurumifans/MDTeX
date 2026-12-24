@@ -17,6 +17,10 @@ const packagedManagedRoot=process.platform==='win32'&&!process.env.VITE_DEV_SERV
   ? path.join(path.resolve(platformPaths.workspaceRoot,'../..'),'managed-tools') : null
 require('./platform.cjs').configure(dir,packagedManagedRoot?{managedRoot:packagedManagedRoot}: {})
 const workspace = require('./session.cjs').sessionStore(dir)
+const appIconDir = path.join(__dirname, '..', 'dist')
+const appIconPath = process.platform === 'win32' && fs.existsSync(path.join(appIconDir, 'app-icon.ico'))
+  ? path.join(appIconDir, 'app-icon.ico')
+  : path.join(appIconDir, 'app-icon.png')
 let library
 function catalogue(){return library??=require('./library.cjs').createLibrary(dir)}
 if(fs.existsSync(path.join(dir,'workspaces-v1.json')))catalogue()
@@ -1400,10 +1404,7 @@ async function start() {
     show: false,
     autoHideMenuBar: true,
     backgroundColor: '#202020',
-    icon: path.join(
-      __dirname,
-      process.platform === 'win32' ? '../dist/app-icon.ico' : '../dist/app-icon.png',
-    ),
+    icon: appIconPath,
     webPreferences: {
       sandbox: true,
       contextIsolation: true,
@@ -1413,14 +1414,17 @@ async function start() {
       preload: path.join(__dirname, integrated ? 'readerPreload.cjs' : 'workspacePreload.cjs'),
     },
   })
-  // Windows pins must reference the branded launcher, not the shared Electron runtime.
+  // Keep the Windows taskbar identity stable and use the branded launcher icon
+  // when it is available. The renderer icon remains a fallback for dev builds
+  // and unpacked releases where the launcher is not beside the app bundle.
   const launcher = path.resolve(__dirname, '../../../../../MDTeX.exe')
-  if (process.platform === 'win32' && fs.existsSync(launcher)) {
+  if (process.platform === 'win32') {
+    const launcherExists = fs.existsSync(launcher)
     win.setAppDetails({
-      appId: launcher,
-      appIconPath: launcher,
+      appId: 'com.mdtex.desktop',
+      appIconPath: launcherExists ? launcher : appIconPath,
       appIconIndex: 0,
-      relaunchCommand: '"' + launcher + '"',
+      ...(launcherExists ? { relaunchCommand: '"' + launcher + '"' } : {}),
       relaunchDisplayName: 'MDTeX',
     })
   }

@@ -2,6 +2,7 @@ require('./appearance.cjs')
 const { app, BrowserWindow, dialog, ipcMain, shell } = require('electron')
 const { execFile } = require('node:child_process')
 const fs = require('node:fs/promises')
+const fsSync = require('node:fs')
 const path = require('node:path')
 const { fileURLToPath, pathToFileURL } = require('node:url')
 const { promisify } = require('node:util')
@@ -14,9 +15,11 @@ const isDev = Boolean(process.env.VITE_DEV_SERVER_URL)
 const execFileAsync = promisify(execFile)
 const { workspaceRoot, executable, resolve: resolveBinary } = require('./platform.cjs')
 const bundledDemoPath = path.join(workspaceRoot, 'samples', 'm5-hybrid-editing.md')
-const appIconPath = process.platform === 'win32'
-  ? path.join(isDev ? path.join(workspaceRoot, 'apps', 'desktop', 'public') : path.join(__dirname, '..', 'dist'), 'app-icon.ico')
-  : path.join(isDev ? path.join(workspaceRoot, 'apps', 'desktop', 'public') : path.join(__dirname, '..', 'dist'), 'app-icon.png')
+const appIconDir = isDev ? path.join(workspaceRoot, 'apps', 'desktop', 'public') : path.join(__dirname, '..', 'dist')
+const windowsIcon = path.join(appIconDir, 'app-icon.ico')
+const appIconPath = process.platform === 'win32' && fsSync.existsSync(windowsIcon)
+  ? windowsIcon
+  : path.join(appIconDir, 'app-icon.png')
 
 app.setName('MDTeX')
 if (process.platform === 'win32') {
