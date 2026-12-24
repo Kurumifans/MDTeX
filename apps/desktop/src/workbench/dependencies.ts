@@ -84,7 +84,8 @@ export async function dependencies(){
         const draw=(value:Tool)=>{
           state.textContent=value.status||(value.found?tr('待检测','Pending'):tr('未找到','Not found'))
           state.style.color=value.status==='可用'?'var(--ui-accent)':''
-          details.textContent=[value.source,value.version,value.path,value.hint,value.online?.version&&tr(`可在线安装 ${value.online.version}`,`Online ${value.online.version}`)].filter(Boolean).join(' · ')
+          const runtimeHint=['pi','claude'].includes(value.name)?tr('需要 Node.js/npm','Requires Node.js/npm'):''
+          details.textContent=[value.source,value.version,value.path,value.hint,runtimeHint,value.online?.version&&tr(`可在线安装 ${value.online.version}`,`Online ${value.online.version}`)].filter(Boolean).join(' · ')
           details.style.userSelect='text'
           clear.hidden=!value.custom
           repairButton.hidden=value.found||!onlineNames.has(value.name)
