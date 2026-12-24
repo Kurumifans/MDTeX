@@ -444,17 +444,26 @@ async function installOnlineTool(name, onProgress, options = {}) {
       const npm = process.platform === 'win32'
         ? (platform.pathsFor(os.homedir(), process.env).map(dir => path.join(dir, 'npm.cmd')).find(fs.existsSync) || 'npm.cmd')
         : 'npm'
+      const node = process.platform === 'win32'
+        ? platform.pathsFor(os.homedir(), process.env).map(dir => path.join(dir, 'node.exe')).find(fs.existsSync)
+        : 'node'
+      const npmCli = npm && path.join(path.dirname(npm), 'node_modules', 'npm', 'bin', 'npm-cli.js')
+      const npmCommand = node && npmCli && fs.existsSync(npmCli) ? node : npm
+      const npmArgs = npmCommand === node ? [npmCli] : []
       const packageSpec = `${descriptor.package}@${descriptor.version || 'latest'}`
       onProgress?.({ id, name, phase: 'install', received: 0, total: 0, percent: null, message: `正在安装 ${packageSpec}…` })
-      const child = execFile(npm, ['install', '--prefix', managedDirectory, '--no-audit', '--no-fund', '--registry', registry.href, packageSpec], { windowsHide: true, shell: process.platform === 'win32', timeout: 300000, env: { ...process.env, npm_config_update_notifier: 'false' } })
+      if (!npmCommand) throw Error('未找到 Node.js/npm，请先安装 Node.js')
+      const child = execFile(npmCommand, [...npmArgs, 'install', '--prefix', managedDirectory, '--no-audit', '--no-fund', '--registry', registry.href, packageSpec], { windowsHide: true, shell: false, timeout: 300000, env: { ...process.env, npm_config_update_notifier: 'false' } })
       entry.process = child
-      let stderr = ''
-      child.stderr?.on('data', chunk => { stderr += String(chunk) })
+      const stderr = []
+      child.stderr?.on('data', chunk => { stderr.push(Buffer.from(chunk)) })
       await new Promise((resolve, reject) => {
         child.once('error', reject)
         child.once('exit', code => {
           if (code === 0) return resolve()
-          const detail = stderr.trim().replace(/\s+/g, ' ').slice(-800)
+          const raw = Buffer.concat(stderr)
+          const utf8 = raw.toString('utf8')
+          const detail = (utf8.includes('�') ? raw.toString('gb18030') : utf8).trim().replace(/\s+/g, ' ').slice(-800)
           reject(Error(`npm 安装退出码 ${code}${detail ? `：${detail}` : ''}`))
         })
       })
