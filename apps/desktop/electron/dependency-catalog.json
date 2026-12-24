@@ -31,6 +31,22 @@
       "sha256": "460A2A71734C3933C033EDBEC0FE1E164158EFE582C79127F4F1A87A452EB6F5",
       "format": "installer",
       "install": { "directory": "convert/Calibre2", "argument": "{directory}" }
+    },
+    "pi": {
+      "version": "latest",
+      "label": "Pi CLI",
+      "kind": "npm",
+      "registry": "https://registry.npmjs.org/",
+      "package": "@mariozechner/pi-coding-agent",
+      "install": { "directory": "agents/pi" }
+    },
+    "claude": {
+      "version": "latest",
+      "label": "Claude Code",
+      "kind": "npm",
+      "registry": "https://registry.npmjs.org/",
+      "package": "@anthropic-ai/claude-code",
+      "install": { "directory": "agents/claude" }
     }
   }
 }

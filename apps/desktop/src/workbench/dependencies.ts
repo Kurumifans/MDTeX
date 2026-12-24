@@ -8,7 +8,8 @@ type DependencyReport={
   checkedAt:string
 }
 
-const onlineNames=new Set(['pandoc','pandoc-crossref','tectonic','ebook-convert'])
+const onlineNames=new Set(['pandoc','pandoc-crossref','tectonic','ebook-convert','pi','claude'])
+type InstallLocation={path:string;default:boolean}
 
 export async function dependencies(){
   const {body,footer,warn,box}=frame(tr('功能与依赖','Tools & dependencies'))
@@ -100,10 +101,13 @@ export async function dependencies(){
           }catch(e){warn(e)}
           finally{draw(current);choose.disabled=clear.disabled=inspect.disabled=false}
         }
-        const installOne=async(name:string)=>{
+        const installOne=async(name:string,location?:InstallLocation)=>{
           if(installing||!box.open)return
+          const target=location??await request<InstallLocation|null>({op:'dependencyInstallLocation'})
+          if(!target?.path)return
           installing=true; onlineButton.disabled=true; cancelButton.hidden=false
-          try{await request({op:'dependencyInstall',name});await load()}
+          progressText.textContent=tr(`准备安装到 ${target.path}` ,`Preparing installation in ${target.path}`)
+          try{await request({op:'dependencyInstall',name,installRoot:target.path});await load()}
           catch(e){warn(e)}
           finally{installing=false;onlineButton.disabled=false;cancelButton.hidden=true}
         }
@@ -132,11 +136,14 @@ export async function dependencies(){
 
   async function installSelected(){
     if(installing||!selected.size||!box.open)return
+    const location=await request<InstallLocation|null>({op:'dependencyInstallLocation'})
+    if(!location?.path)return
     const names=[...selected]
     for(const name of names){
       const button=installButtons.get(name)
       installing=true; button?.setAttribute('aria-busy','true'); if(button)button.disabled=true; cancelButton.hidden=false
-      try{await request({op:'dependencyInstall',name})}catch(e){warn(e);break}
+      progressText.textContent=tr(`准备安装到 ${location.path}` ,`Preparing installation in ${location.path}`)
+      try{await request({op:'dependencyInstall',name,installRoot:location.path})}catch(e){warn(e);break}
       finally{button?.removeAttribute('aria-busy');if(button)button.disabled=false}
     }
     installing=false;cancelButton.hidden=true;await load()

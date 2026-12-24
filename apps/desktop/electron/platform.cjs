@@ -57,6 +57,10 @@ function managed(name){
   if(name==='pandoc')return ['pandoc/pandoc-3.9.0.2/','pandoc/pandoc-3.9/','pandoc/'].map(p=>path.join(managedDir,p,exe))
   if(name==='ebook-convert')return [path.join(managedDir,'convert/Calibre2',exe)]
   if(name==='tectonic'||name==='pandoc-crossref')return [path.join(managedDir,name,exe)]
+  if(name==='pi'||name==='claude'){
+    const entry=npmEntry(name,path.join(managedDir,'agents',name))
+    return entry?[entry]:[]
+  }
   return []
 }
 function settings(){
@@ -165,4 +169,4 @@ async function probe(name){
   }
   return result
 }
-module.exports={invocation,pathsFor,programs,resolve,probe,command,configure,choose,workspaceRoot,tools,executable,settings,managed,appBundled,bundled,managedRoot:()=>managedDir}
+module.exports={invocation,pathsFor,programs,resolve,probe,command,configure,choose,workspaceRoot,tools,executable,settings,managed,appBundled,bundled,managedRoot:()=>managedDir,npmEntry}

@@ -372,13 +372,30 @@ async function copyTree(source, target) {
   }
 }
 
-async function extractPackage(archive, descriptor, staging, id, name, onProgress) {
+function installDirectory(name, descriptor, root) {
+  const relative = descriptor.install?.directory || descriptor.extract?.destination || name
+  if (!safePackageTarget(relative)) throw Error('在线依赖包安装目录不安全')
+  return path.join(root, relative)
+}
+
+function installExecutable(name, descriptor, root, directory) {
+  if (descriptor.kind === 'npm') return platform.npmEntry(name, directory)
+  const exe = platform.executable(name)
+  if (descriptor.format === 'installer') return path.join(directory, exe)
+  const extract = descriptor.extract || {}
+  if (Array.isArray(extract.files) && extract.files[0]?.to && safePackageTarget(extract.files[0].to))
+    return path.join(root, extract.files[0].to)
+  if (extract.destination && safePackageTarget(extract.destination)) return path.join(root, extract.destination, exe)
+  return path.join(directory, exe)
+}
+
+async function extractPackage(archive, descriptor, staging, targetRoot, id, name, onProgress) {
   if (descriptor.format === 'installer') return
   const extractor = process.platform === 'win32' ? path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'tar.exe') : 'tar'
   onProgress?.({ id, name, phase: 'extract', received: 0, total: 0, percent: null })
   await execute(extractor, ['-xf', archive, '-C', staging], { windowsHide: true, timeout: 120000 })
   const extract = descriptor.extract || {}
-  const destination = extract.destination && safePackageTarget(extract.destination) ? path.join(platform.managedRoot(), extract.destination) : null
+  const destination = extract.destination && safePackageTarget(extract.destination) ? path.join(targetRoot, extract.destination) : null
   if (extract.stripPrefix) {
     const prefix = extract.stripPrefix.replaceAll('\\', '/').replace(/\/$/, '')
     const root = path.join(staging, prefix)
@@ -389,56 +406,71 @@ async function extractPackage(archive, descriptor, staging, id, name, onProgress
   for (const item of extract.files || []) {
     if (!safePackageTarget(item.from) || !safePackageTarget(item.to)) throw Error('在线依赖包路径不安全')
     const source = path.join(staging, item.from)
-    const target = path.join(platform.managedRoot(), item.to)
+    const target = path.join(targetRoot, item.to)
     if (!fs.existsSync(source)) throw Error(`在线依赖包缺少文件：${item.from}`)
     await copyTree(source, target)
   }
 }
 
-async function installOnlineTool(name, onProgress) {
+async function installOnlineTool(name, onProgress, options = {}) {
   const manifest = await readManifest()
   const signature = verifyManifestSignature(manifest)
   if (signature.state === 'invalid') throw Error(`依赖清单签名无效：${signature.message}`)
   const descriptor = packageCatalog(manifest)[name]
-  if (!descriptor?.url || !descriptor?.sha256) throw Error('该依赖暂未配置在线安装包')
+  if (!descriptor || (descriptor.kind !== 'npm' && (!descriptor.url || !descriptor.sha256))) throw Error('该依赖暂未配置在线安装包')
   if (process.platform !== 'win32' || process.arch !== 'x64') throw Error('当前平台暂不提供此在线安装包')
   const id = `${name}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`
   const controller = new AbortController()
   const root = USER_REPAIR_ROOT()
+  const targetRoot = path.resolve(options.installRoot || platform.managedRoot() || '')
+  if (!targetRoot || targetRoot === path.parse(targetRoot).root) throw Error('请选择有效的依赖安装目录')
+  const installDir = installDirectory(name, descriptor, targetRoot)
   const download = path.join(root, 'downloads', `${id}.${descriptor.format === '7z' ? '7z' : descriptor.format === 'zip' ? 'zip' : 'exe'}`)
   const staging = path.join(root, 'staging', id)
-  const managed = platform.managed(name)[0] || path.join(platform.managedRoot(), name)
-  const managedDirectory = path.dirname(managed)
+  const managedDirectory = installDir
   const backup = path.join(root, 'backups', new Date().toISOString().replaceAll(':', '-'), name)
+  const previousPath = platform.settings()[name] || ''
   const entry = { id, name, controller, process: null }
   onlineInstalls.set(id, entry)
   try {
     await fsp.mkdir(staging, { recursive: true })
     onProgress?.({ id, name, phase: 'starting', received: 0, total: 0, percent: 0 })
-    await downloadPackage(descriptor.url, download, descriptor.sha256, id, name, onProgress)
-    const managedRoot = platform.managedRoot()
-    if (!managedRoot) throw Error('无法确定用户依赖安装目录')
-    if (descriptor.format === 'installer') {
+    if (descriptor.kind === 'npm') {
+      const registry = new URL(descriptor.registry || 'https://registry.npmjs.org/')
+      if (registry.protocol !== 'https:') throw Error('npm 注册表必须使用 HTTPS')
+      await fsp.mkdir(path.dirname(backup), { recursive: true })
+      if (fs.existsSync(managedDirectory)) await fsp.rename(managedDirectory, backup).catch(async () => { await fsp.cp(managedDirectory, backup, { recursive: true }); await fsp.rm(managedDirectory, { recursive: true, force: true }) })
       await fsp.mkdir(managedDirectory, { recursive: true })
-      if (fs.existsSync(managedDirectory)) {
-        await fsp.mkdir(path.dirname(backup), { recursive: true })
-        await fsp.rename(managedDirectory, backup).catch(async () => { await fsp.cp(managedDirectory, backup, { recursive: true }); await fsp.rm(managedDirectory, { recursive: true, force: true }) })
-      }
-      const argument = String(descriptor.install?.argument || '{directory}').replace('{directory}', path.dirname(managed))
-      onProgress?.({ id, name, phase: 'install', received: 0, total: 0, percent: null, message: '安装程序运行中…' })
-      const child = execFile(download, [argument], { windowsHide: true })
+      const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm'
+      const packageSpec = `${descriptor.package}@${descriptor.version || 'latest'}`
+      onProgress?.({ id, name, phase: 'install', received: 0, total: 0, percent: null, message: `正在安装 ${packageSpec}…` })
+      const child = execFile(npm, ['install', '--prefix', managedDirectory, '--no-audit', '--no-fund', '--registry', registry.href, packageSpec], { windowsHide: true, shell: process.platform === 'win32', timeout: 300000, env: { ...process.env, npm_config_update_notifier: 'false' } })
       entry.process = child
       await new Promise((resolve, reject) => {
         child.once('error', reject)
-        child.once('exit', code => code === 0 ? resolve() : reject(Error(`安装程序退出码 ${code}`)))
+        child.once('exit', code => code === 0 ? resolve() : reject(Error(`npm 安装退出码 ${code}`)))
       })
     } else {
-      if (fs.existsSync(managedDirectory)) {
-        await fsp.mkdir(path.dirname(backup), { recursive: true })
-        await fsp.rename(managedDirectory, backup).catch(async () => { await fsp.cp(managedDirectory, backup, { recursive: true }); await fsp.rm(managedDirectory, { recursive: true, force: true }) })
+      await downloadPackage(descriptor.url, download, descriptor.sha256, id, name, onProgress)
+      await fsp.mkdir(path.dirname(backup), { recursive: true })
+      if (fs.existsSync(managedDirectory)) await fsp.rename(managedDirectory, backup).catch(async () => { await fsp.cp(managedDirectory, backup, { recursive: true }); await fsp.rm(managedDirectory, { recursive: true, force: true }) })
+      if (descriptor.format === 'installer') {
+        await fsp.mkdir(managedDirectory, { recursive: true })
+        const argument = String(descriptor.install?.argument || '{directory}').replace('{directory}', path.dirname(managedDirectory))
+        onProgress?.({ id, name, phase: 'install', received: 0, total: 0, percent: null, message: '安装程序运行中…' })
+        const child = execFile(download, [argument], { windowsHide: true })
+        entry.process = child
+        await new Promise((resolve, reject) => {
+          child.once('error', reject)
+          child.once('exit', code => code === 0 ? resolve() : reject(Error(`安装程序退出码 ${code}`)))
+        })
+      } else {
+        await extractPackage(download, descriptor, staging, targetRoot, id, name, onProgress)
       }
-      await extractPackage(download, descriptor, staging, id, name, onProgress)
     }
+    const executable = installExecutable(name, descriptor, targetRoot, managedDirectory)
+    if (!executable || !fs.existsSync(executable)) throw Error(`安装后未找到 ${name} 的可执行入口`)
+    platform.choose(name, executable)
     const result = await platform.probe(name)
     if (result.status !== '可用') throw Error(`安装后 ${name} 仍未通过检测`)
     onProgress?.({ id, name, phase: 'complete', received: 1, total: 1, percent: 100, done: true })
@@ -451,6 +483,7 @@ async function installOnlineTool(name, onProgress) {
       await fsp.rm(managedDirectory, { recursive: true, force: true }).catch(() => {})
       await fsp.rename(backup, managedDirectory).catch(async () => { await fsp.cp(backup, managedDirectory, { recursive: true }); await fsp.rm(backup, { recursive: true, force: true }) })
     }
+    platform.choose(name, previousPath || null)
     onProgress?.({ id, name, phase: error?.message === '在线安装已取消' ? 'cancelled' : 'failed', received: 0, total: 0, percent: null, done: true, message: error?.message || String(error) })
     throw error
   } finally {

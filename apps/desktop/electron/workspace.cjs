@@ -554,7 +554,16 @@ ipcMain.handle('desk:work',async(e,req)=>{
         if(require('./codexAgent.cjs').active())throw Error('任务期间不能安装依赖')
         return await require('./dependencyManager.cjs').installOnlineTool(req.name, data => {
           try { e.sender.send('desk:dependency-progress', data) } catch {}
-        })
+        }, { installRoot: req.installRoot })
+      case 'dependencyInstallLocation': {
+        const platform=require('./platform.cjs')
+        const defaultPath=platform.managedRoot()
+        const choice=await dialog.showMessageBox(win,{type:'question',title:'依赖安装位置',message:'选择依赖安装位置',detail:`默认路径：${defaultPath}`,buttons:['默认路径','选择其他目录','取消'],defaultId:0,cancelId:2})
+        if(choice.response===0)return {path:defaultPath,default:true}
+        if(choice.response!==1)return null
+        const pick=await dialog.showOpenDialog(win,{title:'选择依赖安装目录',defaultPath,properties:['openDirectory']})
+        return pick.canceled?null:{path:pick.filePaths[0],default:false}
+      }
       case 'dependencyInstallCancel':
         return require('./dependencyManager.cjs').cancelOnlineInstall(req.installId)
       case 'documents':return {tabs:tabs.model(),...navigation.flags(),root:searchRoot(),
